@@ -512,6 +512,45 @@ export const scenes = {
     pose: async (a) => { await a.page.fill('.till [name="name"]', 'Oscar Lindqvist'); await a.page.fill('.till [name="street"]', '14 Mill Lane'); await a.page.fill('.till [name="city"]', 'Malmo'); await a.page.fill('.till [name="code"]', 'TEAPOT'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(1300); },
     act: async (a) => { await a.wait(700); await a.click('.till [name="name"]'); await a.type('Oscar Lindqvist', 45); await a.click('.till [name="street"]'); await a.type('14 Mill Lane', 45); await a.click('.till [name="city"]'); await a.type('Malmo', 60); await a.click('.till [name="code"]'); await a.type('TEAPOT', 90); await a.wait(300); await a.click('.till button'); await a.wait(1700); },
   },
+  'tables/tide-table': {
+    fps: 14, quality: 50,
+    act: async (a) => { await a.over('.tide-sea', 3, .1); await a.over('.tide-sea', 3, .85, .5, 2200); await a.over('.tide-sea', 5, .6, .5, 500); await a.over('.tide-sea', 5, .12, .5, 1500); await a.over('.tide-sea', 1, .5, .5, 800); await a.wait(500); },
+  },
+  'tables/periodic-table': {
+    fps: 14, quality: 45,
+    act: async (a) => { await a.wait(200); for (const n of [28, 78, 91]) { await a.over('.elements-grid button', n, .5, .5, 400); await a.wait(350); } await a.click('.elements-families button', 1); await a.wait(700); await a.over('.elements-grid button', 9, .5, .5, 500); await a.wait(400); await a.click('.elements-families button', 8); await a.wait(900); },
+  },
+  'tables/kayak-compare': {
+    act: async (a) => { await a.wait(200); await a.over('.compare thead th', 1); await a.wait(400); await a.over('.compare thead th', 2, .5, .4, 300); await a.wait(400); await a.over('.compare thead th', 3, .5, .4, 300); await a.wait(300); await a.click('.compare input'); await a.wait(700); await a.click('.compare-pick', 1); await a.wait(800); },
+  },
+  'tables/week-timetable': {
+    pose: async (a) => { for (const n of [0, 6, 13]) await a.page.click(`.week-class >> nth=${n}`); await a.page.evaluate(() => document.activeElement.blur()); await a.to(5, 5, 50); await a.wait(400); },
+    act: async (a) => { await a.wait(200); await a.click('.week-top button', 4); await a.wait(700); await a.click('.week-top button', 0); await a.wait(300); await a.click('.week-class', 0); await a.wait(400); await a.click('.week-class', 10); await a.wait(400); await a.click('.week-class', 11); await a.wait(1100); await a.click('.week-class', 11); await a.wait(700); },
+  },
+  'tables/file-tree': {
+    pose: async (a) => { await a.page.click('text=recordings'); await a.page.click('text=photos'); await a.page.evaluate(() => document.activeElement.blur()); await a.to(4, 4, 40); await a.wait(400); },
+    act: async (a) => { await a.wait(200); await a.click('.files-tree td >> text=posters'); await a.wait(800); await a.click('.files-tree td >> text=photos'); await a.wait(600); await a.click('.files-tree td >> text=lisbon'); await a.wait(800); await a.click('.files-tree td >> text=posters'); await a.wait(500); await a.click('.files-tree [data-sort="name"]'); await a.wait(1000); },
+  },
+  'tables/habit-stamps': {
+    act: async (a) => { await a.wait(200); await a.click('.habits tbody tr:nth-child(1) label', 15); await a.wait(200); await a.over('.habits tbody tr:nth-child(1) label', 16); await a.down(); await a.over('.habits tbody tr:nth-child(1) label', 18, .5, .5, 500); await a.up(); await a.wait(500); await a.over('.habits tbody tr:nth-child(5) label', 12); await a.down(); await a.over('.habits tbody tr:nth-child(5) label', 15, .5, .5, 700); await a.up(); await a.wait(300); await a.over('.habits tbody tr:nth-child(4) label', 16); await a.down(); await a.wait(60); await a.up(); await a.wait(1000); },
+  },
+  'tables/log-tail': {
+    fps: 12, quality: 45,
+    act: async (a) => { await a.wait(900); await a.click('.log input'); await a.type('lamp', 160); await a.wait(1300); for (let i = 0; i < 4; i++) await a.key('Backspace'); await a.click('.log-top button', 0); await a.wait(1100); await a.click('.log-top button', 0); await a.over('.log-scroll', 0, .5, .5); await a.page.mouse.wheel(0, -260); await a.wait(1900); await a.click('.log-jump'); await a.wait(700); },
+  },
+  'tables/chess-moves': {
+    pose: async (a) => { await a.page.click('.chess td [value="33"]'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(600); },
+    act: async (a) => { await a.wait(200); await a.click('[data-play]'); await a.wait(3600); await a.page.evaluate(() => document.querySelector('[data-play]').click()); await a.click('.chess td [value="21"]'); await a.wait(700); for (let i = 0; i < 4; i++) { await a.click('.chess [data-by]', 1); await a.wait(420); } await a.wait(600); },
+  },
+  'tables/movable-columns': {
+    pose: async (a) => { await a.over('.birds th', 3, .3, .5, 50); await a.down(); await a.to(560, 190, 300); await a.wait(400); },
+    fps: 16, quality: 55,
+    act: async (a) => { await a.over('.birds th', 3, .3); await a.down(); await a.over('.birds th', 1, .4, .6, 900); await a.wait(250); await a.up(); await a.wait(400); await a.over('.birds th', 0, .3); await a.down(); await a.over('.birds th', 4, .6, .6, 900); await a.wait(200); await a.up(); await a.wait(400); await a.click('.birds-top label', 2); await a.wait(600); await a.over('.birds th i', 1); await a.down(); const [x, y] = await a.center('.birds th i', 1); await a.to(x + 110, y, 500); await a.up(); await a.wait(700); },
+  },
+  'tables/recipe-scaler': {
+    pose: async (a) => { for (const i of [0, 2]) await a.page.check(`#recipe-${i}`); await a.wait(1300); },
+    act: async (a) => { await a.wait(200); for (let i = 0; i < 4; i++) { await a.click('.recipe [data-by]', 1); await a.wait(300); } await a.wait(400); await a.click('.recipe fieldset label', 1); await a.wait(700); for (let i = 0; i < 3; i++) { await a.click('.recipe [data-by]', 0); await a.wait(280); } await a.click('.recipe td input', 1); await a.wait(900); },
+  },
 };
 
 async function doodle(a, ms) {

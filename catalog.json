@@ -1236,5 +1236,105 @@
     "height": 700,
     "js": true,
     "font": "VT323, Sora"
+  },
+  {
+    "slug": "tables/tide-table",
+    "name": "Tide table",
+    "blurb": "A week of tides with the water drawn in every row. Slide across to float the boat and read the depth at any hour.",
+    "tip": "Give each day its first high tide and range in the `days` list. The curve, times and swim marks are worked out from those.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Overpass"
+  },
+  {
+    "slug": "tables/periodic-table",
+    "name": "Periodic table",
+    "blurb": "All 118 elements. Move over one to read it up close, or pick a family and the rest of the table steps back.",
+    "tip": "Each element is a real button, so arrow keys walk the grid. Family colours are the `--f` values in the CSS.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Lexend"
+  },
+  {
+    "slug": "tables/kayak-compare",
+    "name": "Side by side compare",
+    "blurb": "Three products compared line by line. The best number in each row wins the ribbon, and one switch hides what they share.",
+    "tip": "In the `rows` list, `best` is `max`, `min` or left out. Values can be numbers with a unit, words, or true and false.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Familjen Grotesk"
+  },
+  {
+    "slug": "tables/week-timetable",
+    "name": "Week timetable",
+    "blurb": "A class schedule laid out by the hour, with overlaps side by side. Pick a teacher or build your own week.",
+    "tip": "Add classes as `[day, start, end, name, teacher]`. Overlapping classes share the column width by themselves.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Unbounded, Manrope"
+  },
+  {
+    "slug": "tables/file-tree",
+    "name": "File tree table",
+    "blurb": "Folders that open inside the table, with sizes that add up on their own and a bar for who takes the space.",
+    "tip": "Write your files as nested objects: a number is a file size in KB, an object is a folder. Totals are worked out for you.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Sometype Mono"
+  },
+  {
+    "slug": "tables/habit-stamps",
+    "name": "Habit stamps",
+    "blurb": "A month of habits to stamp. Drag across days to fill them in, and watch the streaks grow.",
+    "tip": "Listen for `change` to save. Each cell is a checkbox with `name` and `value`, so the table also works inside a form.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Gaegu"
+  },
+  {
+    "slug": "tables/log-tail",
+    "name": "Live log",
+    "blurb": "A log that keeps arriving. Filter by level or text, scroll up to hold it still, and jump back to the newest line.",
+    "tip": "Call `add({ level, source, text })` with your own events. Old rows are dropped after `keep` lines so it stays quick.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "JetBrains Mono"
+  },
+  {
+    "slug": "tables/chess-moves",
+    "name": "Chess score sheet",
+    "blurb": "A famous game as a table of moves. Click any move, or play it through, and the pieces slide on the board.",
+    "tip": "Give `moves` your own list of from and to squares. Notation in the table comes from `names`, one per move.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "EB Garamond"
+  },
+  {
+    "slug": "tables/movable-columns",
+    "name": "Movable columns",
+    "blurb": "Drag a heading to put columns in the order you like, pull its edge to resize, and switch columns off.",
+    "tip": "Alt with the arrow keys moves a column from the keyboard. The order is saved with `localStorage` under `data-key`.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Hanken Grotesk"
+  },
+  {
+    "slug": "tables/recipe-scaler",
+    "name": "Recipe scaler",
+    "blurb": "An ingredient table that follows the number of people, in grams or cups, with sensible fractions and a pot that grows.",
+    "tip": "Amounts are per person in grams or millilitres. Add `cup` (grams in one cup) or `piece` to choose how each one is shown.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Gloock, Work Sans"
   }
 ]
