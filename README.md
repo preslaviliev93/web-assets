@@ -1,6 +1,6 @@
 # Web assets
 
-**190 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**200 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -130,6 +130,10 @@ Single inputs, all built on real form controls.
   <tr>
     <td width="33%" valign="top"><a href="fields/paint-mixer"><img src="fields/paint-mixer/preview.webp" alt="Paint mixer"></a><br><b><a href="fields/paint-mixer">Paint mixer</a></b><br>Squeeze cyan, magenta and yellow into a bowl and mix any colour. It tells you what you made.</td>
     <td width="33%" valign="top"><a href="fields/radio-tuner"><img src="fields/radio-tuner/preview.webp" alt="Radio buttons"></a><br><b><a href="fields/radio-tuner">Radio buttons</a></b><br>Radio buttons on an actual radio. Pick a station and the needle glides across the dial to it.</td>
+    <td width="33%" valign="top"><a href="fields/eye-chart"><img src="fields/eye-chart/preview.png" alt="Eye chart"></a><br><b><a href="fields/eye-chart">Eye chart</a></b><br>A text size picker for people who forgot their glasses. Choose the line you can read and the page follows.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/sock-drawers"><img src="fields/sock-drawers/preview.webp" alt="Sock drawers"></a><br><b><a href="fields/sock-drawers">Sock drawers</a></b><br>A choice of four, kept in a chest of drawers. Each option slides open to show what is inside before you commit.</td>
   </tr>
 </table>
 
@@ -173,6 +177,10 @@ Complete forms with validation and a finished state.
     <td width="33%" valign="top"><a href="forms/tip-jar"><img src="forms/tip-jar/preview.png" alt="Donation jar"></a><br><b><a href="forms/tip-jar">Donation jar</a></b><br>Choose an amount and that many coins drop into the jar, right up to the goal line.</td>
     <td width="33%" valign="top"><a href="forms/receipt-checkout"><img src="forms/receipt-checkout/preview.png" alt="Receipt checkout"></a><br><b><a href="forms/receipt-checkout">Receipt checkout</a></b><br>A checkout where the receipt prints out line by line as you fill in the form, and tears off when you pay.</td>
   </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="forms/lost-cat"><img src="forms/lost-cat/preview.webp" alt="Lost cat poster"></a><br><b><a href="forms/lost-cat">Lost cat poster</a></b><br>A form that draws the poster while you fill it in. Pick the fur, the pattern and the mood of your cat, then pin it up.</td>
+    <td width="33%" valign="top"><a href="forms/worry-shredder"><img src="forms/worry-shredder/preview.png" alt="Worry shredder"></a><br><b><a href="forms/worry-shredder">Worry shredder</a></b><br>Write down what is bothering you, press one button and watch it go through the shredder. Nothing is ever sent.</td>
+  </tr>
 </table>
 
 ## [Tables](tables)
@@ -210,6 +218,10 @@ Data people can sort, compare and read.
     <td width="33%" valign="top"><a href="tables/movable-columns"><img src="tables/movable-columns/preview.png" alt="Movable columns"></a><br><b><a href="tables/movable-columns">Movable columns</a></b><br>Drag a heading to put columns in the order you like, pull its edge to resize, and switch columns off.</td>
     <td width="33%" valign="top"><a href="tables/recipe-scaler"><img src="tables/recipe-scaler/preview.png" alt="Recipe scaler"></a><br><b><a href="tables/recipe-scaler">Recipe scaler</a></b><br>An ingredient table that follows the number of people, in grams or cups, with sensible fractions and a pot that grows.</td>
   </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="tables/sowing-calendar"><img src="tables/sowing-calendar/preview.webp" alt="Sowing calendar"></a><br><b><a href="tables/sowing-calendar">Sowing calendar</a></b><br>A year in the vegetable garden. Pick a month and the table shows only what you can do with your hands dirty right now.</td>
+    <td width="33%" valign="top"><a href="tables/snail-race"><img src="tables/snail-race/preview.png" alt="Snail race"></a><br><b><a href="tables/snail-race">Snail race</a></b><br>A live ranking where the rows overtake each other. Six snails, one lettuce and absolutely no hurry.</td>
+  </tr>
 </table>
 
 ## [Dashboards](dashboards)
@@ -244,6 +256,7 @@ Full screens with live charts and working controls.
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="dashboards/sound-desk"><img src="dashboards/sound-desk/preview.png" alt="Sound desk"></a><br><b><a href="dashboards/sound-desk">Sound desk</a></b><br>A mixing desk for a five-piece band. Push the faders, mute a player and watch the levels and the stage react.</td>
+    <td width="33%" valign="top"><a href="dashboards/control-tower"><img src="dashboards/control-tower/preview.png" alt="Control tower"></a><br><b><a href="dashboards/control-tower">Control tower</a></b><br>A radar screen with planes you can steer. Pick a flight, give it a heading and keep everybody a polite distance apart.</td>
   </tr>
 </table>
 
@@ -281,6 +294,9 @@ Whole pages, ready for your own words.
     <td width="33%" valign="top"><a href="templates/crane-soon"><img src="templates/crane-soon/preview.webp" alt="Crane page"></a><br><b><a href="templates/crane-soon">Crane page</a></b><br>A "back soon" page with a job for visitors. Swing the crane and drop the letters in the right place to finish the sign.</td>
     <td width="33%" valign="top"><a href="templates/resume-islands"><img src="templates/resume-islands/preview.png" alt="Résumé islands"></a><br><b><a href="templates/resume-islands">Résumé islands</a></b><br>A CV drawn as a chain of islands. Sail from job to job and read what happened on each one.</td>
     <td width="33%" valign="top"><a href="templates/app-landing"><img src="templates/app-landing/preview.webp" alt="App landing page"></a><br><b><a href="templates/app-landing">App landing page</a></b><br>A page for a plant-care app where the phone really works. Water the plant and it grows out of the screen and across the page.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="templates/cinema-night"><img src="templates/cinema-night/preview.png" alt="Cinema night"></a><br><b><a href="templates/cinema-night">Cinema night</a></b><br>A page for a small cinema. Choose tonight's film and the curtain closes, the scene changes and the audience never leaves.</td>
   </tr>
 </table>
 
@@ -342,6 +358,7 @@ Physics, shaders and things that flip.
   <tr>
     <td width="33%" valign="top"><a href="animated/clockwork"><img src="animated/clockwork/preview.png" alt="Clockwork"></a><br><b><a href="animated/clockwork">Clockwork</a></b><br>A train of gears you can wind with one handle. Every wheel turns at the speed its teeth allow, down to a tiny bell.</td>
     <td width="33%" valign="top"><a href="animated/pixel-fire"><img src="animated/pixel-fire/preview.png" alt="Pixel campfire"></a><br><b><a href="animated/pixel-fire">Pixel campfire</a></b><br>A crackling fire made of a few hundred square pixels. Throw on a log and it roars, or let it burn down to a glow.</td>
+    <td width="33%" valign="top"><a href="animated/black-hole"><img src="animated/black-hole/preview.png" alt="Black hole"></a><br><b><a href="animated/black-hole">Black hole</a></b><br>A black hole that really bends light. The glowing ring behind it is lifted over the top, and you can drag to fly around.</td>
   </tr>
 </table>
 
@@ -393,6 +410,7 @@ Menus, players, notifications and loaders.
   <tr>
     <td width="33%" valign="top"><a href="components/story-cube"><img src="components/story-cube/preview.webp" alt="Story cube"></a><br><b><a href="components/story-cube">Story cube</a></b><br>Short stories on the faces of a turning cube. Tap to go on, hold to read in peace, swipe to visit the next person.</td>
     <td width="33%" valign="top"><a href="components/page-train"><img src="components/page-train/preview.png" alt="Page train"></a><br><b><a href="components/page-train">Page train</a></b><br>Page numbers as wagons. Pick a page and the train steams along the track until your wagon is under the lamp.</td>
+    <td width="33%" valign="top"><a href="components/shopping-trolley"><img src="components/shopping-trolley/preview.png" alt="Shopping trolley"></a><br><b><a href="components/shopping-trolley">Shopping trolley</a></b><br>A cart you can see filling up. Things you add hop off the shelf into the trolley, and a click on them puts them back.</td>
   </tr>
 </table>
 

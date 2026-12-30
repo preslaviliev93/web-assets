@@ -39,6 +39,9 @@ Whole pages, ready for your own words.
     <td width="50%" valign="top"><a href="resume-islands"><img src="resume-islands/preview.webp" alt="Résumé islands"></a><br><b><a href="resume-islands">Résumé islands</a></b><br>A CV drawn as a chain of islands. Sail from job to job and read what happened on each one.</td>
     <td width="50%" valign="top"><a href="app-landing"><img src="app-landing/preview.webp" alt="App landing page"></a><br><b><a href="app-landing">App landing page</a></b><br>A page for a plant-care app where the phone really works. Water the plant and it grows out of the screen and across the page.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="cinema-night"><img src="cinema-night/preview.webp" alt="Cinema night"></a><br><b><a href="cinema-night">Cinema night</a></b><br>A page for a small cinema. Choose tonight's film and the curtain closes, the scene changes and the audience never leaves.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

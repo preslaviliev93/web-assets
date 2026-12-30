@@ -1831,5 +1831,104 @@
     "height": 500,
     "js": true,
     "font": "Righteous, Nunito"
+  },
+  {
+    "slug": "fields/eye-chart",
+    "name": "Eye chart",
+    "blurb": "A text size picker for people who forgot their glasses. Choose the line you can read and the page follows.",
+    "tip": "It sets `--text` on the whole page, so use `font-size: var(--text)` wherever your words should grow.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Bitter"
+  },
+  {
+    "slug": "fields/sock-drawers",
+    "name": "Sock drawers",
+    "blurb": "A choice of four, kept in a chest of drawers. Each option slides open to show what is inside before you commit.",
+    "tip": "These are plain radio buttons, so the value goes along with any form and the arrow keys work.",
+    "width": 720,
+    "height": 450,
+    "js": false,
+    "font": "Baloo Bhai 2"
+  },
+  {
+    "slug": "forms/lost-cat",
+    "name": "Lost cat poster",
+    "blurb": "A form that draws the poster while you fill it in. Pick the fur, the pattern and the mood of your cat, then pin it up.",
+    "tip": "Every answer is a normal field. The poster only reads them, so the form also works with your own server.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Rowdies"
+  },
+  {
+    "slug": "forms/worry-shredder",
+    "name": "Worry shredder",
+    "blurb": "Write down what is bothering you, press one button and watch it go through the shredder. Nothing is ever sent.",
+    "tip": "The text never leaves the page. Listen for the `shredded` event if you want to say something kind afterwards.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Gaegu, Lilita One"
+  },
+  {
+    "slug": "tables/sowing-calendar",
+    "name": "Sowing calendar",
+    "blurb": "A year in the vegetable garden. Pick a month and the table shows only what you can do with your hands dirty right now.",
+    "tip": "Each plant has three ranges of months: sow, plant and pick. A range may run past December.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Grandstander"
+  },
+  {
+    "slug": "tables/snail-race",
+    "name": "Snail race",
+    "blurb": "A live ranking where the rows overtake each other. Six snails, one lettuce and absolutely no hurry.",
+    "tip": "Call `race.set(name, metres)` with your own numbers and the rows sort themselves with the same smooth move.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Chango, Nunito"
+  },
+  {
+    "slug": "dashboards/control-tower",
+    "name": "Control tower",
+    "blurb": "A radar screen with planes you can steer. Pick a flight, give it a heading and keep everybody a polite distance apart.",
+    "tip": "Planes are plain objects with a place, a heading and a height, so you can feed them from a real flight feed.",
+    "width": 1200,
+    "height": 750,
+    "js": true,
+    "font": "B612"
+  },
+  {
+    "slug": "templates/cinema-night",
+    "name": "Cinema night",
+    "blurb": "A page for a small cinema. Choose tonight's film and the curtain closes, the scene changes and the audience never leaves.",
+    "tip": "Each film has a name, a few times and one drawing for the screen. Swap the drawing for a trailer if you have one.",
+    "width": 1200,
+    "height": 750,
+    "js": true,
+    "font": "Limelight, Figtree"
+  },
+  {
+    "slug": "components/shopping-trolley",
+    "name": "Shopping trolley",
+    "blurb": "A cart you can see filling up. Things you add hop off the shelf into the trolley, and a click on them puts them back.",
+    "tip": "Your products live in one list. Read `cart` whenever you need the items and the total for the checkout.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Paytone One, Nunito"
+  },
+  {
+    "slug": "animated/black-hole",
+    "name": "Black hole",
+    "blurb": "A black hole that really bends light. The glowing ring behind it is lifted over the top, and you can drag to fly around.",
+    "tip": "Every pixel follows a ray of light past the hole. Lower `STEPS` in the shader if you need it to run on old phones.",
+    "width": 960,
+    "height": 600,
+    "js": true
   }
 ]

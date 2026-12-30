@@ -795,6 +795,56 @@ export const scenes = {
     pose: async (a) => { await a.page.evaluate(() => { document.scrollingElement.scrollTop = 1040; }); await a.wait(500); await a.over('.rocket', 0, .5, .5, 100); await a.wait(200); },
     act: async (a) => { await a.to(400, 250, 100); for (let i = 0; i < 14; i++) { await a.page.mouse.wheel(0, 100); await a.wait(120); } await a.wait(400); await a.click('.rocket'); await a.wait(2300); },
   },
+  'fields/eye-chart': {
+    fps: 24, quality: 70,
+    pose: async (a) => { await a.wait(600); },
+    act: async (a) => { await a.wait(500); for (const i of [4, 0, 1, 3, 2]) { await a.over('.eyechart label', i); await a.down(); await a.up(); await a.wait(850); } },
+  },
+  'fields/sock-drawers': {
+    fps: 24, quality: 70,
+    pose: async (a) => { await a.page.click('.drawers label >> nth=0'); await a.wait(700); },
+    act: async (a) => { await a.wait(400); for (const i of [0, 2, 3, 1]) { await a.over('.drawers label', i, .4, .5); await a.down(); await a.up(); await a.wait(900); } },
+  },
+  'forms/lost-cat': {
+    fps: 20, quality: 65,
+    pose: async (a) => { await a.wait(200); },
+    act: async (a) => { await a.wait(300); for (const s of ['[value="#2f3347"]', '[value="sweet"]', '[value="patches"]', '[value="#93a0b5"]']) { await a.click(`.lostcat ${s}`); await a.wait(520); } await a.click('.lostcat [name="cat"]'); await a.key('Control+a'); await a.type('Susan'); await a.wait(400); await a.click('.lostcat button'); await a.wait(2600); },
+  },
+  'forms/worry-shredder': {
+    fps: 24, quality: 65,
+    pose: async (a) => { await a.page.click('.shred button'); await a.to(5, 5, 20); await a.wait(1080); },
+    act: async (a) => { await a.wait(700); await a.click('.shred button'); await a.wait(3300); await a.click('.shred textarea'); await a.type('Mondays'); await a.wait(200); await a.click('.shred button'); await a.wait(3200); },
+  },
+  'tables/sowing-calendar': {
+    fps: 18, quality: 70,
+    pose: async (a) => { await a.page.click('.sowing button[value="4"]'); await a.wait(400); await a.to(5, 5, 20); },
+    act: async (a) => { await a.page.click('.sowing button[value="3"]'); await a.wait(500); for (const m of [4, 6, 8, 10, 1]) { await a.click(`.sowing button[value="${m}"]`); await a.wait(850); } },
+  },
+  'tables/snail-race': {
+    fps: 12, quality: 35,
+    pose: async (a) => { await a.wait(700); },
+    act: async (a) => { await a.wait(400); await a.click('.snails button'); await a.to(930, 580, 200); await a.wait(9500); },
+  },
+  'dashboards/control-tower': {
+    fps: 12, quality: 45,
+    pose: async (a) => { await a.wait(4500); },
+    act: async (a) => { await a.wait(900); await a.click('.tower [data-turn="30"]'); await a.wait(700); await a.click('.tower [data-turn="30"]'); await a.wait(900); await a.click('.tower-strip', 2); await a.wait(500); await a.click('.tower [data-climb="1000"]'); await a.wait(600); await a.click('.tower [data-turn="-30"]'); await a.wait(3500); },
+  },
+  'templates/cinema-night': {
+    fps: 16, quality: 60,
+    pose: async (a) => { await a.wait(300); },
+    act: async (a) => { await a.wait(500); for (const i of [2, 1, 3]) { await a.click('.cinema fieldset label', i); await a.wait(2100); } await a.click('.cinema-times button', 1); await a.wait(1200); },
+  },
+  'components/shopping-trolley': {
+    fps: 20, quality: 65,
+    pose: async (a) => { for (const i of [0, 1, 2, 3, 5, 4, 0]) { await a.page.click('.trolley-shelf button >> nth=' + i); await a.wait(90); } await a.wait(800); await a.page.click('.trolley-shelf button >> nth=2'); await a.wait(180); },
+    act: async (a) => { await a.wait(200); for (const i of [2, 0, 5, 4, 1, 3]) { await a.click('.trolley-shelf button', i, .5, .4); await a.wait(420); } await a.wait(400); await a.click('.trolley-items button', 2, .4, .4); await a.wait(1000); await a.click('.trolley-sum button'); await a.wait(700); },
+  },
+  'animated/black-hole': {
+    fps: 10, quality: 34, noPointer: true,
+    pose: async (a) => { await a.wait(1500); },
+    act: async (a) => { await a.wait(1500); await a.to(400, 200, 50); await a.down(); await a.to(620, 330, 1600); await a.up(); await a.wait(1000); await a.down(); await a.to(460, 170, 1600); await a.up(); await a.wait(1200); },
+  },
 };
 
 async function doodle(a, ms) {

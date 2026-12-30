@@ -55,6 +55,10 @@ Single inputs, all built on real form controls.
     <td width="50%" valign="top"><a href="paint-mixer"><img src="paint-mixer/preview.webp" alt="Paint mixer"></a><br><b><a href="paint-mixer">Paint mixer</a></b><br>Squeeze cyan, magenta and yellow into a bowl and mix any colour. It tells you what you made.</td>
     <td width="50%" valign="top"><a href="radio-tuner"><img src="radio-tuner/preview.webp" alt="Radio buttons"></a><br><b><a href="radio-tuner">Radio buttons</a></b><br>Radio buttons on an actual radio. Pick a station and the needle glides across the dial to it.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="eye-chart"><img src="eye-chart/preview.webp" alt="Eye chart"></a><br><b><a href="eye-chart">Eye chart</a></b><br>A text size picker for people who forgot their glasses. Choose the line you can read and the page follows.</td>
+    <td width="50%" valign="top"><a href="sock-drawers"><img src="sock-drawers/preview.webp" alt="Sock drawers"></a><br><b><a href="sock-drawers">Sock drawers</a></b><br>A choice of four, kept in a chest of drawers. Each option slides open to show what is inside before you commit.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

@@ -55,6 +55,9 @@ Menus, players, notifications and loaders.
     <td width="50%" valign="top"><a href="story-cube"><img src="story-cube/preview.webp" alt="Story cube"></a><br><b><a href="story-cube">Story cube</a></b><br>Short stories on the faces of a turning cube. Tap to go on, hold to read in peace, swipe to visit the next person.</td>
     <td width="50%" valign="top"><a href="page-train"><img src="page-train/preview.webp" alt="Page train"></a><br><b><a href="page-train">Page train</a></b><br>Page numbers as wagons. Pick a page and the train steams along the track until your wagon is under the lamp.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="shopping-trolley"><img src="shopping-trolley/preview.webp" alt="Shopping trolley"></a><br><b><a href="shopping-trolley">Shopping trolley</a></b><br>A cart you can see filling up. Things you add hop off the shelf into the trolley, and a click on them puts them back.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

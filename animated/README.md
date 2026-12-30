@@ -67,6 +67,9 @@ Physics, shaders and things that flip.
     <td width="50%" valign="top"><a href="clockwork"><img src="clockwork/preview.webp" alt="Clockwork"></a><br><b><a href="clockwork">Clockwork</a></b><br>A train of gears you can wind with one handle. Every wheel turns at the speed its teeth allow, down to a tiny bell.</td>
     <td width="50%" valign="top"><a href="pixel-fire"><img src="pixel-fire/preview.webp" alt="Pixel campfire"></a><br><b><a href="pixel-fire">Pixel campfire</a></b><br>A crackling fire made of a few hundred square pixels. Throw on a log and it roars, or let it burn down to a glow.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="black-hole"><img src="black-hole/preview.webp" alt="Black hole"></a><br><b><a href="black-hole">Black hole</a></b><br>A black hole that really bends light. The glowing ring behind it is lifted over the top, and you can drag to fly around.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

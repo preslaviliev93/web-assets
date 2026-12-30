@@ -45,6 +45,10 @@ Complete forms with validation and a finished state.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="receipt-checkout"><img src="receipt-checkout/preview.webp" alt="Receipt checkout"></a><br><b><a href="receipt-checkout">Receipt checkout</a></b><br>A checkout where the receipt prints out line by line as you fill in the form, and tears off when you pay.</td>
+    <td width="50%" valign="top"><a href="lost-cat"><img src="lost-cat/preview.webp" alt="Lost cat poster"></a><br><b><a href="lost-cat">Lost cat poster</a></b><br>A form that draws the poster while you fill it in. Pick the fur, the pattern and the mood of your cat, then pin it up.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="worry-shredder"><img src="worry-shredder/preview.webp" alt="Worry shredder"></a><br><b><a href="worry-shredder">Worry shredder</a></b><br>Write down what is bothering you, press one button and watch it go through the shredder. Nothing is ever sent.</td>
   </tr>
 </table>
 

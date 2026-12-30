@@ -39,6 +39,10 @@ Data people can sort, compare and read.
     <td width="50%" valign="top"><a href="movable-columns"><img src="movable-columns/preview.webp" alt="Movable columns"></a><br><b><a href="movable-columns">Movable columns</a></b><br>Drag a heading to put columns in the order you like, pull its edge to resize, and switch columns off.</td>
     <td width="50%" valign="top"><a href="recipe-scaler"><img src="recipe-scaler/preview.webp" alt="Recipe scaler"></a><br><b><a href="recipe-scaler">Recipe scaler</a></b><br>An ingredient table that follows the number of people, in grams or cups, with sensible fractions and a pot that grows.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="sowing-calendar"><img src="sowing-calendar/preview.webp" alt="Sowing calendar"></a><br><b><a href="sowing-calendar">Sowing calendar</a></b><br>A year in the vegetable garden. Pick a month and the table shows only what you can do with your hands dirty right now.</td>
+    <td width="50%" valign="top"><a href="snail-race"><img src="snail-race/preview.webp" alt="Snail race"></a><br><b><a href="snail-race">Snail race</a></b><br>A live ranking where the rows overtake each other. Six snails, one lettuce and absolutely no hurry.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

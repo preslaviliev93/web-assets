@@ -35,6 +35,9 @@ Full screens with live charts and working controls.
     <td width="50%" valign="top"><a href="aquarium"><img src="aquarium/preview.webp" alt="Aquarium keeper"></a><br><b><a href="aquarium">Aquarium keeper</a></b><br>A tank full of named fish. Feed them, dim the lights, and click a fish to read its file.</td>
     <td width="50%" valign="top"><a href="sound-desk"><img src="sound-desk/preview.webp" alt="Sound desk"></a><br><b><a href="sound-desk">Sound desk</a></b><br>A mixing desk for a five-piece band. Push the faders, mute a player and watch the levels and the stage react.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="control-tower"><img src="control-tower/preview.webp" alt="Control tower"></a><br><b><a href="control-tower">Control tower</a></b><br>A radar screen with planes you can steer. Pick a flight, give it a heading and keep everybody a polite distance apart.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

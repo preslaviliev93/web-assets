@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control tower</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .tower {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      height: 100vh;
+      min-height: 640px;
+      background: #f2efe4;
+      color: #15303a;
+      font: 400 17px/1.35 B612, "Trebuchet MS", sans-serif;
+
+      & .tower-map { position: relative; min-width: 0; min-height: 0; background: #0b5c55; } & .tower-map > svg { width: 100%; height: 100%; display: block; } & h1 { position: absolute; left: 26px; top: 22px; margin: 0; color: #fff; font-size: 27px; line-height: 1.15; pointer-events: none; } & h1 span { display: block; font-weight: 400; font-size: 17px; }
+      & [data-plane] { cursor: pointer; } & [data-plane] text { fill: #fff; font-size: 14px; } & [data-plane].is-on path:first-of-type { fill: #ffd447; } & [data-plane].is-near circle { stroke: #ff6a55; stroke-width: 4; animation: tower-warn .5s infinite alternate; }
+      & aside { display: flex; flex-direction: column; gap: 9px; padding: 18px; overflow: auto; } & .tower-strip { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; padding: 9px 14px; border: 0; border-left: 11px solid var(--c); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; } & .tower-strip b { font-size: 19px; } & .tower-strip span:nth-of-type(odd) { text-align: right; } & .tower-strip[aria-pressed="true"] { background: #ffd447; } & .tower-strip:disabled { opacity: .5; cursor: default; }
+      & .tower-say { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; } & .tower-say p { grid-column: 1 / -1; margin: 0; padding: 12px 14px; min-height: 46px; background: #15303a; color: #fff; } & .tower-say button { padding: 13px 6px; border: 0; background: #0b7d72; color: #fff; font: inherit; cursor: pointer; } & .tower-say button:hover { background: #0a5f57; } & button:focus-visible { outline: 3px solid #e4502e; outline-offset: 2px; }
+      @media (max-width: 860px) { grid-template-columns: 1fr; height: auto; & .tower-map { height: 390px; } & .tower-map h1 { left: 14px; top: 12px; font-size: 20px; } }
+    }
+    @keyframes tower-warn { to { opacity: .2; } }
+    @media (prefers-reduced-motion: reduce) { .tower * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <section class="tower"><div class="tower-map"><svg viewBox="-420 -375 840 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Radar map"><path d="M-520-420h1040v330q-120 40-170 130t-170 60-210 110-140 180h-350z" fill="#0f6f63" /><g fill="none" stroke="#4fae9f" stroke-opacity=".55" stroke-width="1.500"><circle r="110" /><circle r="220" /><circle r="330" /><path d="M-420 0h840M0-375v750" /></g><path data-sweep fill="#7ff0d5" opacity=".16" /><path d="M-60 26L60-26" stroke="#f2efe4" stroke-width="13" /><path d="M-52 22L52-22" stroke="#0b5c55" stroke-width="2" stroke-dasharray="9 7" /><g data-trails fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.500" stroke-dasharray="2 7" stroke-linecap="round"></g><g data-planes></g></svg><h1>Puddle Airport<span data-count></span></h1></div>
+    <aside><div class="tower-strips" style="display:contents"></div><div class="tower-say"><p aria-live="polite"></p><button type="button" data-turn="-30">Turn left</button><button type="button" data-turn="30">Turn right</button><button type="button" data-climb="1000">Climb</button><button type="button" data-climb="-1000">Descend</button></div></aside></section>
+  <script>
+    {
+      document.querySelectorAll('.tower').forEach((box) => {
+        const $ = (s) => box.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, svgNS = 'http://www.w3.org/2000/svg';
+        // way is the heading in degrees, where 0 is north. The height is in feet.
+        const planes = [
+          { id: 'BUN 41', from: 'Oslo', x: -310, y: -120, way: 96, high: 7000, c: '#ff8f3f' }, { id: 'OWL 7', from: 'Lisbon', x: 120, y: 290, way: 338, high: 4000, c: '#5fc4ff' }, { id: 'MOO 230', from: 'Cork', x: 300, y: -210, way: 236, high: 5000, c: '#ff7fae' },
+          { id: 'JAM 18', from: 'Lyon', x: -190, y: 240, way: 24, high: 3000, c: '#c39bff' }, { id: 'SOX 99', from: 'Riga', x: 330, y: 80, way: 262, high: 6000, c: '#9be25a' },
+        ];
+        let chosen = planes[0], last = 0, sweep = 0, told = 0;
+        const rad = (d) => (d - 90) * Math.PI / 180, turnTo = (a, b) => ((b - a + 540) % 360) - 180;
+
+        for (const p of planes) {
+          Object.assign(p, { goal: p.way, aim: p.high, trail: [], tick: 0 });
+          p.el = document.createElementNS(svgNS, 'g');
+          p.el.dataset.plane = p.id;
+          p.el.innerHTML = '<circle r="30" fill="#0000" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><g><path d="M0-17q4 3 4 11l14 10v5L4 5v8l5 4v3l-9-3-9 3v-3l5-4V5l-14 4V4L-4-6q0-8 4-11z" fill="#fff"/></g><text x="38" y="-6"></text><text x="38" y="11"></text>';
+          p.line = document.createElementNS(svgNS, 'path');
+          $('[data-planes]').append(p.el);
+          $('[data-trails]').append(p.line);
+          p.strip = document.createElement('button');
+          p.strip.type = 'button';
+          p.strip.className = 'tower-strip';
+          p.strip.style.setProperty('--c', p.c);
+          p.strip.innerHTML = '<b></b><span></span><span></span><span></span>';
+          $('.tower-strips').append(p.strip);
+          for (const el of [p.el, p.strip]) el.addEventListener('click', () => choose(p));
+        }
+        function choose(p) {
+          chosen = p;
+          planes.forEach((q) => { q.el.classList.toggle('is-on', q === p); q.strip.setAttribute('aria-pressed', q === p); });
+          say(`${p.id}, go ahead.`);
+        }
+        const say = (t) => { $('.tower-say p').textContent = t; };
+        const name = (d) => String(((Math.round(d / 10) * 10 + 359) % 360) + 1).padStart(3, '0');
+        box.querySelectorAll('[data-turn]').forEach((b) => b.addEventListener('click', () => { chosen.goal = (chosen.goal + Number(b.dataset.turn) + 360) % 360; say(`${chosen.id}, turning to ${name(chosen.goal)}.`); write(); }));
+        box.querySelectorAll('[data-climb]').forEach((b) => b.addEventListener('click', () => { chosen.aim = Math.max(1000, Math.min(12000, chosen.aim + Number(b.dataset.climb))); say(`${chosen.id}, ${chosen.aim > chosen.high ? 'climbing' : 'descending'} to ${chosen.aim} feet.`); write(); }));
+
+        function write() {
+          for (const p of planes) {
+            const [b, a, c, d] = p.strip.children;
+            b.textContent = p.id; a.textContent = `${Math.round(p.high / 100) * 100} ft`; c.textContent = `from ${p.from}`; d.textContent = p.near ? 'Too close' : `heading ${name(p.goal)}`;
+            const t = p.el.querySelectorAll('text');
+            t[0].textContent = p.id; t[1].textContent = `${Math.round(p.high / 100)} ${p.aim > p.high + 40 ? 'up' : p.aim < p.high - 40 ? 'down' : ''}`;
+          }
+          const close = planes.filter((p) => p.near).length;
+          $('[data-count]').textContent = `${planes.length} in the air, ${close ? `${close} too close` : 'all calm'}`;
+        }
+        function step(now) {
+          const dt = Math.min(.05, (now - last) / 1000 || .016);
+          last = now;
+          sweep = (sweep + dt * 60) % 360;
+          for (const p of planes) {
+            p.way = (p.way + Math.max(-26 * dt, Math.min(26 * dt, turnTo(p.way, p.goal))) + 360) % 360;
+            p.high += Math.max(-420 * dt, Math.min(420 * dt, p.aim - p.high));
+            if (!calm) { p.x += Math.cos(rad(p.way)) * 13 * dt; p.y += Math.sin(rad(p.way)) * 13 * dt; }
+            // Planes that reach the edge turn back towards the airport.
+            if (Math.hypot(p.x, p.y) > 345 && Math.abs(turnTo(p.goal, Math.atan2(-p.y, -p.x) * 57.296 + 90)) > 80) p.goal = (Math.atan2(-p.y, -p.x) * 57.296 + 90 + 360) % 360;
+            if (now - p.tick > 700) { p.tick = now; p.trail.push(`${p.x.toFixed(1)} ${p.y.toFixed(1)}`); if (p.trail.length > 16) p.trail.shift(); p.line.setAttribute('d', `M${p.trail.join('L')}`); }
+            p.el.setAttribute('transform', `translate(${p.x} ${p.y})`);
+            p.el.querySelector('g').setAttribute('transform', `rotate(${p.way})`);
+            p.near = planes.some((q) => q !== p && Math.hypot(p.x - q.x, p.y - q.y) < 90 && Math.abs(p.high - q.high) < 900);
+            p.el.classList.toggle('is-near', p.near);
+          }
+          const a = rad(sweep), b = rad(sweep - 38), R = 520;
+          $('[data-sweep]').setAttribute('d', calm ? '' : `M0 0L${Math.cos(a) * R} ${Math.sin(a) * R}A${R} ${R} 0 0 0 ${Math.cos(b) * R} ${Math.sin(b) * R}z`);
+          if (now - told > 300) { told = now; write(); }
+          requestAnimationFrame(step);
+        }
+        choose(chosen);
+        write();
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>

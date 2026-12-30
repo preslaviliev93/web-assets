@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinema night</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&amp;family=Figtree:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .cinema {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #1b4b8f;
+      color: #fff;
+      font: 500 18px/1.4 Figtree, "Trebuchet MS", sans-serif;
+
+      & header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 40px; } & h1 { margin: 0; font: 400 38px/1 Limelight, Georgia, serif; } & header p { margin: 0; }
+      & .cinema-room { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 44px; padding: 6px 40px 130px; align-items: center; }
+      & .cinema-stage { position: relative; aspect-ratio: 16 / 9.6; border: 15px solid #f2b632; border-bottom-width: 24px; overflow: hidden; background: #111; } & .cinema-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      & .cinema-curtain { position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, #a5152f 0 14px, #d32545 14px 34px, #ef3e5e 34px 42px, #d32545 42px 56px); transition: transform .8s cubic-bezier(.6, 0, .3, 1); } & .cinema-curtain:nth-of-type(1) { left: 0; transform-origin: 0 0; transform: scaleX(.14); } & .cinema-curtain:nth-of-type(2) { right: 0; transform-origin: 100% 0; transform: scaleX(.14); } & .is-shut .cinema-curtain { transform: none; } & .cinema-stage::after { content: ""; position: absolute; inset: 0 0 auto; height: 42px; background: radial-gradient(ellipse at 50% 0, #ef3e5e 0 62%, #0000 64%) 0 0 / 84px 42px; }
+      & fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 3px; } & legend { margin-bottom: 8px; } & fieldset label { position: relative; padding: 11px 16px; font: 400 25px/1.15 Limelight, Georgia, serif; cursor: pointer; } & fieldset label:hover { background: #2a61b0; } & fieldset label:has(:checked) { background: #f2b632; color: #14294f; } & fieldset input { position: absolute; opacity: 0; } & label:has(:focus-visible) { outline: 3px solid #fff; }
+      & .cinema-about { min-height: 5.600em; margin: 16px 0 12px; } & .cinema-times { display: flex; gap: 9px; flex-wrap: wrap; } & .cinema-times button { padding: 12px 17px; border: 0; background: #fff; color: #14294f; font: inherit; font-weight: 700; cursor: pointer; } & .cinema-times button:hover { background: #ffd9e0; } & .cinema-times button[aria-pressed="true"] { background: #ef3e5e; color: #1b0510; } & button:focus-visible { outline: 3px solid #f2b632; outline-offset: 3px; } & output { display: block; margin-top: 12px; min-height: 1.4em; font-weight: 700; }
+      & .cinema-heads { position: absolute; left: 0; bottom: -4px; width: 100%; height: 132px; pointer-events: none; } & .cinema-heads g { transform-box: fill-box; transform-origin: 50% 100%; animation: cinema-nod 5s infinite ease-in-out; animation-delay: var(--d); }
+      @media (max-width: 860px) { & header { padding: 16px 14px 8px; flex-wrap: wrap; gap: 4px; } & h1 { font-size: 30px; } & .cinema-room { grid-template-columns: 1fr; padding: 6px 14px 130px; gap: 20px; } & .cinema-stage { border-width: 9px; } }
+    }
+    @keyframes cinema-nod { 0%, 70%, 100% { rotate: 0deg; } 80% { rotate: 5deg; } 90% { rotate: -3deg; } }
+    @media (prefers-reduced-motion: reduce) { .cinema * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="cinema"><header><h1>The Little Regal</h1><p>One screen, 48 seats, real butter</p></header><div class="cinema-room"><div class="cinema-stage"><svg viewBox="0 0 640 384" preserveAspectRatio="xMidYMid slice" role="img"></svg><div class="cinema-curtain"></div><div class="cinema-curtain"></div></div><div><fieldset><legend>Tonight, choose one</legend></fieldset><p class="cinema-about"></p><div class="cinema-times"></div><output></output></div></div><svg class="cinema-heads" viewBox="0 0 1200 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></main>
+  <script>
+    {
+      document.querySelectorAll('.cinema').forEach((page) => {
+        const $ = (s) => page.querySelector(s), stage = $('.cinema-stage'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const films = [
+          { name: 'Moon Dentist', about: 'She fixes teeth. He has none. The moon has a gap where a tooth should be. 94 minutes, some drilling.', times: ['18:00', '20:15', '22:30'], art: '<path d="M0 0h640v384H0z" fill="#2a1a5e"/><g fill="#fff"><circle cx="70" cy="80" r="3"/><circle cx="150" cy="190" r="2"/><circle cx="560" cy="90" r="3"/><circle cx="600" cy="230" r="2"/><circle cx="480" cy="60" r="2"/><circle cx="96" cy="270" r="3"/></g><circle cx="320" cy="180" r="128" fill="#ffe9a3"/><circle cx="266" cy="130" r="18" fill="#f1cf6d"/><circle cx="386" cy="112" r="12" fill="#f1cf6d"/><circle cx="278" cy="166" r="9" fill="#2a1a5e"/><circle cx="358" cy="166" r="9" fill="#2a1a5e"/><path d="M256 206h128q-8 58-64 58t-64-58z" fill="#7a1e3a"/><path d="M262 206h22v22h-20zM288 206h24v24h-24zM342 206h36l-3 21h-33z" fill="#fff"/><path d="M130 384q0-70 50-78l110-66" stroke="#4fd0c0" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M290 240l30-14" stroke="#fff" stroke-width="7" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0" dur="3s" repeatCount="indefinite"/>' },
+          { name: 'The Slow Heist', about: 'Three friends steal a bank. The whole bank. They have a tractor and a very long weekend. 121 minutes.', times: ['17:30', '20:00'], art: '<path d="M0 0h640v384H0z" fill="#ff9d4d"/><circle cx="500" cy="150" r="66" fill="#ffe08a"/><path d="M0 300h640v84H0z" fill="#8c3b1f"/><g><path d="M300 178l130-56 130 56z" fill="#fff"/><path d="M312 178h236v104H312z" fill="#f3e6d2"/><path d="M328 190h22v80h-22zM374 190h22v80h-22zM464 190h22v80h-22zM510 190h22v80h-22z" fill="#d2b48f"/><path d="M412 212h36v70h-36z" fill="#5b2412"/><path d="M296 282h268v14H296z" fill="#5b2412"/><circle cx="340" cy="304" r="15" fill="#2b1108"/><circle cx="520" cy="304" r="15" fill="#2b1108"/><path d="M212 266h92" stroke="#2b1108" stroke-width="5"/><path d="M96 206h70v58H96zM60 236h152v40H60z" fill="#2c8f5b"/><path d="M106 214h50v28h-50z" fill="#c9f0ff"/><circle cx="188" cy="286" r="32" fill="#2b1108"/><circle cx="188" cy="286" r="14" fill="#ffe08a"/><circle cx="80" cy="298" r="20" fill="#2b1108"/><circle cx="80" cy="298" r="8" fill="#ffe08a"/><animateTransform attributeName="transform" type="translate" values="40 0;-40 0;40 0" dur="16s" repeatCount="indefinite"/></g>' },
+          { name: 'Attack of the Geese', about: 'It was a nice pond. Then they came back, and they remembered every single face. 88 minutes, very loud.', times: ['21:00', '23:15'], art: '<path d="M0 0h640v384H0z" fill="#5fcf8e"/><path d="M0 250h640v134H0z" fill="#2b8fc4"/><g fill="#fff"><path d="M130 384V150q0-56 46-56t42 50q0 18-18 18-4 0-12-4v226z"/><path d="M300 384V96q0-68 56-68t50 60q0 22-22 22-6 0-14-6v280z"/><path d="M500 384V176q0-50 42-50t38 46q0 16-16 16-4 0-12-4v200z"/></g><g fill="#ff7a1f"><path d="M216 122l58 12-58 20zM404 62l72 16-72 24zM578 152l52 12-52 16z"/></g><g fill="#14294f"><circle cx="190" cy="126" r="8"/><circle cx="374" cy="66" r="10"/><circle cx="556" cy="154" r="7"/></g><path d="M174 108l28 10M352 44l36 14M542 138l26 8" stroke="#14294f" stroke-width="9" stroke-linecap="round"/>' },
+          { name: 'Soup for Two', about: 'He orders the last bowl. So does she. There is one spoon and a very patient waiter. 102 minutes, warm.', times: ['17:45', '19:50', '21:55'], art: '<path d="M0 0h640v384H0z" fill="#f2668b"/><path d="M0 296h640v88H0z" fill="#fff0dc"/><path d="M196 206h248q-6 96-124 96t-124-96z" fill="#2f5fd0"/><ellipse cx="320" cy="206" rx="124" ry="25" fill="#ffb13d"/><g stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"><path d="M270 164q-20-26 0-50t0-50"/><path d="M370 164q20-26 0-50t0-50"/><path d="M320 130q-34-40-6-56 14-4 20 8 8-12 22-6 24 16-36 54z" fill="#fff" stroke-width="3"/><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></g><path d="M52 384V252q0-46 44-46t44 46v132zM500 384V252q0-46 44-46t44 46v132z" fill="#14294f"/><circle cx="96" cy="166" r="40" fill="#f3b98b"/><circle cx="544" cy="166" r="40" fill="#8a5232"/><path d="M56 162q0-46 44-42 38 4 36 34-40 2-80 8zM584 162q4-52-40-48-44 0-40 50 20-24 80-2z" fill="#3a1b12"/><path d="M116 176q8 6 14 0M510 176q8 6 14 0" stroke="#14294f" stroke-width="5" fill="none" stroke-linecap="round"/>' },
+        ];
+        let film = films[0], time = '', change = 0;
+        $('.cinema-heads').innerHTML = Array.from({ length: 11 }, (_, i) => { const x = 40 + i * 112, c = ['#0f2b57', '#122f5f'][i % 2], hat = ['', `<path d="M${x - 34} 40q34-44 68 0z" fill="${c}"/><path d="M${x - 48} 42h96v9h-96z" fill="${c}"/>`, `<circle cx="${x}" cy="16" r="16" fill="${c}"/>`, '', `<circle cx="${x - 30}" cy="34" r="15" fill="${c}"/><circle cx="${x + 30}" cy="34" r="15" fill="${c}"/>`][i * 3 % 5]; return `<g style="--d:${-i * 1.300}s"><path d="M${x - 56} 140q0-44 56-44t56 44z" fill="${c}"/><circle cx="${x}" cy="62" r="33" fill="${c}"/>${hat}</g>`; }).join('');
+        $('fieldset').insertAdjacentHTML('beforeend', films.map((f, i) => `<label><input type="radio" name="film" value="${i}"${i ? '' : ' checked'}>${f.name}</label>`).join(''));
+
+        function write() {
+          $('.cinema-about').textContent = film.about;
+          $('.cinema-times').innerHTML = film.times.map((t) => `<button type="button" aria-pressed="false">${t}</button>`).join('');
+          $('output').textContent = '';
+        }
+        function draw() { $('.cinema-stage > svg').innerHTML = `<g>${film.art}</g>`; $('.cinema-stage > svg').setAttribute('aria-label', `A scene from ${film.name}`); }
+        $('fieldset').addEventListener('change', async ({ target }) => {
+          film = films[target.value];
+          write();
+          const mine = ++change;
+          if (calm) return draw();
+          stage.classList.add('is-shut');
+          await new Promise((done) => setTimeout(done, 850));
+          if (mine !== change) return; // somebody already picked another film
+          draw();
+          stage.classList.remove('is-shut');
+        });
+        $('.cinema-times').addEventListener('click', ({ target }) => {
+          if (target.tagName !== 'BUTTON') return;
+          time = target.textContent;
+          for (const b of $('.cinema-times').children) b.setAttribute('aria-pressed', b === target);
+          $('output').textContent = `Two seats at ${time}. Save us some popcorn.`;
+        });
+        write();
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>
