@@ -1536,5 +1536,103 @@
     "height": 800,
     "js": true,
     "font": "Gabarito"
+  },
+  {
+    "slug": "animated/firefly-jar",
+    "name": "Firefly jar",
+    "blurb": "A jar of fireflies on a summer night. Open the lid and they drift out, then hold your pointer still and they gather around it.",
+    "tip": "Change `count` for more fireflies. They are drawn on one canvas, so a few hundred is no problem.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Delius"
+  },
+  {
+    "slug": "animated/snow-globe",
+    "name": "Snow globe",
+    "blurb": "Grab the globe and shake it. The snow swirls up, hangs in the water and settles on the roofs again.",
+    "tip": "The harder you shake, the more snow lifts. Swap the little town for your own drawing inside the glass.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Mountains of Christmas"
+  },
+  {
+    "slug": "animated/newtons-cradle",
+    "name": "Newton's cradle",
+    "blurb": "Five steel fruits on strings. Pull one, two or three aside and let go, and the same number swings out on the far side.",
+    "tip": "Energy fades slowly through `loss`. Set it to 1 for a cradle that never stops.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Chango, Nunito"
+  },
+  {
+    "slug": "animated/jellyfish",
+    "name": "Jellyfish",
+    "blurb": "A slow drift of glowing jellyfish. They push away from your pointer and trail their arms behind them.",
+    "tip": "Every jelly has a hue, a size and a pulse. Add more to the `jellies` list to fill the sea.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/marble-run",
+    "name": "Marble run",
+    "blurb": "Marbles roll down a run you build yourself. Turn the wooden planks and see if you can land them in the cup.",
+    "tip": "Planks are a list with a position, length and angle. Gravity, bounce and marble size are the first line of the script.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Lilita One"
+  },
+  {
+    "slug": "animated/hourglass",
+    "name": "Hourglass",
+    "blurb": "Real grains of sand, one by one. Turn the glass over whenever you want and the pile avalanches back down.",
+    "tip": "The sand is a small grid of falling cells. Read `share()` to use it as a timer or a loading state.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Forum"
+  },
+  {
+    "slug": "animated/neon-sign",
+    "name": "Neon sign",
+    "blurb": "A motel sign that buzzes on tube by tube, with a broken letter that never quite behaves. Click any part to switch it.",
+    "tip": "Each tube is an SVG path with a colour. Text is drawn as real letters with a dark copy for the switched off glass.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Pacifico, Tilt Neon"
+  },
+  {
+    "slug": "animated/ink-water",
+    "name": "Ink in water",
+    "blurb": "Drop ink into a bowl of water and drag to stir it. The colours curl, stretch and slowly fade.",
+    "tip": "The colours are set in `inks`. It runs on the graphics card with plain WebGL and no library.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Gluten"
+  },
+  {
+    "slug": "animated/dandelion",
+    "name": "Dandelion",
+    "blurb": "Blow a dandelion clock. Move fast across it and the seeds tear off, drift away and grow into new ones.",
+    "tip": "Seeds break loose at the pointer speed set in `hold`. Each one that lands grows a small flower.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Caveat Brush"
+  },
+  {
+    "slug": "animated/pendulum-wave",
+    "name": "Pendulum wave",
+    "blurb": "Fifteen lamps on strings of different lengths. Let go together, they fall out of step, make waves and meet again.",
+    "tip": "The whole pattern repeats after `round` seconds. Each lamp makes one more swing than its neighbour in that time.",
+    "width": 960,
+    "height": 600,
+    "js": true
   }
 ]

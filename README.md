@@ -1,6 +1,6 @@
 # Web assets
 
-**160 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**170 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -310,6 +310,22 @@ Physics, shaders and things that flip.
   <tr>
     <td width="33%" valign="top"><a href="animated/kaleidoscope"><img src="animated/kaleidoscope/preview.png" alt="Kaleidoscope"></a><br><b><a href="animated/kaleidoscope">Kaleidoscope</a></b><br>Drag to turn the tube. Loose beads tumble inside and the mirrors turn them into a star.</td>
     <td width="33%" valign="top"><a href="animated/pluck-strings"><img src="animated/pluck-strings/preview.png" alt="Pluck the strings"></a><br><b><a href="animated/pluck-strings">Pluck the strings</a></b><br>Six strings that bend, snap back and ring with a real synthesised sound. Strum across them all.</td>
+    <td width="33%" valign="top"><a href="animated/firefly-jar"><img src="animated/firefly-jar/preview.webp" alt="Firefly jar"></a><br><b><a href="animated/firefly-jar">Firefly jar</a></b><br>A jar of fireflies on a summer night. Open the lid and they drift out, then hold your pointer still and they gather around it.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/snow-globe"><img src="animated/snow-globe/preview.png" alt="Snow globe"></a><br><b><a href="animated/snow-globe">Snow globe</a></b><br>Grab the globe and shake it. The snow swirls up, hangs in the water and settles on the roofs again.</td>
+    <td width="33%" valign="top"><a href="animated/newtons-cradle"><img src="animated/newtons-cradle/preview.png" alt="Newton's cradle"></a><br><b><a href="animated/newtons-cradle">Newton's cradle</a></b><br>Five steel fruits on strings. Pull one, two or three aside and let go, and the same number swings out on the far side.</td>
+    <td width="33%" valign="top"><a href="animated/jellyfish"><img src="animated/jellyfish/preview.png" alt="Jellyfish"></a><br><b><a href="animated/jellyfish">Jellyfish</a></b><br>A slow drift of glowing jellyfish. They push away from your pointer and trail their arms behind them.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/marble-run"><img src="animated/marble-run/preview.png" alt="Marble run"></a><br><b><a href="animated/marble-run">Marble run</a></b><br>Marbles roll down a run you build yourself. Turn the wooden planks and see if you can land them in the cup.</td>
+    <td width="33%" valign="top"><a href="animated/hourglass"><img src="animated/hourglass/preview.png" alt="Hourglass"></a><br><b><a href="animated/hourglass">Hourglass</a></b><br>Real grains of sand, one by one. Turn the glass over whenever you want and the pile avalanches back down.</td>
+    <td width="33%" valign="top"><a href="animated/neon-sign"><img src="animated/neon-sign/preview.webp" alt="Neon sign"></a><br><b><a href="animated/neon-sign">Neon sign</a></b><br>A motel sign that buzzes on tube by tube, with a broken letter that never quite behaves. Click any part to switch it.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/ink-water"><img src="animated/ink-water/preview.png" alt="Ink in water"></a><br><b><a href="animated/ink-water">Ink in water</a></b><br>Drop ink into a bowl of water and drag to stir it. The colours curl, stretch and slowly fade.</td>
+    <td width="33%" valign="top"><a href="animated/dandelion"><img src="animated/dandelion/preview.png" alt="Dandelion"></a><br><b><a href="animated/dandelion">Dandelion</a></b><br>Blow a dandelion clock. Move fast across it and the seeds tear off, drift away and grow into new ones.</td>
+    <td width="33%" valign="top"><a href="animated/pendulum-wave"><img src="animated/pendulum-wave/preview.png" alt="Pendulum wave"></a><br><b><a href="animated/pendulum-wave">Pendulum wave</a></b><br>Fifteen lamps on strings of different lengths. Let go together, they fall out of step, make waves and meet again.</td>
   </tr>
 </table>
 

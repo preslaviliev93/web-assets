@@ -37,6 +37,26 @@ Physics, shaders and things that flip.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="pluck-strings"><img src="pluck-strings/preview.webp" alt="Pluck the strings"></a><br><b><a href="pluck-strings">Pluck the strings</a></b><br>Six strings that bend, snap back and ring with a real synthesised sound. Strum across them all.</td>
+    <td width="50%" valign="top"><a href="firefly-jar"><img src="firefly-jar/preview.webp" alt="Firefly jar"></a><br><b><a href="firefly-jar">Firefly jar</a></b><br>A jar of fireflies on a summer night. Open the lid and they drift out, then hold your pointer still and they gather around it.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="snow-globe"><img src="snow-globe/preview.webp" alt="Snow globe"></a><br><b><a href="snow-globe">Snow globe</a></b><br>Grab the globe and shake it. The snow swirls up, hangs in the water and settles on the roofs again.</td>
+    <td width="50%" valign="top"><a href="newtons-cradle"><img src="newtons-cradle/preview.webp" alt="Newton's cradle"></a><br><b><a href="newtons-cradle">Newton's cradle</a></b><br>Five steel fruits on strings. Pull one, two or three aside and let go, and the same number swings out on the far side.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="jellyfish"><img src="jellyfish/preview.webp" alt="Jellyfish"></a><br><b><a href="jellyfish">Jellyfish</a></b><br>A slow drift of glowing jellyfish. They push away from your pointer and trail their arms behind them.</td>
+    <td width="50%" valign="top"><a href="marble-run"><img src="marble-run/preview.webp" alt="Marble run"></a><br><b><a href="marble-run">Marble run</a></b><br>Marbles roll down a run you build yourself. Turn the wooden planks and see if you can land them in the cup.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="hourglass"><img src="hourglass/preview.webp" alt="Hourglass"></a><br><b><a href="hourglass">Hourglass</a></b><br>Real grains of sand, one by one. Turn the glass over whenever you want and the pile avalanches back down.</td>
+    <td width="50%" valign="top"><a href="neon-sign"><img src="neon-sign/preview.webp" alt="Neon sign"></a><br><b><a href="neon-sign">Neon sign</a></b><br>A motel sign that buzzes on tube by tube, with a broken letter that never quite behaves. Click any part to switch it.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="ink-water"><img src="ink-water/preview.webp" alt="Ink in water"></a><br><b><a href="ink-water">Ink in water</a></b><br>Drop ink into a bowl of water and drag to stir it. The colours curl, stretch and slowly fade.</td>
+    <td width="50%" valign="top"><a href="dandelion"><img src="dandelion/preview.webp" alt="Dandelion"></a><br><b><a href="dandelion">Dandelion</a></b><br>Blow a dandelion clock. Move fast across it and the seeds tear off, drift away and grow into new ones.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="pendulum-wave"><img src="pendulum-wave/preview.webp" alt="Pendulum wave"></a><br><b><a href="pendulum-wave">Pendulum wave</a></b><br>Fifteen lamps on strings of different lengths. Let go together, they fall out of step, make waves and meet again.</td>
   </tr>
 </table>
 

@@ -645,6 +645,56 @@ export const scenes = {
     pose: async (a) => { for (let i = 0; i < 6; i++) await a.page.click('.sprout-water'); await a.wait(4900); },
     act: async (a) => { await a.wait(400); for (let i = 0; i < 6; i++) { await a.click('.sprout-water'); await a.wait(480); } await a.wait(1700); },
   },
+  'animated/firefly-jar': {
+    fps: 16, quality: 45,
+    pose: async (a) => { await a.page.click('.jar7 button'); await a.to(300, 230, 200); await a.wait(3600); },
+    act: async (a) => { await a.wait(600); await a.click('.jar7 button'); await a.wait(600); await a.to(240, 230, 900); await a.wait(2600); await a.to(720, 200, 1200); await a.wait(1700); },
+  },
+  'animated/snow-globe': {
+    fps: 18, quality: 60,
+    pose: async (a) => { await a.page.focus('.globe-ball'); await a.key('Enter'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(2800); },
+    act: async (a) => { await a.wait(400); await a.over('.globe-ball', 0, .5, .4, 300); await a.down(); for (const dx of [130, -140, 130, -110]) await a.to(480 + dx, 230, 210); await a.to(480, 230, 200); await a.up(); await a.wait(4200); },
+  },
+  'animated/newtons-cradle': {
+    fps: 24, quality: 65,
+    pose: async (a) => { await a.over('.cradle-skin', 1, .5, .5, 50); await a.down(); await a.to(170, 300, 200); await a.wait(300); },
+    act: async (a) => { await a.wait(2200); await a.over('.cradle-skin', 1, .5, .5, 300); await a.down(); await a.to(190, 330, 600); await a.wait(200); await a.up(); await a.wait(3300); },
+  },
+  'animated/jellyfish': {
+    fps: 12, quality: 28,
+    pose: async (a) => { await a.wait(2600); },
+    act: async (a) => { await a.to(5, 590, 50); await a.wait(1500); await a.to(430, 330, 1300); await a.to(700, 330, 1300); await a.wait(1700); },
+  },
+  'animated/marble-run': {
+    fps: 22, quality: 65,
+    pose: async (a) => { await a.wait(5200); },
+    act: async (a) => { await a.wait(3600); const [x, y] = await a.center('.marbles-plank rect', 3); await a.to(x + 65, y + 10, 400); await a.down(); await a.to(x + 62, y - 26, 600); await a.wait(1400); await a.to(x + 65, y + 11, 600); await a.up(); await a.wait(2200); },
+  },
+  'animated/hourglass': {
+    fps: 18, quality: 70,
+    pose: async (a) => { await a.wait(6500); },
+    act: async (a) => { await a.wait(3600); await a.click('.sandglass button', 0, .5, .4); await a.wait(3600); },
+  },
+  'animated/neon-sign': {
+    fps: 16, quality: 55,
+    pose: async (a) => { await a.wait(3600); },
+    act: async (a) => { await a.page.reload(); await a.wait(3900); await a.page.locator('.neon [role]').nth(0).dispatchEvent('click'); await a.wait(700); await a.page.locator('.neon [role]').nth(0).dispatchEvent('click'); await a.wait(1600); },
+  },
+  'animated/ink-water': {
+    fps: 12, quality: 28,
+    pose: async (a) => { await a.wait(2300); await a.to(200, 420, 50); await a.down(); await a.to(480, 200, 500); await a.to(800, 420, 500); await a.up(); await a.wait(1100); },
+    act: async (a) => { await a.wait(500); await a.to(180, 420, 200); await a.down(); await a.to(420, 180, 700); await a.to(760, 400, 800); await a.up(); await a.wait(600); await a.click('.ink label', 1); await a.to(800, 160, 300); await a.down(); await a.to(500, 380, 700); await a.to(260, 200, 700); await a.up(); await a.wait(2400); },
+  },
+  'animated/dandelion': {
+    fps: 12, quality: 30,
+    pose: async (a) => { await a.page.click('.clock9 button'); await a.wait(1300); },
+    act: async (a) => { await a.wait(600); await a.click('.clock9 button'); await a.wait(3200); await a.to(330, 230, 300); await a.to(640, 280, 260); await a.wait(300); await a.click('.clock9 button'); await a.wait(3300); },
+  },
+  'animated/pendulum-wave': {
+    fps: 13, quality: 35,
+    pose: async (a) => { await a.wait(2100); },
+    act: async (a) => { await a.to(480, 450, 100); await a.down(); await a.to(260, 420, 500); await a.wait(200); await a.up(); await a.wait(7400); },
+  },
 };
 
 async function doodle(a, ms) {
