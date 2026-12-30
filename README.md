@@ -1,6 +1,6 @@
 # Web assets
 
-**120 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**130 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -149,6 +149,22 @@ Complete forms with validation and a finished state.
   <tr>
     <td width="33%" valign="top"><a href="forms/fill-the-gaps"><img src="forms/fill-the-gaps/preview.webp" alt="Fill in the gaps"></a><br><b><a href="forms/fill-the-gaps">Fill in the gaps</a></b><br>A sign-up written as one friendly sentence, with fields that grow to fit the words.</td>
     <td width="33%" valign="top"><a href="forms/bike-repair"><img src="forms/bike-repair/preview.webp" alt="Point at the problem"></a><br><b><a href="forms/bike-repair">Point at the problem</a></b><br>Instead of a long dropdown, click the part of the bike that is broken. The questions follow.</td>
+    <td width="33%" valign="top"><a href="forms/mailbox-signup"><img src="forms/mailbox-signup/preview.webp" alt="Mailbox sign-up"></a><br><b><a href="forms/mailbox-signup">Mailbox sign-up</a></b><br>A newsletter form that posts your address. The envelope flies into the mailbox, the door shuts and the flag goes up.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="forms/table-booking"><img src="forms/table-booking/preview.webp" alt="Table booking"></a><br><b><a href="forms/table-booking">Table booking</a></b><br>Choose a time and party size, then pick your own table on the floor plan. Your guests sit down as you add them.</td>
+    <td width="33%" valign="top"><a href="forms/chat-form"><img src="forms/chat-form/preview.webp" alt="Chat form"></a><br><b><a href="forms/chat-form">Chat form</a></b><br>A contact form that talks. It asks one thing at a time, checks each answer and reads it all back at the end.</td>
+    <td width="33%" valign="top"><a href="forms/cake-order"><img src="forms/cake-order/preview.png" alt="Cake order"></a><br><b><a href="forms/cake-order">Cake order</a></b><br>Build a birthday cake: tiers, flavours, candles and a piped message, drawn as you go and priced on the spot.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="forms/ballot-box"><img src="forms/ballot-box/preview.webp" alt="Ballot box"></a><br><b><a href="forms/ballot-box">Ballot box</a></b><br>A poll on a paper slip. Your vote folds, drops through the slot and the box shows the running count.</td>
+    <td width="33%" valign="top"><a href="forms/moving-van"><img src="forms/moving-van/preview.png" alt="Moving van quote"></a><br><b><a href="forms/moving-van">Moving van quote</a></b><br>Add your furniture and watch it stack up in the van. The price follows how full it gets.</td>
+    <td width="33%" valign="top"><a href="forms/name-badge"><img src="forms/name-badge/preview.png" alt="Name badge"></a><br><b><a href="forms/name-badge">Name badge</a></b><br>An event sign-up that writes your badge while you type. The badge hangs from a lanyard and swings with every key.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="forms/bug-report"><img src="forms/bug-report/preview.png" alt="Bug report"></a><br><b><a href="forms/bug-report">Bug report</a></b><br>A report form with the bug crawling on it. The worse you say it is, the bigger it gets, until you send it and a jar comes down.</td>
+    <td width="33%" valign="top"><a href="forms/tip-jar"><img src="forms/tip-jar/preview.png" alt="Donation jar"></a><br><b><a href="forms/tip-jar">Donation jar</a></b><br>Choose an amount and that many coins drop into the jar, right up to the goal line.</td>
+    <td width="33%" valign="top"><a href="forms/receipt-checkout"><img src="forms/receipt-checkout/preview.png" alt="Receipt checkout"></a><br><b><a href="forms/receipt-checkout">Receipt checkout</a></b><br>A checkout where the receipt prints out line by line as you fill in the form, and tears off when you pay.</td>
   </tr>
 </table>
 

@@ -1136,5 +1136,105 @@
     "height": 600,
     "js": true,
     "font": "Yellowtail, Barlow Condensed"
+  },
+  {
+    "slug": "forms/mailbox-signup",
+    "name": "Mailbox sign-up",
+    "blurb": "A newsletter form that posts your address. The envelope flies into the mailbox, the door shuts and the flag goes up.",
+    "tip": "Send the address in the `submit` handler where the comment is. The animation only plays when the email is valid.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Caprasimo, Figtree"
+  },
+  {
+    "slug": "forms/table-booking",
+    "name": "Table booking",
+    "blurb": "Choose a time and party size, then pick your own table on the floor plan. Your guests sit down as you add them.",
+    "tip": "Tables are data in the script: seats, position and the times they are taken. The choice ends up in a hidden `table` input.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Fraunces, Karla"
+  },
+  {
+    "slug": "forms/chat-form",
+    "name": "Chat form",
+    "blurb": "A contact form that talks. It asks one thing at a time, checks each answer and reads it all back at the end.",
+    "tip": "Edit the `questions` list: each has a `name`, the text, and either `type` or `choices`. The `done` event carries every answer.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Nunito"
+  },
+  {
+    "slug": "forms/cake-order",
+    "name": "Cake order",
+    "blurb": "Build a birthday cake: tiers, flavours, candles and a piped message, drawn as you go and priced on the spot.",
+    "tip": "Prices and colours sit at the top of the script. Every choice is a normal form field, so `FormData` has the whole order.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Pacifico, Poppins"
+  },
+  {
+    "slug": "forms/ballot-box",
+    "name": "Ballot box",
+    "blurb": "A poll on a paper slip. Your vote folds, drops through the slot and the box shows the running count.",
+    "tip": "Set the starting counts with `data-votes`. Listen for `vote` to save the choice, and send back real totals.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Zilla Slab"
+  },
+  {
+    "slug": "forms/moving-van",
+    "name": "Moving van quote",
+    "blurb": "Add your furniture and watch it stack up in the van. The price follows how full it gets.",
+    "tip": "Each item has a size in blocks, `w` by `h`, and the van is 13 by 6. Change `base` and `perBlock` to set your prices.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Bungee, Rubik"
+  },
+  {
+    "slug": "forms/name-badge",
+    "name": "Name badge",
+    "blurb": "An event sign-up that writes your badge while you type. The badge hangs from a lanyard and swings with every key.",
+    "tip": "Add your own colours as radio inputs with a `--c` value. Long names shrink to fit on their own.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Bagel Fat One, Space Grotesk"
+  },
+  {
+    "slug": "forms/bug-report",
+    "name": "Bug report",
+    "blurb": "A report form with the bug crawling on it. The worse you say it is, the bigger it gets, until you send it and a jar comes down.",
+    "tip": "Swap the questions for yours. The bug avoids the pointer and grows with the `severity` radio group.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Chivo"
+  },
+  {
+    "slug": "forms/tip-jar",
+    "name": "Donation jar",
+    "blurb": "Choose an amount and that many coins drop into the jar, right up to the goal line.",
+    "tip": "Set `data-goal` and `data-raised` on the form. One coin stands for `data-coin` dollars.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Grandstander"
+  },
+  {
+    "slug": "forms/receipt-checkout",
+    "name": "Receipt checkout",
+    "blurb": "A checkout where the receipt prints out line by line as you fill in the form, and tears off when you pay.",
+    "tip": "Edit the `cart`, the delivery prices and the `codes` object in the script. Amounts are kept in cents.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "VT323, Sora"
   }
 ]

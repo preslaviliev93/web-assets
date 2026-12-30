@@ -472,6 +472,46 @@ export const scenes = {
     pose: async (a) => { await a.page.check('.tuner [value="Garage Hour"]', { force: true }); await a.wait(1100); },
     act: async (a) => { await a.wait(200); await a.click('.tuner label', 0); await a.wait(900); await a.click('.tuner label', 4); await a.wait(1400); await a.click('.tuner label', 1); await a.wait(1400); },
   },
+  'forms/mailbox-signup': {
+    pose: async (a) => { await a.page.fill('.mailbox input', 'nora@mail.com'); await a.page.evaluate(() => { document.querySelector('.mailbox').requestSubmit(); }); await a.wait(100); await a.page.evaluate(() => document.getAnimations().forEach((n) => { n.pause(); n.currentTime = 800; })); },
+    act: async (a) => { await a.click('.mailbox input'); await a.type('nora@mail.com', 55); await a.click('.mailbox button'); await a.wait(3000); },
+  },
+  'forms/table-booking': {
+    act: async (a) => { await a.wait(300); await a.click('[data-sizes] label', 6); await a.wait(600); await a.click('.table-spot', 6, .5, .5); await a.wait(800); await a.click('[data-sizes] label', 2); await a.wait(700); await a.click('.is-times label', 0); await a.wait(700); await a.click('.table-spot', 7, .5, .5); await a.wait(600); await a.click('.table-side > button'); await a.wait(1100); },
+  },
+  'forms/chat-form': {
+    pose: async (a) => { await a.page.click('.chat form button'); await a.wait(1200); await a.type('Under the kitchen sink', 2); await a.key('Enter'); await a.wait(1200); await a.type('Sam Okafor', 2); await a.key('Enter'); await a.wait(1300); },
+    act: async (a) => { await a.wait(300); await a.click('.chat form button'); await a.wait(1100); await a.type('Under the kitchen sink', 40); await a.key('Enter'); await a.wait(1100); await a.type('Sam', 90); await a.key('Enter'); await a.wait(1100); await a.type('555 0142', 60); await a.key('Enter'); await a.wait(1100); await a.click('.chat form button', 1); await a.wait(2300); },
+  },
+  'forms/cake-order': {
+    pose: async (a) => { await a.page.check('.cake [name="tiers"][value="3"]', { force: true }); await a.wait(700); },
+    act: async (a) => { await a.wait(400); await a.click('.cake [name="tiers"]', 2); await a.wait(800); await a.click('.cake-swatch', 1); await a.wait(800); await a.page.focus('.cake [name="candles"]'); for (let i = 0; i < 3; i++) { await a.key('ArrowRight'); await a.wait(130); } await a.page.evaluate(() => { const m = document.querySelector('.cake [type="text"]'); m.focus(); m.select(); }); await a.type('Nine, Ada!', 80); await a.wait(400); await a.click('.cake-swatch', 3); await a.wait(1100); },
+  },
+  'forms/ballot-box': {
+    pose: async (a) => { await a.page.check('.ballot input >> nth=1'); },
+    act: async (a) => { await a.wait(200); await a.click('.ballot label', 1, .2); await a.wait(400); await a.click('.ballot button'); await a.wait(3300); },
+  },
+  'forms/moving-van': {
+    pose: async (a) => { for (const i of [3, 5, 2, 4]) { await a.page.locator(`.van fieldset >> nth=${i}`).locator('[data-by="1"]').click(); } await a.page.evaluate(() => document.activeElement.blur()); await a.wait(700); },
+    act: async (a) => { await a.wait(300); for (const n of [7, 11, 5, 5, 9]) { await a.click('.van [data-by]', n); await a.wait(420); } await a.wait(300); await a.click('.van-go'); await a.wait(2500); },
+  },
+  'forms/name-badge': {
+    pose: async (a) => { await a.page.fill('.badge [name="name"]', 'Imani'); await a.page.fill('.badge [name="job"]', 'Bridge engineer'); await a.page.fill('.badge [name="ask"]', 'sourdough disasters'); await a.page.check('.badge [value="#ffc531"]', { force: true }); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(500); },
+    fps: 15, quality: 50,
+    act: async (a) => { await a.click('.badge [name="name"]'); await a.type('Imani', 90); await a.click('.badge [name="job"]'); await a.type('Bridge engineer', 35); await a.click('.badge [name="ask"]'); await a.type('sourdough', 50); await a.click('.badge fieldset label', 2); await a.wait(500); await a.click('.badge button'); await a.wait(1600); },
+  },
+  'forms/bug-report': {
+    pose: async (a) => { await a.page.fill('.bug [name="title"]', 'The save button moos'); await a.page.fill('.bug textarea', 'Saving a photo of a cow, to be fair'); await a.page.evaluate(() => { Math.random = () => .42; }); await a.page.check('.bug [value="4"]', { force: true }); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(1100); },
+    act: async (a) => { await a.click('.bug [name="title"]', 0, .4); await a.type('The save button moos', 45); for (const n of [1, 2, 3]) { await a.click('.bug fieldset label', n); await a.wait(650); } await a.click('.bug button', 0, .2); await a.wait(2300); },
+  },
+  'forms/tip-jar': {
+    pose: async (a) => { await a.page.check('.jar [value="60"]', { force: true }); await a.page.evaluate(() => document.querySelector('.jar').requestSubmit()); await a.wait(820); },
+    act: async (a) => { await a.wait(200); await a.click('.jar button'); await a.wait(1300); await a.click('.jar fieldset label', 2); await a.wait(300); await a.click('.jar button'); await a.wait(1800); await a.click('.jar-own input'); await a.type('140', 120); await a.click('.jar button'); await a.wait(2700); },
+  },
+  'forms/receipt-checkout': {
+    pose: async (a) => { await a.page.fill('.till [name="name"]', 'Oscar Lindqvist'); await a.page.fill('.till [name="street"]', '14 Mill Lane'); await a.page.fill('.till [name="city"]', 'Malmo'); await a.page.fill('.till [name="code"]', 'TEAPOT'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(1300); },
+    act: async (a) => { await a.wait(700); await a.click('.till [name="name"]'); await a.type('Oscar Lindqvist', 45); await a.click('.till [name="street"]'); await a.type('14 Mill Lane', 45); await a.click('.till [name="city"]'); await a.type('Malmo', 60); await a.click('.till [name="code"]'); await a.type('TEAPOT', 90); await a.wait(300); await a.click('.till button'); await a.wait(1700); },
+  },
 };
 
 async function doodle(a, ms) {

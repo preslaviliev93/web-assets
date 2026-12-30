@@ -25,6 +25,26 @@ Complete forms with validation and a finished state.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="bike-repair"><img src="bike-repair/preview.webp" alt="Point at the problem"></a><br><b><a href="bike-repair">Point at the problem</a></b><br>Instead of a long dropdown, click the part of the bike that is broken. The questions follow.</td>
+    <td width="50%" valign="top"><a href="mailbox-signup"><img src="mailbox-signup/preview.webp" alt="Mailbox sign-up"></a><br><b><a href="mailbox-signup">Mailbox sign-up</a></b><br>A newsletter form that posts your address. The envelope flies into the mailbox, the door shuts and the flag goes up.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="table-booking"><img src="table-booking/preview.webp" alt="Table booking"></a><br><b><a href="table-booking">Table booking</a></b><br>Choose a time and party size, then pick your own table on the floor plan. Your guests sit down as you add them.</td>
+    <td width="50%" valign="top"><a href="chat-form"><img src="chat-form/preview.webp" alt="Chat form"></a><br><b><a href="chat-form">Chat form</a></b><br>A contact form that talks. It asks one thing at a time, checks each answer and reads it all back at the end.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="cake-order"><img src="cake-order/preview.webp" alt="Cake order"></a><br><b><a href="cake-order">Cake order</a></b><br>Build a birthday cake: tiers, flavours, candles and a piped message, drawn as you go and priced on the spot.</td>
+    <td width="50%" valign="top"><a href="ballot-box"><img src="ballot-box/preview.webp" alt="Ballot box"></a><br><b><a href="ballot-box">Ballot box</a></b><br>A poll on a paper slip. Your vote folds, drops through the slot and the box shows the running count.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="moving-van"><img src="moving-van/preview.webp" alt="Moving van quote"></a><br><b><a href="moving-van">Moving van quote</a></b><br>Add your furniture and watch it stack up in the van. The price follows how full it gets.</td>
+    <td width="50%" valign="top"><a href="name-badge"><img src="name-badge/preview.webp" alt="Name badge"></a><br><b><a href="name-badge">Name badge</a></b><br>An event sign-up that writes your badge while you type. The badge hangs from a lanyard and swings with every key.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="bug-report"><img src="bug-report/preview.webp" alt="Bug report"></a><br><b><a href="bug-report">Bug report</a></b><br>A report form with the bug crawling on it. The worse you say it is, the bigger it gets, until you send it and a jar comes down.</td>
+    <td width="50%" valign="top"><a href="tip-jar"><img src="tip-jar/preview.webp" alt="Donation jar"></a><br><b><a href="tip-jar">Donation jar</a></b><br>Choose an amount and that many coins drop into the jar, right up to the goal line.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="receipt-checkout"><img src="receipt-checkout/preview.webp" alt="Receipt checkout"></a><br><b><a href="receipt-checkout">Receipt checkout</a></b><br>A checkout where the receipt prints out line by line as you fill in the form, and tears off when you pay.</td>
   </tr>
 </table>
 
