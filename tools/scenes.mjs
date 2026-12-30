@@ -430,6 +430,48 @@ export const scenes = {
     pose: async (a) => { await a.page.mouse.move(250, 160); await a.down(); await a.wait(110); await a.up(); },
     act: async (a) => { await a.wait(200); await a.click('.jelly', 0, .3, .4); await a.wait(900); await a.click('.jelly', 0, .8, .6); await a.wait(700); await a.click('.jelly', 1, .6, .3); await a.wait(1700); },
   },
+  'fields/tape-measure': {
+    pose: async (a) => { await a.page.fill('.tape input', '41.5'); await a.page.evaluate(() => document.activeElement.blur()); },
+    act: async (a) => { await a.wait(200); await a.over('.tape-case', 0, .5, .8); await a.down(); await a.to(640, 330, 900); await a.wait(200); await a.to(180, 330, 1000); await a.wait(200); await a.to(470, 330, 700); await a.up(); await a.wait(800); },
+  },
+  'fields/torch-search': {
+    pose: async (a) => { await a.page.fill('.torch input', 'fairy'); await a.wait(1200); },
+    act: async (a) => { await a.click('.torch input'); await a.type('ta', 200); await a.wait(900); await a.type('x', 200); await a.wait(900); for (let i = 0; i < 3; i++) await a.key('Backspace'); await a.type('sk', 220); await a.wait(900); await a.key('Backspace'); await a.wait(300); await a.key('ArrowDown'); await a.wait(800); await a.key('ArrowDown'); await a.wait(1000); },
+  },
+  'fields/scoop-rating': {
+    pose: async (a) => { await a.page.check('.scoops [value="4"]', { force: true }); await a.wait(1400); },
+    act: async (a) => { await a.wait(200); await a.click('.scoops label', 1); await a.wait(1200); await a.click('.scoops label', 4); await a.wait(1600); await a.click('.scoops label', 2); await a.wait(1100); },
+  },
+  'fields/giraffe-height': {
+    pose: async (a) => { await a.page.fill('.giraffe input', '188'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(600); },
+    act: async (a) => { await a.wait(200); await a.over('.giraffe input', 0, .5, .36); await a.down(); await a.to(475, 100, 800); await a.wait(300); await a.to(475, 400, 900); await a.wait(200); await a.to(475, 200, 700); await a.up(); await a.wait(900); },
+  },
+  'fields/currency-notes': {
+    pose: async (a) => { await a.page.evaluate(() => { document.querySelectorAll('.notes select')[1].value = 'GBP'; document.querySelector('.notes select').dispatchEvent(new Event('change')); }); },
+    act: async (a) => { await a.wait(200); await a.click('.notes button'); await a.wait(1000); await a.page.evaluate(() => { document.querySelector('.notes input').focus(); document.querySelector('.notes input').select(); }); await a.type('9000', 130); await a.wait(600); await a.click('.notes button'); await a.wait(900); await a.page.selectOption('.notes select >> nth=1', 'USD'); await a.wait(1000); },
+  },
+  'fields/plug-checks': {
+    pose: async (a) => { for (const v of ['coffee', 'fan']) await a.page.check(`.plugs [value="${v}"]`, { force: true }); await a.wait(500); },
+    act: async (a) => { await a.wait(200); for (const i of [3, 1, 2]) { await a.click('.plugs label', i, .5, .5); await a.wait(650); } await a.wait(900); await a.click('.plugs label', 0, .5, .5); await a.wait(1100); },
+  },
+  'fields/wind-compass': {
+    fps: 18, quality: 55,
+    pose: async (a) => { await a.wait(600); },
+    act: async (a) => { await a.wait(200); const [x, y] = await a.center('.compass svg'); const at = (d) => [x + Math.sin(d * Math.PI / 180) * 138, y - Math.cos(d * Math.PI / 180) * 138]; await a.to(...at(55), 400); await a.down(); for (let d = 55; d <= 290; d += 9) await a.to(...at(d), 34); await a.up(); await a.wait(900); await a.to(...at(200), 300); await a.down(); await a.wait(60); await a.up(); await a.wait(900); },
+  },
+  'fields/ghost-email': {
+    pose: async (a) => { await a.click('.ghost input'); await a.type('milo.stern@g', 5); await a.wait(700); await a.page.addStyleTag({ content: '.ghost-body svg{animation:none!important}' }); },
+    act: async (a) => { await a.click('.ghost input', 0, .4); await a.type('milo@', 110); await a.wait(700); await a.type('ou', 200); await a.wait(800); await a.key('Tab'); await a.wait(800); await a.page.fill('.ghost input', 'milo'); await a.type('@gmial.com', 80); await a.wait(900); await a.click('.ghost button'); await a.wait(1000); },
+  },
+  'fields/paint-mixer': {
+    fps: 14, quality: 45,
+    act: async (a) => { await a.wait(200); const go = async (n, f) => { const v = await a.page.locator('.mixer [type="range"]').nth(n).inputValue(); await a.over('.mixer [type="range"]', n, .03 + v / 100 * .94, .5); await a.down(); await a.over('.mixer [type="range"]', n, .03 + f * .94, .5, 600); await a.up(); await a.wait(100); }; await go(1, .05); await go(0, .85); await go(1, .6); await a.wait(500); },
+  },
+  'fields/radio-tuner': {
+    fps: 16, quality: 45,
+    pose: async (a) => { await a.page.check('.tuner [value="Garage Hour"]', { force: true }); await a.wait(1100); },
+    act: async (a) => { await a.wait(200); await a.click('.tuner label', 0); await a.wait(900); await a.click('.tuner label', 4); await a.wait(1400); await a.click('.tuner label', 1); await a.wait(1400); },
+  },
 };
 
 async function doodle(a, ms) {

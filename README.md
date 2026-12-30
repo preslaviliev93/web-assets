@@ -1,6 +1,6 @@
 # Web assets
 
-**110 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**120 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -107,6 +107,22 @@ Single inputs, all built on real form controls.
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="fields/signature-pad"><img src="fields/signature-pad/preview.webp" alt="Signature pad"></a><br><b><a href="fields/signature-pad">Signature pad</a></b><br>Sign with a mouse, finger or pen. Quick strokes run thin and slow ones thick, like real ink.</td>
+    <td width="33%" valign="top"><a href="fields/tape-measure"><img src="fields/tape-measure/preview.webp" alt="Tape measure slider"></a><br><b><a href="fields/tape-measure">Tape measure slider</a></b><br>Pull the case along and the tape comes out of it, with real centimetre marks to read.</td>
+    <td width="33%" valign="top"><a href="fields/torch-search"><img src="fields/torch-search/preview.png" alt="Torch search"></a><br><b><a href="fields/torch-search">Torch search</a></b><br>Search in the dark. The torch swings to the first match and lights it up, and the arrow keys move the beam.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/scoop-rating"><img src="fields/scoop-rating/preview.webp" alt="Ice cream rating"></a><br><b><a href="fields/scoop-rating">Ice cream rating</a></b><br>Rate from one to five scoops. They drop onto the cone, squash and wobble.</td>
+    <td width="33%" valign="top"><a href="fields/giraffe-height"><img src="fields/giraffe-height/preview.png" alt="Giraffe height"></a><br><b><a href="fields/giraffe-height">Giraffe height</a></b><br>A height picker where the giraffe stretches its neck to match. Shows centimetres and feet.</td>
+    <td width="33%" valign="top"><a href="fields/currency-notes"><img src="fields/currency-notes/preview.png" alt="Currency notes"></a><br><b><a href="fields/currency-notes">Currency notes</a></b><br>Two linked amounts on banknotes. Type on either one, or swap them and they change places.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/plug-checks"><img src="fields/plug-checks/preview.webp" alt="Plug-in checkboxes"></a><br><b><a href="fields/plug-checks">Plug-in checkboxes</a></b><br>Four checkboxes as plugs over a power strip. Tick one and its plug drops in and the gadget comes to life.</td>
+    <td width="33%" valign="top"><a href="fields/wind-compass"><img src="fields/wind-compass/preview.webp" alt="Wind compass"></a><br><b><a href="fields/wind-compass">Wind compass</a></b><br>Turn the arrow to set a direction. The boat leans, the waves follow and the label names the wind.</td>
+    <td width="33%" valign="top"><a href="fields/ghost-email"><img src="fields/ghost-email/preview.webp" alt="Ghost email"></a><br><b><a href="fields/ghost-email">Ghost email</a></b><br>A small ghost finishes your email address, and points out typos like "gmial". Tab accepts.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/paint-mixer"><img src="fields/paint-mixer/preview.webp" alt="Paint mixer"></a><br><b><a href="fields/paint-mixer">Paint mixer</a></b><br>Squeeze cyan, magenta and yellow into a bowl and mix any colour. It tells you what you made.</td>
+    <td width="33%" valign="top"><a href="fields/radio-tuner"><img src="fields/radio-tuner/preview.webp" alt="Radio buttons"></a><br><b><a href="fields/radio-tuner">Radio buttons</a></b><br>Radio buttons on an actual radio. Pick a station and the needle glides across the dial to it.</td>
   </tr>
 </table>
 

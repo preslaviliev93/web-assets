@@ -1036,5 +1036,105 @@
     "height": 450,
     "js": true,
     "font": "Chango"
+  },
+  {
+    "slug": "fields/tape-measure",
+    "name": "Tape measure slider",
+    "blurb": "Pull the case along and the tape comes out of it, with real centimetre marks to read.",
+    "tip": "Set `max` and `value` on the range input. The marks are drawn to match, and `data-unit` changes the label.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Archivo"
+  },
+  {
+    "slug": "fields/torch-search",
+    "name": "Torch search",
+    "blurb": "Search in the dark. The torch swings to the first match and lights it up, and the arrow keys move the beam.",
+    "tip": "Replace the list items with your own links. Every item is a normal link, so it works without the light too.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Bricolage Grotesque"
+  },
+  {
+    "slug": "fields/scoop-rating",
+    "name": "Ice cream rating",
+    "blurb": "Rate from one to five scoops. They drop onto the cone, squash and wobble.",
+    "tip": "It is a plain radio group named `rating`. Change the flavours with the `--c` colour on each scoop.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Sniglet"
+  },
+  {
+    "slug": "fields/giraffe-height",
+    "name": "Giraffe height",
+    "blurb": "A height picker where the giraffe stretches its neck to match. Shows centimetres and feet.",
+    "tip": "Set the range with `min` and `max` on the input. The neck follows `--at`, a number from 0 to 1.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Lilita One"
+  },
+  {
+    "slug": "fields/currency-notes",
+    "name": "Currency notes",
+    "blurb": "Two linked amounts on banknotes. Type on either one, or swap them and they change places.",
+    "tip": "The `rates` object is demo data with one euro as the base. Replace it with rates from your own source.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Playfair Display"
+  },
+  {
+    "slug": "fields/plug-checks",
+    "name": "Plug-in checkboxes",
+    "blurb": "Four checkboxes as plugs over a power strip. Tick one and its plug drops in and the gadget comes to life.",
+    "tip": "Each one is a normal checkbox named `power`. Swap the small drawings and labels for your own options.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Quicksand"
+  },
+  {
+    "slug": "fields/wind-compass",
+    "name": "Wind compass",
+    "blurb": "Turn the arrow to set a direction. The boat leans, the waves follow and the label names the wind.",
+    "tip": "The angle is kept in a hidden input named `wind`, in degrees. Arrow keys turn it by 5, Page Up and Page Down by 45.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Righteous"
+  },
+  {
+    "slug": "fields/ghost-email",
+    "name": "Ghost email",
+    "blurb": "A small ghost finishes your email address, and points out typos like \"gmial\". Tab accepts.",
+    "tip": "Edit the `domains` list, most common first. The field stays a normal `type=\"email\"` input.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Comfortaa"
+  },
+  {
+    "slug": "fields/paint-mixer",
+    "name": "Paint mixer",
+    "blurb": "Squeeze cyan, magenta and yellow into a bowl and mix any colour. It tells you what you made.",
+    "tip": "Read the result from the hidden input named `colour`. The mix works like paint, so more of everything gets darker.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Outfit"
+  },
+  {
+    "slug": "fields/radio-tuner",
+    "name": "Radio buttons",
+    "blurb": "Radio buttons on an actual radio. Pick a station and the needle glides across the dial to it.",
+    "tip": "Place each station with `--at`, from 0 to 100. It is a real radio group named `station`, so arrow keys tune it.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Yellowtail, Barlow Condensed"
   }
 ]

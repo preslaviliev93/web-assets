@@ -35,6 +35,26 @@ Single inputs, all built on real form controls.
     <td width="50%" valign="top"><a href="clock-hands"><img src="clock-hands/preview.webp" alt="Clock hands time picker"></a><br><b><a href="clock-hands">Clock hands time picker</a></b><br>Set a time by turning the hands of a clock. The hour hand follows the minutes, as it should.</td>
     <td width="50%" valign="top"><a href="signature-pad"><img src="signature-pad/preview.webp" alt="Signature pad"></a><br><b><a href="signature-pad">Signature pad</a></b><br>Sign with a mouse, finger or pen. Quick strokes run thin and slow ones thick, like real ink.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="tape-measure"><img src="tape-measure/preview.webp" alt="Tape measure slider"></a><br><b><a href="tape-measure">Tape measure slider</a></b><br>Pull the case along and the tape comes out of it, with real centimetre marks to read.</td>
+    <td width="50%" valign="top"><a href="torch-search"><img src="torch-search/preview.webp" alt="Torch search"></a><br><b><a href="torch-search">Torch search</a></b><br>Search in the dark. The torch swings to the first match and lights it up, and the arrow keys move the beam.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="scoop-rating"><img src="scoop-rating/preview.webp" alt="Ice cream rating"></a><br><b><a href="scoop-rating">Ice cream rating</a></b><br>Rate from one to five scoops. They drop onto the cone, squash and wobble.</td>
+    <td width="50%" valign="top"><a href="giraffe-height"><img src="giraffe-height/preview.webp" alt="Giraffe height"></a><br><b><a href="giraffe-height">Giraffe height</a></b><br>A height picker where the giraffe stretches its neck to match. Shows centimetres and feet.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="currency-notes"><img src="currency-notes/preview.webp" alt="Currency notes"></a><br><b><a href="currency-notes">Currency notes</a></b><br>Two linked amounts on banknotes. Type on either one, or swap them and they change places.</td>
+    <td width="50%" valign="top"><a href="plug-checks"><img src="plug-checks/preview.webp" alt="Plug-in checkboxes"></a><br><b><a href="plug-checks">Plug-in checkboxes</a></b><br>Four checkboxes as plugs over a power strip. Tick one and its plug drops in and the gadget comes to life.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="wind-compass"><img src="wind-compass/preview.webp" alt="Wind compass"></a><br><b><a href="wind-compass">Wind compass</a></b><br>Turn the arrow to set a direction. The boat leans, the waves follow and the label names the wind.</td>
+    <td width="50%" valign="top"><a href="ghost-email"><img src="ghost-email/preview.webp" alt="Ghost email"></a><br><b><a href="ghost-email">Ghost email</a></b><br>A small ghost finishes your email address, and points out typos like "gmial". Tab accepts.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="paint-mixer"><img src="paint-mixer/preview.webp" alt="Paint mixer"></a><br><b><a href="paint-mixer">Paint mixer</a></b><br>Squeeze cyan, magenta and yellow into a bowl and mix any colour. It tells you what you made.</td>
+    <td width="50%" valign="top"><a href="radio-tuner"><img src="radio-tuner/preview.webp" alt="Radio buttons"></a><br><b><a href="radio-tuner">Radio buttons</a></b><br>Radio buttons on an actual radio. Pick a station and the needle glides across the dial to it.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)
