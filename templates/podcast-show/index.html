@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast show</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .show {
+      min-height: 100vh;
+      display: grid;
+      grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1.050fr);
+      background: #ffcb1f;
+      color: #1f1147;
+      font: 500 18px/1.45 "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+
+      & .show-left { padding: 44px 24px 24px 52px; display: flex; flex-direction: column; min-width: 0; }
+      & h1 { margin: 0; font-size: 76px; font-weight: 800; line-height: .9; letter-spacing: -.045em; }
+      & .show-left > p { margin: 14px 0 0; max-width: 36ch; }
+      & .show-thing { flex: 1; display: grid; place-items: center; min-height: 290px; } & .show-thing svg { width: min(360px, 90%); overflow: visible; }
+      & .show-spin { transform-box: view-box; transform-origin: 150px 150px; animation: show-spin 5s linear infinite paused; } & .is-playing .show-spin { animation-play-state: running; } &.is-playing .show-spin { animation-play-state: running; }
+      & ol { margin: 0; padding: 30px 40px 24px 0; list-style: none; display: grid; align-content: center; }
+      & li button { display: grid; grid-template-columns: 50px 1fr auto; gap: 18px; align-items: center; width: 100%; padding: 14px 18px; border: 0; border-bottom: 3px solid #1f1147; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } & li:last-child button { border: 0; }
+      & li button:hover { background: #ffdf70; } & li button:focus-visible { outline: 3px solid #1f1147; outline-offset: -5px; } & li button[aria-current="true"] { background: #1f1147; color: #fff; }
+      & li b { display: block; font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; } & li svg { width: 50px; display: block; overflow: visible; }
+      & .show-player { grid-column: 1 / -1; display: grid; grid-template-columns: 74px 1fr auto; align-items: center; gap: 24px; padding: 18px 52px; background: #f0386b; color: #fff; }
+      & .show-play { width: 74px; height: 74px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; } & .show-play svg { width: 30px; fill: #f0386b; display: block; margin: auto; } & .show-play:focus-visible, & canvas:focus-visible { outline: 3px solid #1f1147; outline-offset: 4px; }
+      & canvas { width: 100%; height: 66px; display: block; cursor: pointer; touch-action: none; }
+      & time { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      @media (max-width: 860px) { grid-template: auto auto auto / 1fr; & .show-left { padding: 26px 20px 0; } & h1 { font-size: 52px; } & .show-thing { min-height: 230px; } & .show-thing svg { width: 220px; } & ol { padding: 10px 8px; } & li b { font-size: 20px; } & .show-player { position: sticky; bottom: 0; padding: 12px 16px; gap: 13px; grid-template-columns: 56px 1fr auto; } & .show-play { width: 56px; height: 56px; } & time { font-size: 17px; } }
+    }
+    @keyframes show-spin { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { .show-spin { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="show">
+    <div class="show-left"><h1>Left on<br>the bus</h1><p>Every week we open one box from the lost property office and find out who is missing it.</p><div class="show-thing"><svg viewBox="0 0 300 300" aria-hidden="true"><g class="show-spin"><circle cx="150" cy="150" r="146" fill="#1f1147" /><g fill="none" stroke="#4b3a80" stroke-width="2"><circle cx="150" cy="150" r="134" /><circle cx="150" cy="150" r="122" /><circle cx="150" cy="150" r="110" /></g><circle cx="150" cy="150" r="98" fill="#f0386b" /><g data-thing></g></g></svg></div></div>
+    <ol></ol>
+    <div class="show-player"><button type="button" class="show-play" aria-label="Play"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 2l21 13L7 28z" /></svg></button><canvas width="1600" height="132" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100"></canvas><time></time></div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.show').forEach((page) => {
+        const episodes = [
+          { title: 'One roller skate', minutes: 34, from: 'Route 12, upper deck', art: '<path d="M22 14h26v24h14q16 2 16 18H22z" fill="#5ad1c8"/><path d="M22 56h56v8H22z" fill="#fff"/><circle cx="34" cy="74" r="9" fill="#ffcb1f"/><circle cx="66" cy="74" r="9" fill="#ffcb1f"/><path d="M34 20l12 6M34 30l12 4" stroke="#fff" stroke-width="4"/>' },
+          { title: 'A trumpet with a note inside', minutes: 41, from: 'Route 3, back row', art: '<path d="M8 46h52l28-20v52L60 58H8z" fill="#ffcb1f"/><path d="M26 34v18M38 34v18M50 34v18" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M24 58q0 16 14 16h16q12 0 12-14" fill="none" stroke="#ffcb1f" stroke-width="7"/>' },
+          { title: 'Grandad\u2019s teeth', minutes: 28, from: 'Route 40, seat 9', art: '<path d="M14 30q36-22 72 0l-6 16H20z" fill="#ff9db5"/><path d="M14 72q36 22 72 0l-6-18H20z" fill="#ff9db5"/><path d="M21 40h9v12h-9zM32 38h11v14H32zM45 37h11v15H45zM58 38h11v14H58zM71 40h9v12h-9zM22 56h9v10h-9zM33 57h10v11H33zM45 58h11v11H45zM58 57h10v11H58zM70 56h9v10h-9z" fill="#fff"/>' },
+          { title: 'The wedding cake', minutes: 52, from: 'Route 7, standing', art: '<path d="M14 62h72v24H14z" fill="#fff"/><path d="M26 40h48v22H26z" fill="#ffe3ec"/><path d="M36 22h28v18H36z" fill="#fff"/><path d="M14 68q9 10 18 0t18 0 18 0 18 0" fill="none" stroke="#5ad1c8" stroke-width="5"/><path d="M50 22q-12-10-4-15 4-1 4 4 0-5 4-4 8 5-4 15z" fill="#ffcb1f"/>' },
+          { title: 'Forty-one umbrellas', minutes: 37, from: 'Everywhere, October', art: '<path d="M10 50a40 40 0 0 1 80 0q-10-9-20 0-10-9-20 0-10-9-20 0-10-9-20 0z" fill="#5ad1c8"/><path d="M50 46v34q0 10-11 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>' },
+        ];
+        const $ = (s) => page.querySelector(s), canvas = $('canvas'), ctx = canvas.getContext('2d'), audio = new Audio();
+        const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        let now = 0, at = 0, playing = false, last = 0;
+
+        $('ol').innerHTML = episodes.map((e, i) => `<li><button type="button" data-i="${i}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="58" fill="#f0386b"/>${e.art}</svg><span><b>${e.title}</b>${e.from}</span><span>${e.minutes} min</span></button></li>`).join('');
+        const length = () => (episodes[now].src && audio.duration) || episodes[now].minutes * 60;
+
+        function wave() {
+          const bars = 160, done = at / length();
+          ctx.clearRect(0, 0, 1600, 132);
+          for (let i = 0; i < bars; i++) {
+            // The same episode always gets the same shape.
+            const talk = Math.abs(Math.sin(i * .9 + now * 7) * Math.sin(i * .23 + now) * .8 + Math.sin(i * 3.700 + now) * .3), live = playing && Math.abs(i / bars - done) < .02 ? 1.300 : 1;
+            const h = Math.min(128, (10 + talk * 105) * live);
+            ctx.fillStyle = i / bars < done ? '#ffcb1f' : '#ffffff8c';
+            ctx.fillRect(i * 10, 66 - h / 2, 6, h);
+          }
+          $('time').textContent = `${clock(at)} / ${clock(length())}`;
+          canvas.setAttribute('aria-valuenow', Math.round(done * 100));
+          canvas.setAttribute('aria-valuetext', clock(at));
+        }
+        function tick(time) {
+          if (!playing) return;
+          if (episodes[now].src) at = audio.currentTime;
+          else at += (time - last) / 1000;
+          last = time;
+          if (at >= length()) return choose((now + 1) % episodes.length);
+          wave();
+          requestAnimationFrame(tick);
+        }
+        function play(on) {
+          const was = playing;
+          playing = on;
+          page.classList.toggle('is-playing', on);
+          $('.show-play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+          $('.show-play path').setAttribute('d', on ? 'M5 3h7v24H5zM18 3h7v24h-7z' : 'M7 2l21 13L7 28z');
+          if (episodes[now].src) on ? audio.play() : audio.pause();
+          if (on && !was) { last = performance.now(); requestAnimationFrame(tick); }
+          wave();
+        }
+        function choose(i, on = true) {
+          now = i;
+          at = 0;
+          audio.pause();
+          if (episodes[i].src) audio.src = episodes[i].src;
+          $('[data-thing]').innerHTML = `<g transform="translate(90 90) scale(1.2)">${episodes[i].art}</g>`;
+          page.querySelectorAll('li button').forEach((b, k) => b.setAttribute('aria-current', k === i));
+          playing = false;
+          play(on);
+        }
+        function seek(share) { at = Math.max(0, Math.min(.999, share)) * length(); if (episodes[now].src) audio.currentTime = at; wave(); }
+        $('ol').addEventListener('click', (event) => { const b = event.target.closest('button'); if (b) choose(Number(b.dataset.i)); });
+        $('.show-play').addEventListener('click', () => play(!playing));
+        const point = (event) => { const box = canvas.getBoundingClientRect(); seek((event.clientX - box.left) / box.width); };
+        canvas.addEventListener('pointerdown', (event) => { canvas.setPointerCapture(event.pointerId); point(event); });
+        canvas.addEventListener('pointermove', (event) => { if (canvas.hasPointerCapture(event.pointerId)) point(event); });
+        canvas.addEventListener('keydown', (event) => { const by = { ArrowRight: 15, ArrowLeft: -15 }[event.key]; if (by) { event.preventDefault(); seek((at + by) / length()); } });
+        choose(0, false);
+        seek(.3);
+      });
+    }
+  </script>
+</body>
+</html>

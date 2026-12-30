@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé islands</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .isles {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #39c4d6;
+      color: #17304f;
+      font: 500 18px/1.45 Grandstander, "Trebuchet MS", sans-serif;
+
+      & > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .isles-who { position: relative; padding: 36px 44px 0; max-width: 480px; } & h1 { margin: 0; font-size: 52px; font-weight: 800; line-height: 1; } & .isles-who p { margin: 10px 0 0; font-size: 19px; }
+      & .isles-who a { color: inherit; font-weight: 800; }
+      & .isles-log { position: absolute; right: 36px; top: 36px; width: 370px; box-sizing: border-box; padding: 26px 28px 24px; border-radius: 6px 26px 6px 26px; background: #fff; }
+      & h2 { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; } & .isles-log strong { display: block; margin-top: 5px; color: #c93a14; font-weight: 800; } & .isles-log ul { margin: 13px 0 18px; padding-left: 21px; min-height: 6.300em; } & .isles-log li + li { margin-top: 5px; }
+      & .isles-nav { display: flex; gap: 9px; } & button { flex: 1; padding: 12px; border: 0; border-radius: 4px 15px 4px 15px; background: #17304f; color: #fff; font: inherit; font-weight: 800; cursor: pointer; } & button:hover:enabled { background: #c93a14; } & button:disabled { background: #b9c6d3; color: #17304f; cursor: default; } & button:focus-visible { outline: 3px solid #ff7b2e; outline-offset: 3px; }
+      & .isles-stop { cursor: pointer; outline: none; } & .isles-stop text { font-size: 23px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: #39c4d6; stroke-width: 8px; stroke-linejoin: round; fill: #17304f; } & .isles-stop:hover .isles-sand, & .isles-stop:focus-visible .isles-sand { fill: #fff2b0; } & .isles-stop:focus-visible .isles-sand { stroke: #c93a14; stroke-width: 6; }
+      @media (max-width: 820px) { min-height: 860px; & .isles-who { padding: 22px 20px 0; } & h1 { font-size: 36px; } & .isles-log { top: auto; bottom: 12px; right: 12px; left: 12px; width: auto; padding: 20px; } & .isles-log ul { min-height: 0; } & > svg { height: 62%; top: 120px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="isles">
+    <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice"><g data-waves fill="none" stroke="#7fdfe8" stroke-width="5" stroke-linecap="round"></g><path data-route fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" /><path data-sailed fill="none" stroke="#c93a14" stroke-width="6" stroke-linecap="round" /><g data-stops></g>
+      <g data-boat><path d="M-62 12q-20 6-40 4M-62 20q-14 6-28 6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" /><path d="M0-66v66" stroke="#17304f" stroke-width="6" /><path d="M7-66q46 26 40 58H7z" fill="#fff" /><path d="M-6-54v46h-30q4-26 30-46z" fill="#ff7b2e" /><path d="M-50 0H54q-8 28-30 28h-48Q-44 28-50 0z" fill="#c93a14" /><path d="M-47 9h98" stroke="#fff" stroke-width="5" /></g></svg>
+    <div class="isles-who"><h1>Juno Okafor</h1><p>Product designer, eleven years at sea. <a href="mailto:juno@example.com">Send a bottle</a></p></div>
+    <section class="isles-log"><div aria-live="polite"><h2></h2><strong></strong><ul></ul></div><div class="isles-nav"><button type="button" data-by="-1">Back</button><button type="button" data-by="1">Sail on</button></div></section>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.isles').forEach((page) => {
+        const stops = [
+          { at: [170, 640], town: 'Art school', title: 'Learned to draw boats', when: '2012 to 2015', did: ['Degree in graphic design', 'Painted a mural that is still there', 'Ran the bar, badly'], art: '<path d="M-46-20 0-52l46 32z" fill="#c93a14"/><path d="M-40-20h80v34h-80z" fill="#fff"/><path d="M-28-20v34M-10-20v34M10-20v34M28-20v34" stroke="#b9c6d3" stroke-width="7"/>' },
+          { at: [440, 520], town: 'Tiny Agency', title: 'Junior designer', when: '2015 to 2018, Tiny Agency', did: ['40 websites for 40 cafes', 'Moved the team from files to a shared library', 'Learned to say no to carousels'], art: '<path d="M-30 14v-66h34v66z" fill="#ffd23f"/><path d="M4 14v-44h32v44z" fill="#ff7b2e"/><path d="M-22-42h8M-8-42h6M-22-26h8M-8-26h6M-22-10h8M-8-10h6M12-20h16M12-6h16" stroke="#17304f" stroke-width="6"/>' },
+          { at: [610, 300], town: 'Bank of Moss', title: 'Senior designer', when: '2018 to 2021, Bank of Moss', did: ['Cut sign-up from 14 screens to 5', 'Built the design system from nothing', 'Interviewed 200 people about money'], art: '<path d="M-22 14q-14-60 22-86 36 26 22 86z" fill="#2f9d57"/><path d="M0 14v-64M0-14l14-14M0-4l-14-12" stroke="#1c6b3a" stroke-width="6"/><path d="M26 14q-6-36 14-50 20 14 14 50z" fill="#46b86c"/>' },
+          { at: [820, 640], town: 'Parcelfish', title: 'Lead designer', when: '2021 to 2024, Parcelfish', did: ['Led six designers in three countries', 'Tracking page now used by 9 million people', 'Support calls down by a third'], art: '<path d="M-14 14l5-72h22l5 72z" fill="#fff"/><path d="M-11-24h26l2 18h-30z" fill="#c93a14"/><path d="M-14-58h32l-16-20z" fill="#17304f"/><path d="M-8-58h20v10H-8z" fill="#ffd23f"/>' },
+          { at: [1120, 650], town: 'You?', title: 'The next island', when: 'From this spring', did: ['Looking for a small team with a hard problem', 'Remote, or anywhere with a harbour', 'Can bring biscuits'], art: '<path d="M4 14q-10-40 2-70" stroke="#8a5a2c" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M6-56q-40-22-56 10 30-14 56-10zM6-56q40-22 56 10-30-14-56-10zM6-56q-10-34 20-40 0 24-20 40zM6-56q-30 0-34 30 24-10 34-30z" fill="#2f9d57"/><circle cx="2" cy="-48" r="6" fill="#8a5a2c"/><circle cx="12" cy="-46" r="6" fill="#8a5a2c"/>' },
+        ];
+        const $ = (s) => page.querySelector(s), route = $('[data-route]'), sailed = $('[data-sailed]'), boat = $('[data-boat]'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // The boat stops just in front of each island, so the route runs below them.
+        const docks = stops.map(({ at: [x, y] }) => [x - 14, y + 58]);
+        let d = `M${docks[0]}`;
+        docks.slice(1).forEach(([x, y], i) => { const [a, b] = docks[i]; d += `C${a + (x - a) * .6} ${b + 40} ${a + (x - a) * .3} ${y + 50} ${x} ${y}`; });
+        route.setAttribute('d', d);
+        sailed.setAttribute('d', d);
+        const total = route.getTotalLength(), marks = [0];
+        { let i = 1; for (let l = 0; l <= total && i < docks.length; l += 2) { const p = route.getPointAtLength(l); if (Math.hypot(p.x - docks[i][0], p.y - docks[i][1]) < 3) { marks.push(l); i++; } } marks[docks.length - 1] = total; }
+
+        $('[data-stops]').innerHTML = stops.map((s, i) => `<g class="isles-stop" role="button" tabindex="0" data-i="${i}" aria-label="${s.town}" transform="translate(${s.at})"><ellipse cy="24" rx="94" ry="30" fill="#8fe6ec"/><path class="isles-sand" d="M-78 22Q-70-2-30 0q34-14 66 2 38 0 44 20-10 20-78 20T-78 22z" fill="#ffe08a"/><path d="M-54 12Q-44-6-14-4q28-8 46 6 22 2 26 12-14 10-56 10T-54 12z" fill="#7ecf6a"/>${s.art}<text y="-90">${s.town}</text></g>`).join('');
+        $('[data-waves]').innerHTML = Array.from({ length: 34 }, () => '<path/>').join('');
+        const waves = [...$('[data-waves]').children];
+        let now = 0, at = 0, facing = 1;
+
+        function show(i) {
+          now = Math.max(0, Math.min(stops.length - 1, i));
+          const s = stops[now];
+          $('h2').textContent = s.title;
+          $('strong').textContent = s.when;
+          $('ul').innerHTML = s.did.map((line) => `<li>${line}</li>`).join('');
+          $('[data-by="-1"]').disabled = !now;
+          $('[data-by="1"]').disabled = now === stops.length - 1;
+          if (calm) { at = marks[now]; step(0); }
+        }
+        function step(time) {
+          const gap = marks[now] - at, speed = Math.sign(gap) * Math.min(Math.abs(gap), 1 + Math.abs(gap) * .035);
+          at += speed;
+          if (Math.abs(speed) > .2) facing = Math.sign(speed);
+          const p = route.getPointAtLength(at), q = route.getPointAtLength(Math.min(total, at + 6)), tilt = Math.max(-16, Math.min(16, Math.atan2(q.y - p.y, Math.abs(q.x - p.x) + 4) * 24)) * Math.min(1, Math.abs(speed));
+          boat.setAttribute('transform', `translate(${p.x} ${p.y + Math.sin(time / 420) * 4}) scale(${facing} 1) rotate(${tilt + Math.sin(time / 600) * 3})`);
+          sailed.setAttribute('stroke-dasharray', `${at} ${total}`);
+          waves.forEach((w, i) => { const x = (i * 367 + 40) % 1290, y = (i * 149 + 30) % 810, s = Math.sin(time / 700 + i) * 6; w.setAttribute('d', `M${x + s} ${y}q9-10 18 0t18 0`); });
+          if (!calm) requestAnimationFrame(step);
+        }
+        const pick = (event) => { const s = event.target.closest('.isles-stop'); if (s) show(Number(s.dataset.i)); };
+        $('[data-stops]').addEventListener('click', pick);
+        $('[data-stops]').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(event); } });
+        $('.isles-nav').addEventListener('click', ({ target }) => { if (target.dataset.by) show(now + Number(target.dataset.by)); });
+        show(0);
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>

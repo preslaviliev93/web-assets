@@ -1436,5 +1436,105 @@
     "height": 800,
     "js": true,
     "font": "Oxanium"
+  },
+  {
+    "slug": "templates/noodle-bar",
+    "name": "Noodle bar",
+    "blurb": "A restaurant page where the menu is the bowl. Pick a broth and toppings and they drop into the soup as you order.",
+    "tip": "Broths and toppings are two lists with a price each. Every topping is a small drawing with a place in the bowl.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Dela Gothic One, Zen Maru Gothic"
+  },
+  {
+    "slug": "templates/barber-shop",
+    "name": "Barber shop",
+    "blurb": "Book a haircut by trying it on first. Pick a cut and a beard, see it on the customer, then take a free chair.",
+    "tip": "Cuts and beards are drawings laid over the same head. Taken times come from the `busy` list.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Bowlby One, Karla"
+  },
+  {
+    "slug": "templates/lighthouse-stay",
+    "name": "Lighthouse stay",
+    "blurb": "A holiday let inside a lighthouse. Climb the tower floor by floor to see each room while the beam turns over the sea.",
+    "tip": "Each floor in the `floors` list has a name, text and price, and lights up its own window in the tower.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Young Serif, Figtree"
+  },
+  {
+    "slug": "templates/type-specimen",
+    "name": "Type specimen",
+    "blurb": "A page for a typeface that moves. Letters stretch around your pointer, and you can test the font at any width and weight.",
+    "tip": "Works with any variable font that has width and weight axes. Change the family name and the ranges on the sliders.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Anybody"
+  },
+  {
+    "slug": "templates/podcast-show",
+    "name": "Podcast show",
+    "blurb": "A home for a podcast about lost things. Press an episode and its object spins up on the turntable while the waveform plays.",
+    "tip": "Add a `src` to an episode to play a real audio file. Without one the player only pretends, so you can see it work.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Bricolage Grotesque"
+  },
+  {
+    "slug": "templates/wedding-invite",
+    "name": "Wedding invitation",
+    "blurb": "An envelope on a table. Lift the flap, the card slides out, and guests answer right on it.",
+    "tip": "Change the names and details in the card. The reply is an ordinary form with yes, no and the number of guests.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Limelight, Mulish"
+  },
+  {
+    "slug": "templates/museum-walk",
+    "name": "Museum walk",
+    "blurb": "An exhibition you stroll through. Scroll and a visitor walks along the gallery wall past every painting.",
+    "tip": "Each picture is an SVG with a title and a label. The page scrolls sideways with the wheel, the arrow keys or a finger.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Gloock, Instrument Sans"
+  },
+  {
+    "slug": "templates/crane-soon",
+    "name": "Crane page",
+    "blurb": "A \"back soon\" page with a job for visitors. Swing the crane and drop the letters in the right place to finish the sign.",
+    "tip": "Change `word` to any short word. When every letter is in place the sign lights up.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Bungee, Mukta"
+  },
+  {
+    "slug": "templates/resume-islands",
+    "name": "Résumé islands",
+    "blurb": "A CV drawn as a chain of islands. Sail from job to job and read what happened on each one.",
+    "tip": "Add a stop to the `stops` list with its place on the map. The boat finds its own way between them.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Grandstander"
+  },
+  {
+    "slug": "templates/app-landing",
+    "name": "App landing page",
+    "blurb": "A page for a plant-care app where the phone really works. Water the plant and it grows out of the screen and across the page.",
+    "tip": "The phone is a live demo, not a picture. Swap the plant for whatever your own app does best.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Gabarito"
   }
 ]

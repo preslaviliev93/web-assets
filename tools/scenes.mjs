@@ -596,6 +596,55 @@ export const scenes = {
     pose: async (a) => { await a.wait(2400); },
     act: async (a) => { await a.wait(900); const v = async (n, from, to) => { const box = await a.page.locator('.desk5-strip input').nth(n).boundingBox(); const y = (p) => box.y + 17 + (box.height - 34) * (1 - p); await a.to(box.x + box.width / 2, y(from), 350); await a.down(); await a.to(box.x + box.width / 2, y(to), 700); await a.up(); }; await v(4, .46, .95); await a.wait(900); await a.click('.desk5-strip button', 0); await a.wait(900); await a.click('.desk5-strip button', 2); await a.wait(800); await a.click('.desk5-strip button', 0); await a.wait(900); },
   },
+  'templates/noodle-bar': {
+    fps: 18, quality: 60,
+    pose: async (a) => { for (const n of [4, 6]) await a.page.check(`.noodle [name="top"] >> nth=${n}`); await a.wait(900); },
+    act: async (a) => { await a.wait(300); for (const n of [4, 1, 6]) { await a.click('.noodle [data-tops] label', n); await a.wait(420); } await a.click('.noodle [data-broth] label', 1); await a.wait(800); await a.click('.noodle button'); await a.wait(1300); },
+  },
+  'templates/barber-shop': {
+    fps: 18, quality: 65,
+    pose: async (a) => { await a.page.click('.barber [data-beards] label >> nth=1'); await a.wait(1600); },
+    act: async (a) => { await a.wait(300); await a.click('.barber [data-cuts] label', 2); await a.wait(900); await a.click('.barber [data-beards] label', 2); await a.wait(900); await a.click('.barber [data-cuts] label', 3); await a.wait(900); await a.click('.barber [data-times] label', 5 - 1); await a.click('.barber button'); await a.wait(900); },
+  },
+  'templates/lighthouse-stay': {
+    fps: 16, quality: 60,
+    pose: async (a) => { await a.wait(600); },
+    act: async (a) => { await a.wait(500); await a.click('.light [data-go]', 1); await a.wait(1300); await a.click('.light [data-go]', 0); await a.wait(400); await a.click('.light [data-go]', 0); await a.wait(400); await a.click('.light [data-go]', 0); await a.wait(1500); await a.click('.light [data-go]', 1); await a.wait(900); },
+  },
+  'templates/type-specimen': {
+    fps: 18, quality: 65,
+    pose: async (a) => { await a.to(330, 220, 100); await a.wait(1200); },
+    act: async (a) => { await a.to(160, 220, 300); await a.to(1150, 230, 1700); await a.to(640, 240, 700); await a.over('[data-axis="wdth"]', 0, .66); await a.down(); await a.over('[data-axis="wdth"]', 0, .02, .5, 700); await a.up(); await a.over('[data-axis="wght"]', 0, .77); await a.down(); await a.over('[data-axis="wght"]', 0, .98, .5, 500); await a.up(); await a.click('.specimen-glyphs button', 16); await a.wait(700); },
+  },
+  'templates/podcast-show': {
+    fps: 18, quality: 65,
+    act: async (a) => { await a.wait(200); await a.click('.show li button', 1); await a.wait(1300); await a.over('.show canvas', 0, .1); await a.down(); await a.over('.show canvas', 0, .7, .5, 900); await a.up(); await a.wait(500); await a.click('.show li button', 3); await a.wait(1500); await a.click('.show-play'); await a.wait(400); },
+  },
+  'templates/wedding-invite': {
+    fps: 18, quality: 65,
+    pose: async (a) => { await a.page.click('.invite-flap'); await a.wait(2400); },
+    act: async (a) => { await a.wait(500); await a.click('.invite-flap', 0, .5, .55); await a.wait(2100); await a.click('.invite-many button', 1); await a.wait(300); await a.click('.invite-send'); await a.wait(2200); },
+  },
+  'templates/museum-walk': {
+    fps: 18, quality: 60,
+    pose: async (a) => { await a.page.evaluate(() => { document.querySelector('.museum-hall').scrollLeft = 560; }); await a.wait(60); },
+    act: async (a) => { await a.to(640, 300, 200); for (let i = 0; i < 20; i++) { await a.page.mouse.wheel(0, 120); await a.wait(120); } await a.wait(900); for (let i = 0; i < 5; i++) { await a.page.mouse.wheel(0, -120); await a.wait(100); } await a.wait(700); },
+  },
+  'templates/crane-soon': {
+    fps: 18, quality: 65,
+    pose: async (a) => { await a.to(520, 400, 50); await a.wait(1900); await a.down(); await a.up(); await a.wait(800); await a.to(700, 420, 250); await a.wait(330); },
+    act: async (a) => { for (const x of [520, 678, 836, 994]) { await a.to(x, 430, 300); await a.wait(1150); await a.down(); await a.up(); await a.wait(560); } await a.wait(1100); },
+  },
+  'templates/resume-islands': {
+    fps: 18, quality: 65,
+    pose: async (a) => { await a.page.click('.isles-stop >> nth=2'); await a.wait(3200); },
+    act: async (a) => { await a.wait(300); await a.click('.isles [data-by]', 1); await a.wait(1700); await a.click('.isles [data-by]', 1); await a.wait(1900); await a.click('.isles-stop', 3, .5, .6); await a.wait(2100); },
+  },
+  'templates/app-landing': {
+    fps: 18, quality: 65,
+    pose: async (a) => { for (let i = 0; i < 6; i++) await a.page.click('.sprout-water'); await a.wait(4900); },
+    act: async (a) => { await a.wait(400); for (let i = 0; i < 6; i++) { await a.click('.sprout-water'); await a.wait(480); } await a.wait(1700); },
+  },
 };
 
 async function doodle(a, ms) {

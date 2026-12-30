@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noodle bar</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .noodle {
+      min-height: 100vh;
+      display: grid;
+      grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1fr);
+      background: #0b6b4f;
+      color: #fff;
+      font: 500 18px/1.5 "Zen Maru Gothic", "Trebuchet MS", sans-serif;
+
+      & .noodle-order { padding: 44px 0 30px 56px; }
+      & h1 { margin: 0 0 26px; font: 66px/1.02 "Dela Gothic One", "Arial Black", sans-serif; color: #ffd53d; }
+      & fieldset { margin: 0 0 22px; padding: 0; border: 0; } & legend { padding: 0; margin-bottom: 9px; font-weight: 700; font-size: 20px; }
+      & .noodle-picks { display: flex; flex-wrap: wrap; gap: 9px; max-width: 560px; }
+      & label { position: relative; padding: 9px 16px; border-radius: 40px; background: #08533d; cursor: pointer; } & label:hover { background: #064231; } & label:has(:checked) { background: #ffd53d; color: #08382a; font-weight: 700; } & label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+      & input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+      & button { padding: 17px 30px; border: 0; border-radius: 50px; background: #ff4b33; color: #fff; font: 23px/1.2 "Dela Gothic One", "Arial Black", sans-serif; cursor: pointer; } & button:hover { background: #e5371f; } & button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      & .noodle-said { min-height: 1.5em; margin: 14px 0 0; font-weight: 700; }
+      & .noodle-bowl { align-self: center; padding-right: 30px; min-width: 0; } & .noodle-bowl svg { display: block; width: 100%; overflow: visible; }
+      & .noodle-soup { transition: fill .5s; }
+      & .noodle-drop { animation: noodle-drop .55s cubic-bezier(.4, 0, .6, 1); }
+      & .noodle-steam path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; opacity: 0; animation: noodle-steam 3.600s infinite; } & .noodle-steam path:nth-child(2) { animation-delay: 1.200s; } & .noodle-steam path:nth-child(3) { animation-delay: 2.400s; }
+      & footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 40px; padding: 17px 56px; background: #ffd53d; color: #08382a; font-weight: 700; }
+      @media (max-width: 860px) { grid-template: auto auto auto / 1fr; & .noodle-bowl { order: -1; padding: 60px 14px 0; } & .noodle-order { padding: 16px 20px 28px; } & h1 { font-size: 42px; } & footer { padding: 16px 20px; } }
+    }
+    @keyframes noodle-drop { from { transform: translateY(-340px) rotate(-50deg); } 70% { transform: translateY(9px); } }
+    @keyframes noodle-steam { 30% { opacity: .5; } 100% { opacity: 0; transform: translateY(-70px); } }
+    @media (prefers-reduced-motion: reduce) { .noodle * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="noodle">
+    <form class="noodle-order">
+      <h1>Slurp loudly.<br>It is polite.</h1>
+      <fieldset><legend>Broth</legend><div class="noodle-picks" data-broth></div></fieldset>
+      <fieldset><legend>On top</legend><div class="noodle-picks" data-tops></div></fieldset>
+      <button type="submit"></button><p class="noodle-said" aria-live="polite"></p>
+    </form>
+    <div class="noodle-bowl"><svg viewBox="0 0 620 560" aria-hidden="true">
+      <g class="noodle-steam"><path d="M220 110q-26-30 0-60t0-60" /><path d="M310 90q-26-30 0-60t0-60" /><path d="M400 110q-26-30 0-60t0-60" /></g>
+      <ellipse cx="310" cy="522" rx="190" ry="24" fill="#08533d" /><path d="M20 230q0 210 190 270v24h200v-24q190-60 190-270z" fill="#ff4b33" /><path d="M46 330q30 60 78 104l70-104zM246 330l-64 150q60 32 128 32t128-32l-64-150zM574 330q-30 60-78 104l-70-104z" fill="#ffd53d" opacity=".9" /><path d="M20 230q0 210 190 270l-14-10Q66 420 52 230z" fill="#d63119" />
+      <ellipse cx="310" cy="230" rx="290" ry="128" fill="#fff" /><ellipse class="noodle-soup" cx="310" cy="236" rx="262" ry="108" />
+      <g data-noodles fill="none" stroke-linecap="round"></g><g data-in></g>
+    </svg></div>
+    <footer><span>Open noon to midnight, never on Mondays</span><span>14 Canal Street, down the green steps</span><span>Eleven stools, no bookings</span></footer>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.noodle').forEach((page) => {
+        const broths = [{ name: 'Miso', price: 9, c: '#dd9a3c' }, { name: 'Spicy tomato', price: 9.500, c: '#e8502f' }, { name: 'Green curry', price: 10, c: '#8db840' }, { name: 'Black garlic', price: 10.500, c: '#5b3a2b' }];
+        const tops = [
+          { name: 'Egg', price: 1.500, at: [205, 218], art: '<ellipse rx="46" ry="32" fill="#fff"/><ellipse rx="25" ry="18" fill="#ff9d1c"/><ellipse cx="-7" cy="-6" rx="8" ry="5" fill="#ffd08a"/>', on: true }, { name: 'Corn', price: 1, at: [396, 286], art: Array.from({ length: 19 }, (_, i) => `<ellipse cx="${Math.cos(i * 2.4) * Math.sqrt(i) * 11}" cy="${Math.sin(i * 2.4) * Math.sqrt(i) * 7}" rx="8" ry="6" fill="${i % 3 ? '#ffd53d' : '#ffbe1a'}"/>`).join('') },
+          { name: 'Seaweed', price: 1, at: [478, 176], art: '<path d="M-40 34-28-62 42-54 34 40z" fill="#173a2b"/><path d="M-26 20-18-48M0 26 8-46" stroke="#2a5a45" stroke-width="4"/>', on: true }, { name: 'Fish cake', price: 2, at: [308, 184], art: '<path d="M40 0q7 7-1 12-1 9-11 9-6 8-16 4-12 7-20 0-11 2-14-6-12-2-10-11-7-6 0-12 0-10 11-11 5-9 16-5 11-7 20 1 11-2 14 6 11 4 11 13z" fill="#fff"/><path d="M-18 4q0-15 16-15t15 12-11 10-9-7 6-5" fill="none" stroke="#ff6f9c" stroke-width="6" stroke-linecap="round"/>', on: true },
+          { name: 'Mushrooms', price: 1.500, at: [118, 262], art: '<g id="m"><path d="M-6 0h13v22H-6z" fill="#f4dcbb"/><path d="M-26 4q0-28 27-28T28 4z" fill="#a5642f"/></g><g transform="translate(38 14) scale(.8)"><path d="M-6 0h13v22H-6z" fill="#f4dcbb"/><path d="M-26 4q0-28 27-28T28 4z" fill="#8a4f22"/></g>' }, { name: 'Tofu', price: 1.500, at: [286, 292], art: '<path d="M-34-8 0-22 36-10V16L2 32-34 18z" fill="#fff"/><path d="M-34-8 2 6 36-10M2 6v26" stroke="#e2dcc8" stroke-width="3" fill="none"/>' },
+          { name: 'Spring onion', price: .5, at: [400, 212], art: [[-34, 6], [-8, -14], [16, 6], [38, -10], [-10, 18]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="none" stroke="#c7f06a" stroke-width="6"/>`).join('') }, { name: 'Chilli', price: .5, at: [186, 306], art: '<path d="M-36-6q34 22 70-6-20 34-52 26-18-6-18-20z" fill="#ff2f1c"/><path d="M-36-6q-8-10-18-8" stroke="#3a9b3f" stroke-width="7" fill="none" stroke-linecap="round"/>' },
+        ];
+        const $ = (s) => page.querySelector(s), money = (n) => `$${n.toFixed(2)}`, bowl = $('[data-in]');
+        $('[data-broth]').innerHTML = broths.map((b, i) => `<label><input type="radio" name="broth" value="${i}" ${i ? '' : 'checked'}>${b.name}</label>`).join('');
+        $('[data-tops]').innerHTML = tops.map((t, i) => `<label><input type="checkbox" name="top" value="${i}" ${t.on ? 'checked' : ''}>${t.name}</label>`).join('');
+        $('[data-noodles]').innerHTML = Array.from({ length: 9 }, (_, i) => { const y = 180 + i * 14, w = Math.sqrt(1 - ((y - 236) / 104) ** 2) * 215; return `<path d="M${310 - w} ${y}q${w / 4} ${i % 2 ? 26 : -26} ${w / 2} 0t${w / 2} 0 ${w / 2} 0 ${w / 2} 0" stroke="${i % 2 ? '#ffe7a3' : '#ffdb80'}" stroke-width="10"/>`; }).join('');
+
+        function draw() {
+          const data = new FormData($('form')), broth = broths[data.get('broth')], picked = data.getAll('top').map(Number);
+          $('.noodle-soup').style.fill = broth.c;
+          tops.forEach((t, i) => {
+            const there = bowl.querySelector(`[data-top="${i}"]`);
+            if (picked.includes(i) && !there) bowl.insertAdjacentHTML('beforeend', `<g data-top="${i}" transform="translate(${t.at}) scale(1.15)"><g class="noodle-drop">${t.art}</g></g>`);
+            if (!picked.includes(i)) there?.remove();
+          });
+          $('button').textContent = `Order for ${money(broth.price + picked.reduce((sum, i) => sum + tops[i].price, 0))}`;
+          $('.noodle-said').textContent = '';
+        }
+        $('form').addEventListener('change', draw);
+        $('form').addEventListener('submit', (event) => {
+          event.preventDefault();
+          // Send new FormData(event.target) to your own server here.
+          $('.noodle-said').textContent = 'You are number 47. Listen for the bell in about nine minutes.';
+        });
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museum walk</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Instrument+Sans:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .museum {
+      position: relative;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+      background: #14663f;
+      color: #fff;
+      font: 500 17px/1.5 "Instrument Sans", "Trebuchet MS", sans-serif;
+
+      & .museum-hall { position: absolute; inset: 0; overflow: auto hidden; scrollbar-width: none; outline: none; } & .museum-hall::-webkit-scrollbar { display: none; }
+      &:has(.museum-hall:focus-visible) { box-shadow: inset 0 0 0 5px #ffd451; }
+      & .museum-wall { position: relative; display: flex; align-items: flex-start; gap: 150px; width: max-content; height: 100%; padding: 0 46vw 0 60px; box-sizing: border-box; background: linear-gradient(#0f5232 0 5%, #0000 5%), linear-gradient(#0000 73%, #f2ead9 73% 76%, #0000 76%), repeating-linear-gradient(100deg, #c07a3c 0 130px, #b26d31 130px 262px) 0 100% / 100% 24% no-repeat; }
+      & header { align-self: flex-start; width: 470px; padding-top: 17vh; } & h1 { margin: 0; font: 88px/.95 Gloock, Georgia, serif; } & header p { margin: 22px 0 0; max-width: 34ch; font-size: 19px; }
+      & figure { position: relative; margin: 11vh 0 0; display: flex; gap: 22px; align-items: flex-end; } & figure > svg { display: block; height: 47vh; min-height: 250px; border: 15px solid #e8b23a; outline: 5px solid #a87716; box-shadow: 0 15px 17px #0006; }
+      & figure::before { content: ""; position: absolute; left: 0; top: -11vh; width: 100%; height: 100%; background: radial-gradient(ellipse 60% 70% at 40% 40%, #fff3c44d, #0000); pointer-events: none; }
+      & figcaption { width: 206px; padding: 15px 17px; background: #fff; color: #17261d; font-size: 16px; line-height: 1.4; } & figcaption b { display: block; font: 23px/1.15 Gloock, Georgia, serif; margin-bottom: 6px; }
+      & .museum-visitor { position: absolute; left: 0; bottom: 7%; height: 33vh; min-height: 190px; pointer-events: none; overflow: visible; }
+      & .museum-line { position: absolute; left: 60px; right: 60px; bottom: 24px; height: 5px; background: #ffffff59; pointer-events: none; } & .museum-line i { display: block; width: 100%; height: 100%; background: #fff; transform-origin: 0 0; transform: scaleX(0); }
+      @media (max-width: 760px) { & .museum-wall { gap: 70px; padding-left: 24px; } & header { width: 270px; padding-top: 12vh; } & h1 { font-size: 54px; } & figure { flex-direction: column; align-items: flex-start; gap: 14px; } & figure > svg { height: 31vh; min-height: 0; border-width: 10px; } & .museum-visitor { height: 24vh; min-height: 0; } & .museum-line { left: 24px; right: 24px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="museum">
+    <div class="museum-hall" tabindex="0" aria-label="Gallery, scroll sideways"><div class="museum-wall">
+      <header><h1>Six very ordinary Tuesdays</h1><p>Paintings of nothing much. Room 4, until the end of March. Walk this way.</p></header>
+      <figure><svg viewBox="0 0 400 300" aria-hidden="true"><path d="M0 0h400v300H0z" fill="#f7a8b8" /><path d="M0 210h400v90H0z" fill="#e8503a" /><ellipse cx="200" cy="222" rx="130" ry="24" fill="#fff" /><path d="M120 130h140v30q0 56-70 56t-70-56z" fill="#2f57d9" /><path d="M260 144q44-6 40 24t-52 24" fill="none" stroke="#2f57d9" stroke-width="13" /><ellipse cx="190" cy="131" rx="70" ry="13" fill="#6b3a1e" /><path d="M160 100q-16-22 0-42t0-34M210 100q-16-22 0-42t0-34" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" /></svg><figcaption><b>Forgotten tea</b>Oil on board. She made it at nine and found it at noon.</figcaption></figure>
+      <figure><svg viewBox="0 0 300 360" aria-hidden="true"><path d="M0 0h300v360H0z" fill="#ffd451" /><path d="M0 270h300v90H0z" fill="#3a7d54" /><path d="M146 60h9v260h-9z" fill="#59402b" /><path d="M96 60h110v52H96z" fill="#d8392b" /><path d="M110 76h80M110 92h56" stroke="#fff" stroke-width="7" /><path d="M200 320v-66q0-22 20-22t20 22v66z" fill="#233a7a" /><circle cx="220" cy="214" r="17" fill="#e2a07a" /><path d="M202 208q18-26 37 0z" fill="#233a7a" /><path d="M244 320v-34h30v34z" fill="#9c5a2c" /></svg><figcaption><b>The 14 is late</b>Acrylic. The bus is not in the picture. That is the picture.</figcaption></figure>
+      <figure><svg viewBox="0 0 420 300" aria-hidden="true"><path d="M0 0h420v300H0z" fill="#8fd3e8" /><path d="M0 60q210 60 420 0" fill="none" stroke="#fff" stroke-width="4" /><path d="M50 74l44 6-8 90-48-6z" fill="#fff" /><path d="M130 86h70l-4 26-12 66-14-54-16 54-20-66z" fill="#2c4ea3" /><path d="M236 88l60-3 18 28-16 9-6-10 2 62h-50l-1-62-8 10-14-9z" fill="#ff7043" /><path d="M340 80l24-3 5 60 20 18-10 10-32-20z" fill="#ffd451" /><path d="M0 250q100-30 210-6t210-8v64H0z" fill="#58a83e" /></svg><figcaption><b>One sock</b>Gouache. Laundry day, with the usual loss.</figcaption></figure>
+      <figure><svg viewBox="0 0 300 360" aria-hidden="true"><path d="M0 0h300v360H0z" fill="#5d3b8c" /><path d="M60 40h180v230H60z" fill="#132452" /><circle cx="196" cy="96" r="28" fill="#fff2b8" /><path d="M60 270h180v14H60z" fill="#fff" /><path d="M150 40v230M60 150h180" stroke="#fff" stroke-width="9" /><path d="M96 270q-8-66 34-66l4-20 14 14h16l14-14 2 28q22 22 8 58z" fill="#0b0e1c" /><circle cx="146" cy="214" r="5" fill="#9ff27c" /><circle cx="168" cy="214" r="5" fill="#9ff27c" /><path d="M0 310h300v50H0z" fill="#3f2566" /></svg><figcaption><b>Wants to go out</b>Oil on canvas. Ten seconds later it wanted to come in.</figcaption></figure>
+      <figure><svg viewBox="0 0 420 300" aria-hidden="true"><path d="M0 0h420v300H0z" fill="#ffe9b8" /><path d="M0 196h420v104H0z" fill="#f08a4b" /><path d="M60 220l50-60h210l50 60z" fill="#fff" /><circle cx="150" cy="186" r="26" fill="#fff" stroke="#c9d2da" stroke-width="5" /><path d="M128 184q22-22 44 0-22 14-44 0z" fill="#ffb01f" /><path d="M210 176h90l-10 22h-90z" fill="#b8662a" /><path d="M206 172h90l-6 10h-90z" fill="#ffd451" /><path d="M330 90h30l6 110h-42z" fill="#d8392b" /><path d="M336 70h18v22h-18z" fill="#fff" /></svg><figcaption><b>Toast, slightly burnt</b>Egg tempera, fittingly. Lent by the artist&rsquo;s kitchen.</figcaption></figure>
+      <figure><svg viewBox="0 0 300 360" aria-hidden="true"><path d="M0 0h300v360H0z" fill="#3c4f76" /><path d="M0 240h300v120H0z" fill="#2a3858" /><g stroke="#a9c4ee" stroke-width="5" stroke-linecap="round"><path d="M40 30l-10 36M110 60l-10 36M190 24l-10 36M260 70l-10 36M70 130l-10 36M230 150l-10 36M30 220l-10 36M274 210l-10 36" /></g><path d="M80 170a70 70 0 0 1 140 0q-12-11-24 0-11-11-23 0-12-11-23 0-12-11-23 0-12-11-24 0-11-11-23 0z" fill="#ff5a5f" /><path d="M150 166v90" stroke="#fff" stroke-width="6" /><path d="M122 330v-60q0-24 28-24t28 24v60z" fill="#ffd451" /><path d="M80 336q70 20 140 0" stroke="#a9c4ee" stroke-width="6" fill="none" /></svg><figcaption><b>Rain, again</b>Watercolour, some of it from the sky.</figcaption></figure>
+    </div></div>
+    <svg class="museum-visitor" viewBox="-70 0 140 260" aria-hidden="true"><ellipse cy="254" rx="52" ry="8" fill="#0004" /><g data-flip><g data-back stroke="#1a1d3a" stroke-width="17" stroke-linecap="round"><path d="M0 160V240" /></g><g data-front stroke="#2a2e57" stroke-width="17" stroke-linecap="round"><path d="M0 160V240" /></g><g data-body><path d="M-27 172q-3-88 27-90 30 2 27 90z" fill="#ff5a5f" /><path d="M4 100q18 24 8 52" stroke="#d63c42" stroke-width="13" fill="none" stroke-linecap="round" /><circle cy="54" r="27" fill="#eab08a" /><path d="M-28 56q-6-36 26-36 28 0 30 24-22-6-32 0-4 18-24 12z" fill="#3b2418" /><circle cx="-30" cy="42" r="12" fill="#3b2418" /><path d="M26 54l8 6-8 3" fill="#eab08a" /></g></g></svg>
+    <div class="museum-line" aria-hidden="true"><i></i></div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.museum').forEach((museum) => {
+        const $ = (s) => museum.querySelector(s), hall = $('.museum-hall'), visitor = $('.museum-visitor'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let goal = 0, stride = 0, last = 0, facing = 1, moving = 0;
+
+        // An up and down wheel walks sideways. Let the page scroll normally at either end.
+        hall.addEventListener('wheel', (event) => {
+          if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+          const end = hall.scrollWidth - hall.clientWidth, next = Math.max(0, Math.min(end, goal + event.deltaY * 1.300));
+          if (next === goal && Math.abs(hall.scrollLeft - goal) < 2) return;
+          event.preventDefault();
+          goal = next;
+          if (calm) hall.scrollLeft = goal;
+          else glide();
+        }, { passive: false });
+        let gliding = false;
+        function glide() {
+          if (gliding) return;
+          gliding = true;
+          requestAnimationFrame(function go() {
+            const gap = goal - hall.scrollLeft;
+            if (Math.abs(gap) < 1.500) { hall.scrollLeft = goal; gliding = false; return; }
+            hall.scrollLeft += gap * .09 + Math.sign(gap);
+            requestAnimationFrame(go);
+          });
+        }
+        hall.addEventListener('scroll', () => {
+          const at = hall.scrollLeft, by = at - last;
+          if (!gliding) goal = at;
+          last = at;
+          stride += by / 46;
+          if (Math.abs(by) > .5) facing = Math.sign(by);
+          moving = 8;
+          pose();
+        });
+        function pose() {
+          const end = hall.scrollWidth - hall.clientWidth || 1, share = hall.scrollLeft / end, swing = calm ? 0 : Math.sin(stride) * 27 * Math.min(1, moving / 6);
+          // The visitor drifts from the left third to the right third as you go.
+          visitor.style.left = `${46 + share * 22}%`;
+          $('[data-front]').setAttribute('transform', `rotate(${-swing} 0 160)`);
+          $('[data-back]').setAttribute('transform', `rotate(${swing} 0 160)`);
+          $('[data-body]').setAttribute('transform', `translate(0 ${-Math.abs(swing) / 6})`);
+          $('[data-flip]').setAttribute('transform', `scale(${facing} 1)`);
+          $('.museum-line i').style.transform = `scaleX(${share})`;
+        }
+        // Put both feet down when the walking stops.
+        setInterval(() => { if (moving > 0) { moving -= 2; pose(); } }, 60);
+        pose();
+      });
+    }
+  </script>
+</body>
+</html>

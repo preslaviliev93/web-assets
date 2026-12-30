@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type specimen</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .specimen {
+      min-height: 100vh;
+      background: #5a2bff;
+      color: #ffd3ef;
+      font: 500 18px/1.45 Anybody, "Arial Narrow", sans-serif;
+
+      & .specimen-hero { display: flex; height: 440px; padding: 0 26px; align-items: center; overflow: hidden; cursor: ew-resize; user-select: none; }
+      & .specimen-hero span { flex: 1 1 0; text-align: center; font-size: 330px; line-height: 1; font-variation-settings: "wdth" var(--w, 90), "wght" var(--g, 500); white-space: nowrap; }
+      & .specimen-row { display: grid; grid-template-columns: minmax(0, 1fr) 310px; background: #ffd3ef; color: #2b0f8a; }
+      & .specimen-try { padding: 28px 40px 30px; min-width: 0; }
+      & .specimen-try [contenteditable] { min-height: 2.100em; margin: 14px 0 0; overflow: hidden; font-size: 62px; line-height: 1.05; font-variation-settings: "wdth" var(--wdth), "wght" var(--wght); outline: none; overflow-wrap: anywhere; } & .specimen-try [contenteditable]:focus-visible { box-shadow: -8px 0 0 #ff4a1c; }
+      & .specimen-sliders { display: flex; flex-wrap: wrap; gap: 10px 34px; } & label { display: flex; align-items: center; gap: 12px; } & output { min-width: 3ch; font-weight: 800; }
+      & input { width: 210px; height: 30px; margin: 0; appearance: none; background: linear-gradient(#2b0f8a 0 0) 50% / 100% 4px no-repeat; cursor: pointer; } & input::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 30px; background: #ff4a1c; } & input::-moz-range-thumb { width: 15px; height: 30px; border: 0; border-radius: 0; background: #ff4a1c; } & input:focus-visible { outline: 3px solid #5a2bff; outline-offset: 3px; }
+      & .specimen-big { display: grid; place-items: center; background: #ff4a1c; color: #ffd3ef; font-size: 270px; line-height: 1; font-variation-settings: "wdth" var(--wdth), "wght" var(--wght); overflow: hidden; }
+      & .specimen-glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); padding: 0 26px 26px; } & .specimen-glyphs button { aspect-ratio: 1; border: 0; background: none; color: inherit; font: inherit; font-size: 34px; cursor: pointer; } & .specimen-glyphs button:hover, & .specimen-glyphs button:focus-visible, & .specimen-glyphs button[aria-pressed="true"] { background: #ffd3ef; color: #5a2bff; outline: none; }
+      @media (max-width: 860px) { & .specimen-hero { height: 230px; padding: 0 8px; } & .specimen-hero span { font-size: 128px; } & .specimen-row { grid-template-columns: 1fr; } & .specimen-try { padding: 24px 20px; } & .specimen-try [contenteditable] { font-size: 40px; } & .specimen-big { font-size: 190px; } & .specimen-glyphs { padding: 0 12px 20px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="specimen">
+    <h1 class="specimen-hero" aria-label="Elastic" style="margin:0"></h1>
+    <section class="specimen-row">
+      <div class="specimen-try"><div class="specimen-sliders"><label>Width <input type="range" min="50" max="150" value="116" data-axis="wdth"><output></output></label><label>Weight <input type="range" min="100" max="900" value="720" data-axis="wght"><output></output></label></div>
+        <div contenteditable="plaintext-only" role="textbox" aria-label="Type here to test the font" spellcheck="false">Forty-six ducks queue for jam</div></div>
+      <div class="specimen-big" aria-hidden="true"></div>
+    </section>
+    <section class="specimen-glyphs" aria-label="Characters"></section>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.specimen').forEach((page) => {
+        const word = 'Elastic', set = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&?!@#%$';
+        const $ = (s) => page.querySelector(s), hero = $('.specimen-hero'), glyphs = $('.specimen-glyphs'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        hero.innerHTML = [...word].map((c) => `<span aria-hidden="true">${c}</span>`).join('');
+        glyphs.innerHTML = [...set].map((c) => `<button type="button" aria-pressed="false">${c === '&' ? '&amp;' : c}</button>`).join('');
+        const letters = [...hero.children];
+        let at = 1.500, goal = 1.500, idle = true;
+
+        // Letters near the pointer get wide and heavy, and the rest squeeze up to make room.
+        function shape(now) {
+          if (idle && !calm) goal = (Math.sin(now / 1500) * .5 + .5) * (word.length - 1);
+          at += (goal - at) * .12;
+          letters.forEach((letter, i) => {
+            const near = Math.exp(-((i - at) ** 2) / 1.700);
+            letter.style.setProperty('--w', 50 + near * 100);
+            letter.style.setProperty('--g', 140 + near * 740);
+            letter.style.flexGrow = .55 + near * 1.500;
+          });
+          if (!calm || Math.abs(goal - at) > .01) requestAnimationFrame(shape);
+        }
+        hero.addEventListener('pointermove', (event) => { const box = hero.getBoundingClientRect(), was = Math.abs(goal - at) > .01; idle = false; goal = (event.clientX - box.left) / box.width * word.length - .5; if (calm && !was) requestAnimationFrame(shape); });
+        hero.addEventListener('pointerleave', () => { idle = true; });
+        function axes() {
+          page.querySelectorAll('[data-axis]').forEach((input) => { page.style.setProperty(`--${input.dataset.axis}`, input.value); input.nextElementSibling.textContent = input.value; });
+        }
+        function pick(button) {
+          glyphs.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', false);
+          button.setAttribute('aria-pressed', true);
+          $('.specimen-big').textContent = button.textContent;
+        }
+        page.addEventListener('input', axes);
+        glyphs.addEventListener('click', ({ target }) => { if (target.matches('button')) pick(target); });
+        axes();
+        pick(glyphs.children[6]);
+        requestAnimationFrame(shape);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crane page</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&amp;family=Mukta:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .crane {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #ffc9b0;
+      color: #232c5c;
+      font: 500 20px/1.45 Mukta, "Trebuchet MS", sans-serif;
+      cursor: grab;
+      touch-action: pan-y;
+
+      & > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .crane-words { position: relative; width: min(390px, 80vw); padding: 44px 0 0 50px; pointer-events: none; } & h1 { margin: 0; font: 43px/1.05 Bungee, "Arial Black", sans-serif; } & p { margin: 13px 0 0; }
+      & .crane-drop { position: absolute; left: 50px; bottom: 34px; padding: 15px 28px; border: 0; background: #232c5c; color: #fff; font: 21px/1.2 Bungee, "Arial Black", sans-serif; cursor: pointer; } & .crane-drop:hover { background: #ff4d1f; } & .crane-drop:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+      & text { font: 92px/1 Bungee, "Arial Black", sans-serif; text-anchor: middle; fill: #fff; }
+      & .crane-slot { fill: none; stroke: #232c5c; stroke-width: 4; stroke-dasharray: 11 9; opacity: .6; } & .crane-slot.is-next { stroke: #ff4d1f; opacity: 1; stroke-width: 6; }
+      & .crane-done rect { fill: #2ba16f; }
+      @media (max-width: 700px) { & .crane-words { padding: 24px 0 0 22px; } & h1 { font-size: 30px; } & .crane-drop { left: 22px; bottom: 22px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="crane">
+    <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="1080" cy="180" r="74" fill="#ff8f66" /><path d="M0 560l120-70 60 40 150-120 130 110 120-60 170 120 160-90 130 70 240-130v300H0z" fill="#f7a98c" /><path d="M0 690h1280v110H0z" fill="#8a5a83" /><path d="M0 690h1280v14H0z" fill="#6d4269" />
+      <g stroke="#ffb11b" stroke-width="11" fill="none"><path d="M176 690V230M236 690V230M176 690l60-70-60-70 60-70-60-70 60-70-60-70" /></g><g transform="translate(0 100)"><g stroke="#ffb11b" stroke-width="11" fill="none"><path d="M60 130h1180M176 92h900l164 38M206 40L60 122M206 40l700 52" stroke-width="9" /></g><path d="M176 92l40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38 40 38 40-38" stroke="#ffb11b" stroke-width="6" fill="none" /><path d="M44 118h84v70H44z" fill="#232c5c" /><path d="M172 138h70v70h-70z" fill="#ff4d1f" /><path d="M184 150h46v28h-46z" fill="#cdefff" /></g><path d="M150 676h112v18H150z" fill="#232c5c" />
+      <g data-slots></g><g data-set></g><g data-trolley><path d="M-34 226h68v18h-68z" fill="#232c5c" /><circle cx="-19" cy="224" r="8" fill="#ff4d1f" /><circle cx="19" cy="224" r="8" fill="#ff4d1f" /><g data-rope><path d="M0 240v66" stroke="#232c5c" stroke-width="4" /><g data-load></g></g></g>
+    </svg>
+    <div class="crane-words" ><h1></h1><p aria-live="polite"></p></div>
+    <button type="button" class="crane-drop">Drop it</button>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.crane').forEach((site) => {
+        const word = 'SOON', size = 132, left = 520, step = 158, ground = 690;
+        const $ = (s) => site.querySelector(s), svg = $('svg'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, colours = ['#ff4d1f', '#2f6df0', '#a03fc4', '#e0236f'];
+        const slotX = (i) => left + i * step;
+        // A phone only shows the part of the site around the letters.
+        const narrow = matchMedia('(max-width: 700px)').matches;
+        if (narrow) svg.setAttribute('viewBox', '430 -480 640 1280');
+        let x = narrow ? 600 : 420, goal = x, swing = 0, spin = 0, next = 0, falling = null, last = 0;
+
+        const block = (i) => `<g><rect x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}" fill="${colours[i % 4]}"/><path d="M${-size / 2 + 9} ${-size / 2 + 9}h${size - 18}v${size - 18}h${18 - size}z" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><text y="33">${word[i]}</text></g>`;
+        $('[data-slots]').innerHTML = [...word].map((_, i) => `<rect class="crane-slot" x="${slotX(i) - size / 2}" y="${ground - size}" width="${size}" height="${size}"/>`).join('');
+        const slots = [...$('[data-slots]').children];
+
+        function say(title, line) { $('h1').textContent = title; $('p').textContent = line; }
+        function load() {
+          $('[data-load]').innerHTML = next < word.length ? `<path d="M0 306l-46 34M0 306l46 34" stroke="#232c5c" stroke-width="4"/><g transform="translate(0 406)">${block(next)}</g>` : '<path d="M0 300v20q14 4 12 18t-16 10" stroke="#232c5c" stroke-width="7" fill="none" stroke-linecap="round"/>';
+          slots.forEach((s, i) => s.classList.toggle('is-next', i === next));
+        }
+        function drop() {
+          if (falling || next >= word.length) return;
+          const turn = swing * Math.PI / 180;
+          // The letter leaves from where the swinging rope holds it.
+          falling = { x: x - Math.sin(turn) * 170, y: 236 + Math.cos(turn) * 170, v: 0, turn: swing, i: next };
+          $('[data-load]').innerHTML = '';
+          $('[data-set]').insertAdjacentHTML('beforeend', `<g data-fall>${block(next)}</g>`);
+        }
+        function land() {
+          const node = $('[data-fall]'), good = Math.abs(falling.x - slotX(falling.i)) < 62;
+          if (good) {
+            node.removeAttribute('data-fall');
+            node.setAttribute('transform', `translate(${slotX(falling.i)} ${ground - size / 2})`);
+            next++;
+            say(next === word.length ? 'Sign finished' : 'Back soon', next === word.length ? 'Thank you. We will be open again before that paint dries.' : `Good. Now the letter ${word[next]}.`);
+            if (next === word.length) [...$('[data-set]').children].forEach((n) => n.classList.add('crane-done'));
+          } else {
+            node.remove();
+            say('Back soon', 'Missed. We have a spare, try again.');
+          }
+          falling = null;
+          load();
+        }
+        function step2(now) {
+          const dt = Math.min(.04, (now - last) / 1000 || 0), was = x;
+          last = now;
+          x += Math.max(-620 * dt, Math.min(620 * dt, (goal - x) * Math.min(1, dt * 5)));
+          // The load lags behind the trolley like a pendulum.
+          spin += (-swing * 13 - spin * 1.900) * dt + (x - was) * (calm ? 0 : .55);
+          swing = Math.max(-34, Math.min(34, swing + spin * dt * 6));
+          $('[data-trolley]').setAttribute('transform', `translate(${x} 0)`);
+          $('[data-rope]').setAttribute('transform', `rotate(${swing} 0 236)`);
+          if (falling) {
+            falling.v += 2300 * dt;
+            falling.y += falling.v * dt;
+            falling.turn *= .92;
+            $('[data-fall]').setAttribute('transform', `translate(${falling.x} ${falling.y}) rotate(${falling.turn})`);
+            if (falling.y >= ground - size / 2) land();
+          }
+          requestAnimationFrame(step2);
+        }
+        const move = (to) => { goal = Math.max(narrow ? 500 : 300, Math.min(narrow ? 1010 : 1130, to)); };
+        site.addEventListener('pointermove', (event) => { const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse()); if (!event.target.closest('button')) move(p.x); });
+        site.addEventListener('click', drop);
+        site.addEventListener('keydown', (event) => { const by = { ArrowLeft: -40, ArrowRight: 40 }[event.key]; if (by) { event.preventDefault(); move(goal + by); } });
+        say('Back soon', 'We are rebuilding this page. Move the crane and drop the letters in the boxes to help.');
+        load();
+        requestAnimationFrame(step2);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barber shop</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&amp;family=Karla:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .barber {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+      background: #bfe3f7;
+      color: #14213f;
+      font: 500 18px/1.45 Karla, "Trebuchet MS", sans-serif;
+
+      & .barber-pole { background: repeating-linear-gradient(135deg, #e63232 0 24px, #fff 24px 48px, #2448b8 48px 72px, #fff 72px 96px); background-size: 100% 136px; animation: barber-pole 3s linear infinite; }
+      & .barber-look { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; overflow: hidden; } & .barber-look svg { display: block; width: min(100%, 560px); margin: 0 auto; overflow: visible; }
+      & h1 { margin: 0; padding: 40px 40px 0; font: 58px/1 "Bowlby One", "Arial Black", sans-serif; color: #e63232; }
+      & .barber-hair { animation: barber-hair .45s cubic-bezier(.3, 1.500, .5, 1); transform-origin: 230px 200px; }
+      & .barber-bits path { animation: barber-fall 1s ease-in forwards; }
+      & form { padding: 44px 52px; background: #fff; }
+      & fieldset { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; } & legend { padding: 0; margin-bottom: 9px; font: 21px/1.2 "Bowlby One", "Arial Black", sans-serif; }
+      & .barber-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } & .barber-list.is-times { grid-template-columns: repeat(4, 1fr); }
+      & label { position: relative; display: flex; justify-content: space-between; gap: 6px; padding: 13px 15px; background: #e9f4fb; cursor: pointer; } & label:hover { background: #d5eaf7; } & label:has(:checked) { background: #2448b8; color: #fff; font-weight: 700; } & label:has(:disabled) { background: #f2f2f2; color: #72777f; text-decoration: line-through; cursor: default; } & label:has(:focus-visible) { outline: 3px solid #e63232; outline-offset: 2px; } & .is-times label { justify-content: center; }
+      & input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+      & button { width: 100%; padding: 18px; border: 0; background: #e63232; color: #fff; font: 21px/1.2 "Bowlby One", "Arial Black", sans-serif; cursor: pointer; } & button:hover { background: #c81f1f; } & button:focus-visible { outline: 3px solid #2448b8; outline-offset: 3px; }
+      & output { display: block; min-height: 1.450em; margin-top: 14px; font-weight: 700; }
+      @media (max-width: 860px) { grid-template-columns: 18px minmax(0, 1fr); & .barber-pole { grid-row: 1 / 3; } & h1 { padding: 26px 20px 0; font-size: 40px; } & .barber-look svg { width: 78%; } & form { padding: 26px 18px; } & label { padding: 11px; } }
+    }
+    @keyframes barber-pole { to { background-position: 0 136px; } }
+    @keyframes barber-hair { from { transform: scale(1.12, .8); } }
+    @keyframes barber-fall { to { transform: translateY(330px) rotate(200deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .barber * { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="barber">
+    <div class="barber-pole" aria-hidden="true"></div>
+    <div class="barber-look"><h1>Sit down,<br>look up</h1>
+      <svg viewBox="0 0 460 500" role="img" aria-label="A customer wearing the cut you picked">
+        <path d="M186 330h88v80h-88z" fill="#d98f63" /><path d="M20 500q10-110 150-124 60 40 120 0 140 14 150 124z" fill="#fff" /><path d="M170 376q60 40 120 0l14 24q-74 48-148 0z" fill="#e63232" /><path d="M96 500l24-94M364 500l-24-94M230 424v76" stroke="#bfe3f7" stroke-width="5" />
+        <ellipse cx="126" cy="236" rx="19" ry="29" fill="#d98f63" /><ellipse cx="334" cy="236" rx="19" ry="29" fill="#d98f63" /><path d="M130 190q0-84 100-84t100 84v66q0 96-100 96t-100-96z" fill="#eda878" />
+        <g data-beard></g><circle cx="190" cy="226" r="9" fill="#14213f" /><circle cx="270" cy="226" r="9" fill="#14213f" /><path d="M170 200q18-13 38 0M252 200q18-13 38 0" stroke="#5a2d16" stroke-width="9" fill="none" stroke-linecap="round" /><path d="M230 226q-16 34 4 38" stroke="#c97b4e" stroke-width="7" fill="none" stroke-linecap="round" /><path data-mouth d="M204 294q26 20 52 0" stroke="#8c2f2f" stroke-width="7" fill="none" stroke-linecap="round" />
+        <g data-hair></g><g class="barber-bits" fill="#5a2d16"></g>
+      </svg></div>
+    <form>
+      <fieldset><legend>The cut</legend><div class="barber-list" data-cuts></div></fieldset>
+      <fieldset><legend>The beard</legend><div class="barber-list" data-beards></div></fieldset>
+      <fieldset><legend>Today</legend><div class="barber-list is-times" data-times></div></fieldset>
+      <button type="submit"></button><output></output>
+    </form>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.barber').forEach((shop) => {
+        const dark = '#5a2d16';
+        const cuts = [
+          { name: 'Short sides', price: 24, art: `<path d="M126 204q-8-60 20-92 30-34 96-34 74 0 90 46 12 30 2 80-10-40-24-52-84 6-124-14-46 20-60 66z" fill="${dark}"/>` },
+          { name: 'The quiff', price: 28, art: `<path d="M126 210q-6-54 20-84-20-70 74-76 100-8 120 44 10 30-20 34 20 32 14 82-8-34-24-50-70 6-116-14-50 10-68 64z" fill="${dark}"/><path d="M170 96q50-34 120-16" stroke="#8a5231" stroke-width="7" fill="none" stroke-linecap="round"/>` },
+          { name: 'Curls', price: 30, art: `<g fill="${dark}">${[[136, 180], [128, 144], [150, 108], [188, 84], [230, 74], [272, 84], [310, 108], [332, 144], [326, 180], [180, 122], [222, 112], [264, 118], [298, 136]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="31"/>`).join('')}</g>` },
+          { name: 'Down to nothing', price: 18, art: '<path d="M178 132q30-20 66-14" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".7"/>' },
+        ];
+        const beards = [
+          { name: 'None, thanks', price: 0, art: '' }, { name: 'Moustache', price: 8, art: `<path d="M230 276q-20-14-44 2-18 14-36 2 14 26 46 20 24-4 34-14 10 10 34 14 32 6 46-20-18 12-36-2-24-16-44-2z" fill="${dark}"/>` },
+          { name: 'Full beard', price: 14, art: `<path d="M130 216q6 40 40 48 60-16 120 0 34-8 40-48v60q-4 106-100 108T130 276z" fill="${dark}"/><ellipse cx="230" cy="300" rx="36" ry="17" fill="#eda878"/>` }, { name: 'Goatee', price: 10, art: `<path d="M186 276q44-22 88 0v44q-8 50-44 52-36-2-44-52z" fill="${dark}"/><ellipse cx="230" cy="300" rx="32" ry="15" fill="#eda878"/>` },
+        ];
+        const times = ['10:00', '10:40', '11:20', '12:00', '13:20', '14:00', '14:40', '15:20'], busy = ['10:00', '11:20', '14:00'];
+        const $ = (s) => shop.querySelector(s), form = $('form');
+        const list = (name, items) => items.map((it, i) => `<label><input type="radio" name="${name}" value="${i}" ${i === (name === 'cut' ? 1 : 0) ? 'checked' : ''}>${it.name}<span>${it.price ? `$${it.price}` : ''}</span></label>`).join('');
+        $('[data-cuts]').innerHTML = list('cut', cuts);
+        $('[data-beards]').innerHTML = list('beard', beards);
+        $('[data-times]').innerHTML = times.map((t) => `<label><input type="radio" name="time" value="${t}" ${busy.includes(t) ? 'disabled' : ''} ${t === '12:00' ? 'checked' : ''}>${t}</label>`).join('');
+
+        function draw(event) {
+          const data = new FormData(form), cut = cuts[data.get('cut')], beard = beards[data.get('beard')];
+          if (event?.target.name !== 'time') {
+            $('[data-hair]').innerHTML = `<g class="barber-hair">${cut.art}</g>`;
+            $('[data-beard]').innerHTML = beard.art;
+            if (event) { // snippets of hair fall when the look changes
+              $('.barber-bits').innerHTML = Array.from({ length: 14 }, (_, i) => `<path style="animation-delay:${i * 25}ms;transform-origin:${130 + i * 15}px 170px" d="M${130 + i * 15} ${130 + i * 37 % 90}q8-9 18-3l-3 7q-7-3-12 2z"/>`).join('');
+            }
+          }
+          $('button').textContent = `Take the ${data.get('time')} chair, $${cut.price + beard.price}`;
+          $('output').textContent = '';
+        }
+        form.addEventListener('change', draw);
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          // Send new FormData(form) to your booking system here.
+          $('output').textContent = `Booked with Sal at ${new FormData(form).get('time')}. Bring a clean shirt.`;
+        });
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding invitation</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&amp;family=Mulish:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .invite {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #2f8f83;
+      color: #1d3b6b;
+      font: 500 18px/1.5 Mulish, "Trebuchet MS", sans-serif;
+
+      & .invite-fruit { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .invite-set { position: relative; width: min(560px, 88vw); height: 370px; margin-top: 230px; perspective: 1400px; transition: translate .7s .2s; }
+      & .invite-back, & .invite-front, & .invite-flap { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .invite-back { background: #e8b21e; } & .invite-front { z-index: 2; pointer-events: none; filter: drop-shadow(0 12px 12px #0b3a3566); }
+      & .invite-flap { z-index: 3; padding: 0; border: 0; background: none; transform-origin: 50% 0; transition: transform .6s ease-in-out, z-index 0s .3s; cursor: pointer; } & .invite-flap svg { display: block; width: 100%; height: 100%; } & .invite-flap:focus-visible { outline: none; } & .invite-flap:focus-visible .invite-stamp { stroke: #fff; stroke-width: 6; } & .invite-flap:hover .invite-stamp { fill: #d1304a; }
+      & .invite-card { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 14px; padding: 30px 34px 26px; box-sizing: border-box; background: #fff; text-align: center; transform: translateY(calc(100% - 330px)); clip-path: inset(0 0 calc(100% - 330px) 0); visibility: hidden; transition: transform .9s .5s cubic-bezier(.3, 0, .2, 1), clip-path .9s .5s, visibility 0s .5s; }
+      &.is-open .invite-flap { transform: rotateX(180deg); z-index: 0; pointer-events: none; }
+      &.is-open .invite-card { transform: translateY(-110px); clip-path: inset(0); visibility: visible; } &.is-out .invite-card { z-index: 4; box-shadow: 0 14px 40px #0b3a3566; transform: translateY(80px); transition: transform .6s; }
+      & h1 { margin: 0; font: 57px/1.02 Limelight, Georgia, serif; } & .invite-card p { margin: 13px 0 0; } & .invite-card strong { font-size: 21px; }
+      & fieldset { display: flex; gap: 9px; margin: 20px 0 0; padding: 0; border: 0; } & legend { padding: 0 0 9px; margin: auto; font-weight: 700; }
+      & label { position: relative; flex: 1; padding: 13px 8px; background: #e2f2ef; cursor: pointer; } & label:has(:checked) { background: #1d3b6b; color: #fff; font-weight: 700; } & label:has(:focus-visible) { outline: 3px solid #e8b21e; outline-offset: 2px; } & input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+      & .invite-many { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 15px; } & .invite-many button { width: 44px; height: 44px; padding: 0; border: 2px solid #1d3b6b; border-radius: 50%; background: none; color: inherit; font: inherit; font-size: 24px; line-height: 1; cursor: pointer; } & .invite-many output { min-width: 8ch; font-weight: 700; }
+      & .invite-send { width: 100%; margin-top: 17px; padding: 15px; border: 0; background: #ed4a63; color: #fff; font: inherit; font-weight: 700; font-size: 19px; cursor: pointer; } & .invite-send:hover { background: #cf324b; } & button:focus-visible { outline: 3px solid #e8b21e; outline-offset: 2px; }
+      & .invite-petal { position: absolute; z-index: 6; top: -30px; width: 17px; height: 24px; border-radius: 100% 0; background: var(--c); animation: invite-fall var(--t) linear forwards; pointer-events: none; }
+      @media (max-width: 600px) { & .invite-fruit { height: 300px; } & .invite-set { height: 260px; margin-top: 300px; } & .invite-card { left: 0; right: 0; padding: 22px 16px 18px; } & h1 { font-size: 40px; } & fieldset { gap: 6px; } }
+    }
+    @keyframes invite-fall { to { transform: translate(var(--x), 110vh) rotate(700deg); } }
+    @media (prefers-reduced-motion: reduce) { .invite * { transition-duration: .01s !important; transition-delay: 0s !important; animation-duration: .01s !important; } }
+  </style>
+</head>
+<body>
+  <main class="invite">
+    <svg class="invite-fruit" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="invite-set">
+      <svg class="invite-back" viewBox="0 0 560 370" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h560v370H0z" fill="#d39c0c" /></svg>
+      <form class="invite-card" inert>
+        <h1>Nora<br>and Felix</h1><p><strong>Saturday 12 June, four o&rsquo;clock</strong><br>The lemon garden, Via Sotto 9. Dinner outside, dancing until the band is tired.</p>
+        <fieldset><legend>Will you come?</legend><label><input type="radio" name="come" value="yes" checked>Yes, of course</label><label><input type="radio" name="come" value="no">Sadly, no</label></fieldset>
+        <div class="invite-many"><button type="button" aria-label="One fewer" data-by="-1">&minus;</button><output></output><button type="button" aria-label="One more" data-by="1">+</button></div>
+        <button class="invite-send">Send our answer</button>
+      </form>
+      <svg class="invite-front" viewBox="0 0 560 370" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0l280 210L560 0v370H0z" fill="#ffd34a" /><path d="M0 370l230-198 50 38 50-38 230 198z" fill="#f5c22e" /></svg>
+      <button type="button" class="invite-flap" aria-label="Open the envelope"><svg viewBox="0 0 560 370" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h560L292 224q-12 9-24 0z" fill="#ffdc6b" /><path d="M0 0h560L292 224q-12 9-24 0z" fill="none" stroke="#dba616" stroke-width="3" /><circle class="invite-stamp" cx="280" cy="206" r="43" fill="#ed4a63" /><path d="M280 226q-28-19-16-33 9-7 16 4 7-11 16-4 12 14-16 33z" fill="#fff" /></svg></button>
+    </div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.invite').forEach((page) => {
+        const $ = (s) => page.querySelector(s), card = $('.invite-card'), flap = $('.invite-flap');
+        let guests = 2;
+        // Lemons and leaves around the edge of the table.
+        const lemon = (x, y, turn, s) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${s})"><path d="M-70-14q40-52 74-24-30 34-74 24z" fill="#1c6a4f"/><path d="M-64 20q34-10 66 14-36 34-66-14z" fill="#247d5c"/><path d="M0 0q-6-42 40-44 44 0 62 26 18 4 20 18 0 14-20 18-18 26-62 26Q-6 42 0 0z" fill="#ffd83d"/><path d="M24-24q22-14 44-6" stroke="#fff3b8" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+        $('.invite-fruit').innerHTML = [[110, 120, 20, 1.500], [40, 420, -50, 1.300], [180, 690, -20, 1.700], [1170, 120, 150, 1.500], [1240, 420, 220, 1.400], [1090, 710, 195, 1.700], [330, 30, 60, 1], [960, 30, 110, 1.100]].map((l) => lemon(...l)).join('');
+
+        function draw() {
+          const coming = new FormData(card).get('come') === 'yes';
+          $('.invite-many').style.visibility = coming ? '' : 'hidden';
+          $('.invite-many output').textContent = `${guests} ${guests === 1 ? 'guest' : 'guests'}`;
+        }
+        flap.addEventListener('click', () => {
+          page.classList.add('is-open');
+          // Once the card is clear of the envelope it comes to the front.
+          setTimeout(() => { page.classList.add('is-out'); card.inert = false; card.querySelector('input').focus({ preventScroll: true }); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 1500);
+        });
+        card.addEventListener('change', draw);
+        $('.invite-many').addEventListener('click', ({ target }) => { if (target.dataset.by) { guests = Math.max(1, Math.min(6, guests + Number(target.dataset.by))); draw(); } });
+        card.addEventListener('submit', (event) => {
+          event.preventDefault();
+          // Send new FormData(card) and the number of guests to your own server here.
+          const coming = new FormData(card).get('come') === 'yes';
+          $('.invite-send').textContent = coming ? `See you there, all ${guests} of you`.replace('all 1 of you', 'just you') : 'We will save you some cake';
+          if (!coming) return;
+          for (let i = 0; i < 46; i++) {
+            const petal = document.createElement('i');
+            petal.className = 'invite-petal';
+            petal.style.cssText = `left:${i * 47 % 100}%;--c:${['#ffd83d', '#fff', '#ed4a63', '#ffb3c1'][i % 4]};--t:${1.800 + i % 7 * .35}s;--x:${i * 31 % 160 - 80}px;animation-delay:${i % 9 * .12}s`;
+            petal.addEventListener('animationend', () => petal.remove());
+            page.append(petal);
+          }
+        });
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>

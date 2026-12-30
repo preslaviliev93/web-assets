@@ -19,6 +19,26 @@ Whole pages, ready for your own words.
     <td width="50%" valign="top"><a href="eclipse"><img src="eclipse/preview.webp" alt="Countdown page"></a><br><b><a href="eclipse">Countdown page</a></b><br>A coming-soon page for a solar eclipse. Move across the sky to slide the moon over the sun.</td>
     <td width="50%" valign="top"><a href="vending-links"><img src="vending-links/preview.webp" alt="Vending machine links"></a><br><b><a href="vending-links">Vending machine links</a></b><br>A link-in-bio page. Press a snack, watch it drop into the tray, then open the link.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="noodle-bar"><img src="noodle-bar/preview.webp" alt="Noodle bar"></a><br><b><a href="noodle-bar">Noodle bar</a></b><br>A restaurant page where the menu is the bowl. Pick a broth and toppings and they drop into the soup as you order.</td>
+    <td width="50%" valign="top"><a href="barber-shop"><img src="barber-shop/preview.webp" alt="Barber shop"></a><br><b><a href="barber-shop">Barber shop</a></b><br>Book a haircut by trying it on first. Pick a cut and a beard, see it on the customer, then take a free chair.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="lighthouse-stay"><img src="lighthouse-stay/preview.webp" alt="Lighthouse stay"></a><br><b><a href="lighthouse-stay">Lighthouse stay</a></b><br>A holiday let inside a lighthouse. Climb the tower floor by floor to see each room while the beam turns over the sea.</td>
+    <td width="50%" valign="top"><a href="type-specimen"><img src="type-specimen/preview.webp" alt="Type specimen"></a><br><b><a href="type-specimen">Type specimen</a></b><br>A page for a typeface that moves. Letters stretch around your pointer, and you can test the font at any width and weight.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="podcast-show"><img src="podcast-show/preview.webp" alt="Podcast show"></a><br><b><a href="podcast-show">Podcast show</a></b><br>A home for a podcast about lost things. Press an episode and its object spins up on the turntable while the waveform plays.</td>
+    <td width="50%" valign="top"><a href="wedding-invite"><img src="wedding-invite/preview.webp" alt="Wedding invitation"></a><br><b><a href="wedding-invite">Wedding invitation</a></b><br>An envelope on a table. Lift the flap, the card slides out, and guests answer right on it.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="museum-walk"><img src="museum-walk/preview.webp" alt="Museum walk"></a><br><b><a href="museum-walk">Museum walk</a></b><br>An exhibition you stroll through. Scroll and a visitor walks along the gallery wall past every painting.</td>
+    <td width="50%" valign="top"><a href="crane-soon"><img src="crane-soon/preview.webp" alt="Crane page"></a><br><b><a href="crane-soon">Crane page</a></b><br>A "back soon" page with a job for visitors. Swing the crane and drop the letters in the right place to finish the sign.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="resume-islands"><img src="resume-islands/preview.webp" alt="Résumé islands"></a><br><b><a href="resume-islands">Résumé islands</a></b><br>A CV drawn as a chain of islands. Sail from job to job and read what happened on each one.</td>
+    <td width="50%" valign="top"><a href="app-landing"><img src="app-landing/preview.webp" alt="App landing page"></a><br><b><a href="app-landing">App landing page</a></b><br>A page for a plant-care app where the phone really works. Water the plant and it grows out of the screen and across the page.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

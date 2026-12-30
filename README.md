@@ -1,6 +1,6 @@
 # Web assets
 
-**150 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**160 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -258,6 +258,22 @@ Whole pages, ready for your own words.
   <tr>
     <td width="33%" valign="top"><a href="templates/eclipse"><img src="templates/eclipse/preview.png" alt="Countdown page"></a><br><b><a href="templates/eclipse">Countdown page</a></b><br>A coming-soon page for a solar eclipse. Move across the sky to slide the moon over the sun.</td>
     <td width="33%" valign="top"><a href="templates/vending-links"><img src="templates/vending-links/preview.webp" alt="Vending machine links"></a><br><b><a href="templates/vending-links">Vending machine links</a></b><br>A link-in-bio page. Press a snack, watch it drop into the tray, then open the link.</td>
+    <td width="33%" valign="top"><a href="templates/noodle-bar"><img src="templates/noodle-bar/preview.webp" alt="Noodle bar"></a><br><b><a href="templates/noodle-bar">Noodle bar</a></b><br>A restaurant page where the menu is the bowl. Pick a broth and toppings and they drop into the soup as you order.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="templates/barber-shop"><img src="templates/barber-shop/preview.png" alt="Barber shop"></a><br><b><a href="templates/barber-shop">Barber shop</a></b><br>Book a haircut by trying it on first. Pick a cut and a beard, see it on the customer, then take a free chair.</td>
+    <td width="33%" valign="top"><a href="templates/lighthouse-stay"><img src="templates/lighthouse-stay/preview.png" alt="Lighthouse stay"></a><br><b><a href="templates/lighthouse-stay">Lighthouse stay</a></b><br>A holiday let inside a lighthouse. Climb the tower floor by floor to see each room while the beam turns over the sea.</td>
+    <td width="33%" valign="top"><a href="templates/type-specimen"><img src="templates/type-specimen/preview.png" alt="Type specimen"></a><br><b><a href="templates/type-specimen">Type specimen</a></b><br>A page for a typeface that moves. Letters stretch around your pointer, and you can test the font at any width and weight.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="templates/podcast-show"><img src="templates/podcast-show/preview.png" alt="Podcast show"></a><br><b><a href="templates/podcast-show">Podcast show</a></b><br>A home for a podcast about lost things. Press an episode and its object spins up on the turntable while the waveform plays.</td>
+    <td width="33%" valign="top"><a href="templates/wedding-invite"><img src="templates/wedding-invite/preview.png" alt="Wedding invitation"></a><br><b><a href="templates/wedding-invite">Wedding invitation</a></b><br>An envelope on a table. Lift the flap, the card slides out, and guests answer right on it.</td>
+    <td width="33%" valign="top"><a href="templates/museum-walk"><img src="templates/museum-walk/preview.png" alt="Museum walk"></a><br><b><a href="templates/museum-walk">Museum walk</a></b><br>An exhibition you stroll through. Scroll and a visitor walks along the gallery wall past every painting.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="templates/crane-soon"><img src="templates/crane-soon/preview.webp" alt="Crane page"></a><br><b><a href="templates/crane-soon">Crane page</a></b><br>A "back soon" page with a job for visitors. Swing the crane and drop the letters in the right place to finish the sign.</td>
+    <td width="33%" valign="top"><a href="templates/resume-islands"><img src="templates/resume-islands/preview.png" alt="Résumé islands"></a><br><b><a href="templates/resume-islands">Résumé islands</a></b><br>A CV drawn as a chain of islands. Sail from job to job and read what happened on each one.</td>
+    <td width="33%" valign="top"><a href="templates/app-landing"><img src="templates/app-landing/preview.webp" alt="App landing page"></a><br><b><a href="templates/app-landing">App landing page</a></b><br>A page for a plant-care app where the phone really works. Water the plant and it grows out of the screen and across the page.</td>
   </tr>
 </table>
 

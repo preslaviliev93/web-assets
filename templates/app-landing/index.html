@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App landing page</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .sprout {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      overflow: hidden;
+      background: #cbb6ff;
+      color: #26124f;
+      font: 500 20px/1.45 Gabarito, "Trebuchet MS", sans-serif;
+
+      & .sprout-words { position: relative; z-index: 3; padding: 40px 0 40px 64px; }
+      & h1 { margin: 0; font-size: 84px; font-weight: 800; line-height: .92; letter-spacing: -.035em; } & .sprout-words p { margin: 20px 0 28px; max-width: 34ch; font-size: 22px; }
+      & .sprout-get { display: inline-block; padding: 17px 30px; border-radius: 16px; background: #26124f; color: #fff; font-weight: 800; text-decoration: none; } & .sprout-get:hover { background: #ff5c35; } & .sprout-words small { display: block; margin-top: 15px; font-size: 17px; }
+      & .sprout-stage { position: relative; height: 100%; min-height: 720px; }
+      & .sprout-phone { position: absolute; left: 50%; top: 50%; width: 320px; height: 640px; margin: -320px 0 0 -160px; box-sizing: border-box; border: 13px solid #26124f; border-radius: 52px; background: #fff7d6; overflow: hidden; } & .sprout-phone::before { content: ""; position: absolute; left: 50%; top: 11px; width: 90px; height: 23px; margin-left: -45px; border-radius: 20px; background: #26124f; }
+      & .sprout-top { padding: 48px 22px 0; } & h2 { margin: 0; font-size: 30px; font-weight: 800; line-height: 1.05; } & .sprout-top span { font-size: 18px; }
+      & .sprout-bar { position: absolute; z-index: 5; left: 50%; top: 50%; width: 264px; margin: 214px 0 0 -132px; } & .sprout-bar i { display: block; height: 11px; margin-bottom: 11px; border-radius: 9px; background: #e2d4ff; overflow: hidden; } & .sprout-bar i::before { content: ""; display: block; height: 100%; width: calc(var(--wet) * 1%); background: #2f8ff5; border-radius: 9px; transition: width .3s; }
+      & .sprout-water { width: 100%; padding: 14px; border: 0; border-radius: 18px; background: #2f8ff5; color: #fff; font: inherit; font-weight: 800; cursor: pointer; } & .sprout-water { background: #1668c9; } & .sprout-water:hover { background: #0f55a8; } & :is(button, a):focus-visible { outline: 4px solid #ff5c35; outline-offset: 3px; }
+      & .sprout-plant { position: absolute; z-index: 2; left: 50%; top: 50%; width: 900px; height: 900px; margin: -640px 0 0 -450px; overflow: visible; pointer-events: none; }
+      & .sprout-leaf { transition: transform .7s cubic-bezier(.3, 1.500, .5, 1); }
+      & .sprout-drop { animation: sprout-drop .5s ease-in forwards; }
+      @media (max-width: 860px) { grid-template-columns: 1fr; & .sprout-words { padding: 32px 22px 0; } & h1 { font-size: 54px; } & .sprout-words p { font-size: 19px; margin: 14px 0 20px; } & .sprout-stage { min-height: 760px; } }
+    }
+    @keyframes sprout-drop { to { transform: translateY(150px); } }
+    @media (prefers-reduced-motion: reduce) { .sprout * { transition: none !important; animation-duration: .01s !important; } }
+  </style>
+</head>
+<body>
+  <main class="sprout">
+    <div class="sprout-words"><h1>Your plants would like a word</h1><p>Sprout tells you which plant is thirsty, and when. Go on, water this one.</p><a class="sprout-get" href="#get">Get Sprout, it&rsquo;s free</a><small>For iPhone, Android and one very old tablet.</small></div>
+    <div class="sprout-stage">
+      <div class="sprout-phone"><div class="sprout-top"><h2>Hello, Kevin</h2><span aria-live="polite"></span></div></div>
+      <svg class="sprout-plant" viewBox="0 0 900 900" aria-hidden="true"><path data-stem fill="none" stroke="#1f8a4c" stroke-width="13" stroke-linecap="round" /><g data-leaves></g><g data-drops fill="#2f8ff5"></g><path d="M372 720h156l-17 104H389z" fill="#ff5c35" /><path d="M362 700h176v32H362z" fill="#e0441e" /><circle cx="428" cy="772" r="6" fill="#26124f" /><circle cx="472" cy="772" r="6" fill="#26124f" /><path data-smile d="M438 786q12 10 24 0" stroke="#26124f" stroke-width="5" fill="none" stroke-linecap="round" /></svg>
+      <div class="sprout-bar"><i></i><button type="button" class="sprout-water">Water Kevin</button></div>
+    </div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.sprout').forEach((page) => {
+        const $ = (s) => page.querySelector(s), stem = $('[data-stem]'), leaves = $('[data-leaves]'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // A stem that starts in the pot, leaves the phone at the top and wanders over the page.
+        stem.setAttribute('d', 'M450 704C400 620 590 590 560 490S500 390 566 300 430 190 330 262 170 330 214 440 250 590 176 650');
+        const total = stem.getTotalLength(), count = 22, lines = ['A bit dry, if you are asking', 'Oh, that is lovely', 'More of that, please', 'I can see over the fence', 'I may need a bigger phone', 'Is that your kitchen?', 'I live here now'];
+        let grown = .2, goal = .2, waters = 0;
+
+        leaves.innerHTML = Array.from({ length: count }, (_, i) => {
+          const l = (i + 1) / count * total * .98, p = stem.getPointAtLength(l), q = stem.getPointAtLength(l + 3), turn = Math.atan2(q.y - p.y, q.x - p.x) * 57.3 + (i % 2 ? 58 : -58), size = .8 + i % 3 * .2, flower = i % 6 === 5;
+          const art = flower ? `<g>${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-19" rx="12" ry="17" fill="#ff5fa8" transform="rotate(${a})"/>`).join('')}<circle r="10" fill="#ffd43b"/></g>` : `<path d="M0 0Q22-34 66-22 60 24 0 0z" fill="${['#2fb866', '#1f9b53', '#55cf7f'][i % 3]}"/><path d="M4-1Q30-12 54-17" stroke="#14713a" stroke-width="3" fill="none"/>`;
+          return `<g transform="translate(${p.x} ${p.y}) rotate(${turn}) scale(${size})"><g class="sprout-leaf" data-at="${(i + 1) / count}" style="transform:scale(0)">${art}</g></g>`;
+        }).join('');
+        const buds = [...leaves.querySelectorAll('.sprout-leaf')];
+
+        function draw() {
+          stem.setAttribute('stroke-dasharray', `${grown * total} ${total}`);
+          buds.forEach((b) => { b.style.transform = `scale(${grown >= b.dataset.at ? 1 : 0})`; });
+        }
+        function grow() {
+          grown = calm ? goal : Math.min(goal, grown + .0035);
+          draw();
+          if (grown < goal) requestAnimationFrame(grow);
+        }
+        function water() {
+          waters++;
+          const was = goal;
+          goal = Math.min(1, goal + .135);
+          $('.sprout-top span').textContent = lines[Math.min(waters, lines.length - 1)];
+          $('.sprout-bar').style.setProperty('--wet', Math.min(100, 20 + waters * 14));
+          $('[data-smile]').setAttribute('d', `M436 784q14 ${Math.min(22, 10 + waters * 3)} 28 0`);
+          $('[data-drops]').innerHTML = Array.from({ length: 6 }, (_, i) => `<path class="sprout-drop" style="animation-delay:${i * 60}ms" d="M${400 + i * 20} ${548 + i % 2 * 14}q9 14 0 20-9-6 0-20z"/>`).join('');
+          setTimeout(() => { $('[data-drops]').innerHTML = ''; }, 850);
+          if (grown >= was) requestAnimationFrame(grow);
+        }
+        $('.sprout-water').addEventListener('click', water);
+        $('.sprout-top span').textContent = lines[0];
+        $('.sprout-bar').style.setProperty('--wet', 20);
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>
