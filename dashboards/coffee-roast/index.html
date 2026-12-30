@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee roaster</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    body { background: #f6b89a; font-family: Gabarito, "Trebuchet MS", system-ui, sans-serif; place-items: stretch; }
+  </style>
+  <style>
+    .roast {
+      display: grid;
+      grid-template: auto minmax(0, 1fr) auto / 400px minmax(0, 1fr);
+      gap: 22px 48px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding: 38px 52px 40px;
+      color: #3a1509;
+
+      & header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+      & h1 { margin: 0; font-size: 42px; font-weight: 800; letter-spacing: -.02em; }
+      & header button { height: 54px; padding: 0 28px; border: 0; border-radius: 99px; background: #3a1509; color: #fff; font: inherit; font-size: 19px; font-weight: 600; cursor: pointer; }
+      & .roast-drum { width: 100%; align-self: center; overflow: visible; }
+      & .roast-chart { position: relative; min-height: 300px; border-radius: 24px; background: #fff4ec; }
+      & .roast-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .roast-chart text { font: 16px Gabarito, sans-serif; fill: #7a4a36; }
+      & .roast-now { display: flex; align-items: end; justify-content: space-between; }
+      & .roast-now b { display: block; font-size: 76px; font-weight: 800; line-height: .9; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      & .roast-now span { font-size: 19px; }
+      & .roast-now div:last-child { text-align: right; }
+      & .roast-now div:last-child b { font-size: 40px; line-height: 1.1; }
+      & .roast-gas { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; font-size: 21px; font-weight: 600; }
+      & input { width: 100%; height: 48px; margin: 0; appearance: none; background: linear-gradient(#3a1509 0 0) 50% / 100% 12px no-repeat; border-radius: 6px; cursor: pointer; }
+      & input::-webkit-slider-thumb { appearance: none; width: 48px; height: 48px; border: 9px solid #3a1509; border-radius: 50%; background: #ff6b2c; }
+      & input::-moz-range-thumb { width: 30px; height: 30px; border: 9px solid #3a1509; border-radius: 50%; background: #ff6b2c; }
+      & output { min-width: 54px; text-align: right; font-variant-numeric: tabular-nums; }
+      & .roast-word { grid-column: 1 / -1; margin: 0; font-size: 20px; font-weight: 400; }
+      & :focus-visible { outline: 3px solid #3a1509; outline-offset: 4px; }
+      @media (max-width: 900px) { display: flex; flex-direction: column; padding: 24px 18px; & h1 { font-size: 28px; } & .roast-drum { width: 230px; } & header button { padding: 0 18px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="roast">
+    <header><h1>Roast 214, Huila beans</h1><button>Start again</button></header>
+    <svg class="roast-drum" viewBox="-200 -200 400 380" aria-hidden="true">
+      <path d="M-120 176-92 120H92l28 56z" fill="#3a1509" /><circle r="172" fill="#3a1509" /><circle r="146" fill="#ecc6ae" />
+      <g data-blades stroke="#d9a688" stroke-width="13" stroke-linecap="round"><path d="M0-138v40M0 138V98M-138 0h40M138 0H98M-98-98l27 27M98 98 71 71M98-98 71-71M-98 98l27-27" /></g>
+      <g data-beans></g>
+      <circle r="159" fill="none" stroke="#c9825f" stroke-width="13" /><path d="M-92-82Q-52-126 6-126" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5" />
+      <g data-flames fill="#ff6b2c"></g>
+    </svg>
+    <div class="roast-chart"><svg role="img" aria-label="Bean temperature over time"></svg></div>
+    <div class="roast-now"><div><span>Beans</span><b data-temp></b></div><div><span data-stage></span><b data-time></b></div></div>
+    <div class="roast-gas"><label for="roast-gas">Gas</label><input id="roast-gas" type="range" min="0" max="100" value="66"><output></output><p class="roast-word" aria-live="polite"></p></div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.roast').forEach((board) => {
+        const $ = (q) => board.querySelector(q);
+        const chart = $('.roast-chart svg'), gas = $('input');
+        const length = 600, low = 60, high = 240, fast = 20; // ten minutes of roast in thirty seconds
+        // The planned curve: beans cool the drum first, then climb and slowly level off.
+        const plan = (t) => 100 + 122 * (1 - Math.exp(-t / 270)) / (1 - Math.exp(-length / 270)) + 78 * Math.exp(-t / 28) - 34 * Math.exp(-((t - 55) ** 2) / 2600);
+        const stages = [[0, 'Warming up'], [150, 'Turning yellow'], [172, 'Browning'], [198, 'First crack'], [216, 'Dark roast']];
+        let time, temp, flow, history, off, count;
+
+        const beans = Array.from({ length: 62 }, (_, i) => ({ r: Math.sqrt((i + 0.5) / 62) * 128, a: i * 2.4, turn: i * 47 }));
+        $('[data-beans]').innerHTML = beans.map(() => '<g><ellipse rx="17" ry="12"/><path d="M-15 0q8-6 15 0t15 0" fill="none" stroke="#0004" stroke-width="3"/></g>').join('');
+        $('[data-flames]').innerHTML = [-60, -20, 20, 60].map((x) => `<path transform="translate(${x} 178)" d="M-15 0q-9-15 3-27 4-5 6-16 21 16 21 31 0 9-7 12z"/>`).join('');
+        const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+        function bean() {
+          const tones = [[90, [172, 178, 118]], [150, [216, 178, 92]], [185, [158, 92, 44]], [215, [92, 48, 24]], [235, [46, 24, 15]]];
+          const i = Math.max(0, tones.findIndex(([t]) => t > temp) - 1), [a, from] = tones[temp > 235 ? 3 : i], [b, to] = tones[(temp > 235 ? 3 : i) + 1];
+          return `rgb(${mix(from, to, Math.max(0, Math.min(1, (temp - a) / (b - a))))})`;
+        }
+        function reset() { time = 0; temp = plan(0); flow = plan(1) - plan(0); history = [[0, temp]]; off = count = 0; gas.value = 66; read(); }
+        function read() { $('output').textContent = `${gas.value}%`; $('[data-flames]').style.cssText = `transform-origin:0 178px;transform:scaleY(${0.2 + gas.value / 75})`; }
+
+        function step(seconds) {
+          if (time >= length) return;
+          time = Math.min(length, time + seconds);
+          // At 66% gas the beans follow the plan. More or less gas pushes them off it, and hot beans lose heat faster.
+          const planned = plan(time) - plan(time - 1);
+          const push = (gas.value - 66) * 0.0085 - (temp - plan(time)) * 0.006 + Math.sin(time / 23) * 0.05;
+          flow += (planned + push - flow) * Math.min(1, seconds / 3);
+          temp += flow * seconds;
+          if (time - history.at(-1)[0] > 2) { history.push([time, temp]); off += Math.abs(temp - plan(time)); count++; }
+        }
+        function draw() {
+          const { width: w, height: h } = chart.getBoundingClientRect();
+          const x = (t) => 62 + (t / length) * (w - 96), y = (v) => h - 48 - ((v - low) / (high - low)) * (h - 80);
+          const path = (list) => list.map(([t, v], i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+          const target = Array.from({ length: 61 }, (_, i) => [i * 10, plan(i * 10)]);
+          chart.innerHTML = `${[80, 120, 160, 200, 240].map((v) => `<path d="M62 ${y(v)}H${w - 34}" stroke="#f0d9cb"/><text x="50" y="${y(v) + 5}" text-anchor="end">${v}°</text>`).join('')}${[0, 2, 4, 6, 8, 10].map((m) => `<text x="${x(m * 60)}" y="${h - 18}" text-anchor="middle">${m} min</text>`).join('')}
+            <path d="${path(target)}" fill="none" stroke="#e9b697" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><text x="${x(330)}" y="${y(plan(330)) + 44}">The plan</text>
+            <path d="${path([...history, [time, temp]])}" fill="none" stroke="#3a1509" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(time)}" cy="${y(temp)}" r="10" fill="#ff6b2c" stroke="#fff4ec" stroke-width="3"/>`;
+          const gapNow = temp - plan(time), done = time >= length;
+          $('[data-temp]').textContent = `${Math.round(temp)}°`;
+          $('[data-time]').textContent = `${Math.floor(time / 60)}:${String(Math.floor(time % 60)).padStart(2, '0')}`;
+          $('[data-stage]').textContent = done ? 'Finished' : time < 60 ? 'Beans just went in' : stages.findLast(([t]) => temp >= t)[1];
+          const word = done ? `Done. You were ${(off / count).toFixed(1)}° from the plan on average.` : Math.abs(gapNow) < 4 ? 'Right on the plan. Keep it there.' : gapNow > 0 ? 'Running hot. Turn the gas down.' : 'Running cool. Give it more gas.';
+          if ($('.roast-word').textContent !== word) $('.roast-word').textContent = word;
+          const color = bean();
+          [...$('[data-beans]').children].forEach((g, i) => {
+            const b = beans[i], a = b.a + spin * (1.4 - b.r / 130);
+            // Squash the pile towards the bottom of the drum.
+            const px = Math.cos(a) * b.r, py = Math.sin(a) * b.r * 0.62 + 46;
+            g.setAttribute('transform', `translate(${px} ${py}) rotate(${b.turn + spin * 60})`);
+            g.setAttribute('fill', color);
+          });
+          $('[data-blades]').setAttribute('transform', `rotate(${spin * 40})`);
+        }
+        let spin = 0, last = performance.now();
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function tick(now) {
+          const s = Math.min(0.1, (now - last) / 1000);
+          last = now;
+          if (time < length && !calm) spin += s;
+          step(s * fast);
+          draw();
+          requestAnimationFrame(tick);
+        }
+        gas.addEventListener('input', read);
+        $('header button').addEventListener('click', reset);
+        reset();
+        requestAnimationFrame(tick);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trail guide</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=Karla:wght@400;600&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+
+  </style>
+  <style>
+    :root { --pine: #12433a; --snow: #eef6f8; --sky: #a9d8ea; --flag: #e8452c; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 270px; }
+    body { margin: 0; background: var(--snow); color: #15302b; font: 20px/1.7 Karla, "Segoe UI", system-ui, sans-serif; }
+    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.05; letter-spacing: -.02em; }
+    :focus-visible { outline: 3px solid var(--flag); outline-offset: 4px; }
+
+    .trail { position: sticky; top: 0; z-index: 1; height: 250px; background: linear-gradient(var(--sky), #d7eef6); overflow: hidden; }
+    .trail svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .trail-back { fill: #8cc3d3; }
+    .trail-hill { fill: var(--pine); }
+    .trail-done { fill: none; stroke: var(--flag); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .trail nav a { position: absolute; bottom: 14px; transform: translateX(-50%); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .trail nav a:hover, .trail nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+    .trail-text { position: absolute; left: clamp(18px, 4vw, 54px); top: 20px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .walker { position: absolute; left: 0; top: 0; width: 34px; height: 46px; margin: -46px 0 0 -17px; }
+    .walker svg { position: static; overflow: visible; }
+
+    main { display: grid; grid-template-columns: minmax(0, 640px) 260px; gap: 90px; justify-content: center; padding: 60px 20px 40px; }
+    h1 { margin: 0 0 22px; font-size: clamp(46px, 6.4vw, 80px); font-weight: 700; }
+    h2 { margin: 0 0 14px; font-size: 40px; font-weight: 700; }
+    main p { margin: 0 0 22px; }
+    article section { padding-bottom: 60px; }
+    .lead { font-size: 25px; line-height: 1.5; }
+    .note { margin: 28px 0; padding: 22px 26px; border-radius: 4px 26px 4px 26px; background: #ffe37a; }
+    aside { position: sticky; top: 306px; align-self: start; font-size: 18px; line-height: 1.5; }
+    aside h3 { margin: 0 0 10px; font-size: 21px; }
+    aside label { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; }
+    aside input { width: 22px; height: 22px; accent-color: var(--pine); }
+    aside input:checked + span { text-decoration: line-through; opacity: .7; }
+    @media (max-width: 980px) { main { grid-template-columns: minmax(0, 640px); gap: 20px; padding-top: 36px; } aside { position: static; } .trail { height: 190px; } .trail nav a { font-size: 0; } html { scroll-padding-top: 200px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="trail">
+    <svg preserveAspectRatio="none" viewBox="0 0 1000 250" aria-hidden="true"><path class="trail-back" d="M0 170 120 96 210 150 360 60 480 140 640 48 760 128 900 76 1000 140V250H0z" /><path class="trail-hill" /></svg>
+    <svg data-track aria-hidden="true"><path class="trail-done" /></svg>
+    <span class="trail-text" aria-hidden="true"></span>
+    <div class="walker"><svg viewBox="0 0 34 46" aria-hidden="true"><circle cx="18" cy="8" r="6.500" fill="#e8452c" /><path d="M10 16q8-5 12 1l-1 13H11z" fill="#e8452c" /><rect x="4" y="15" width="8" height="13" rx="4" fill="#ffd23f" /><g fill="none" stroke="#15302b" stroke-width="4" stroke-linecap="round"><path data-legs /><path d="M21 20l8 4M29 18v26" stroke-width="2.500" /></g></svg></div>
+    <nav aria-label="Chapters"></nav>
+  </div>
+  <main>
+    <article>
+      <section data-km="0" id="start"><h1>Over the Sable Pass</h1><p class="lead">Nineteen kilometres, one long climb and a hut that serves plum cake. This is the walk we send friends on.</p><p>Start from the bus stop in Ardel, where the road ends at a wooden footbridge. The first bus arrives at 7:40 and leaves you enough daylight to dawdle. Fill your bottles at the fountain by the church, because the stream above the village is for cows.</p><p>The path is marked with red and white stripes. If you haven’t seen one for ten minutes, turn round and find the last.</p></section>
+      <section data-km="5" id="forest"><h2>Larch forest</h2><p>The first hour is soft and shady. Larch needles cover the ground, and in October the whole slope turns gold. Listen for nutcrackers, which hide seeds here and forget about a fifth of them. That is how most of these trees were planted.</p><div class="note">After rain, take the upper fork at the split boulder. The lower one crosses a gully that floods.</div><p>You leave the trees suddenly, at a gate. Close it behind you.</p></section>
+      <section data-km="10" id="pass"><h2>Sable Pass</h2><p>The last three hundred metres are steep and take most people an hour. Go slowly enough to talk. The top is a wide saddle with a stone cairn and, on a clear day, a view of eleven glaciers.</p><p>Wind picks up after lunch. Put a jacket on before you feel cold, not after, and don’t stay for thunder.</p></section>
+      <section data-km="14" id="hut"><h2>The hut</h2><p>Lena and Tomas have run the hut for twenty two summers. Soup is on from eleven until it is gone. The plum cake is baked at dawn, and by two o’clock you will be too late.</p><p>There are thirty beds. Book by phone if you want to stay, and bring cash and a sheet liner.</p></section>
+      <section data-km="19" id="lake"><h2>Down to the lake</h2><p>The descent follows an old mule track in long, easy bends. Your knees will thank whoever built it. At the bottom, the path runs along the shore to the ferry, which leaves on the hour until six.</p><p>If you miss it, swim.</p></section>
+    </article>
+    <aside><h3>In the bag</h3><label><input type="checkbox"><span>Two litres of water</span></label><label><input type="checkbox"><span>Rain jacket</span></label><label><input type="checkbox"><span>Paper map</span></label><label><input type="checkbox"><span>Cash for cake</span></label></aside>
+  </main>
+  <script>
+    {
+      const trail = document.querySelector('.trail'), walker = document.querySelector('.walker');
+      const sections = [...document.querySelectorAll('[data-km]')];
+      const done = trail.querySelector('.trail-done'), nav = trail.querySelector('nav');
+      const length = Number(sections.at(-1).dataset.km);
+      // Distance in km, height in metres
+      const heights = [[0, 1180], [2, 1290], [4, 1520], [5, 1610], [7, 1880], [8.5, 2240], [10, 2610], [11, 2540], [12.5, 2280], [14, 2190], [15.5, 1870], [17.5, 1450], [19, 1240]];
+      let points = [];
+
+      nav.innerHTML = sections.map((s) => `<a href="#${s.id}" style="left:${8 + (s.dataset.km / length) * 84}%">${s.querySelector('h1, h2').textContent === 'Over the Sable Pass' ? 'Ardel' : s.querySelector('h2').textContent}</a>`).join('');
+
+      function build() {
+        const w = trail.clientWidth, h = trail.clientHeight;
+        // Ease between the measured heights so the ridge is smooth.
+        points = Array.from({ length: 241 }, (_, i) => {
+          const km = (i / 240) * length, n = Math.max(1, heights.findIndex(([d]) => d >= km));
+          const [[a, from], [b, to]] = [heights[n - 1], heights[n]], t = (km - a) / (b - a);
+          const height = from + (to - from) * (t * t * (3 - 2 * t) * 0.5 + t * 0.5);
+          return { km, height, x: w * (0.08 + (i / 240) * 0.84), y: h - 58 - ((height - 1180) / 1430) * (h - 118) };
+        });
+        const line = points.map((p) => `L${(p.x / w) * 1000} ${(p.y / h) * 250}`).join('');
+        trail.querySelector('.trail-hill').setAttribute('d', `M0 250V${((h - 50) / h) * 250}${line}L1000 ${((h - 46) / h) * 250}V250z`);
+        walk();
+      }
+      function walk() {
+        // Find the two chapters around the reading line, then the place between them.
+        const read = scrollY + trail.clientHeight + 60, tops = sections.map((s) => s.offsetTop);
+        const end = document.documentElement.scrollHeight - innerHeight;
+        let i = Math.max(0, tops.findLastIndex((t) => t <= read));
+        let km = Number(sections[i].dataset.km);
+        if (sections[i + 1]) km += ((read - tops[i]) / (tops[i + 1] - tops[i])) * (sections[i + 1].dataset.km - km);
+        // Near the end of the page there is nothing left to scroll, so finish the walk early.
+        const start = Math.max(0, end - 500);
+        if (scrollY > start && end > 0) km += (length - km) * ((scrollY - start) / (end - start));
+        if (scrollY < 4) km = 0;
+        const n = Math.max(0, Math.min(240, Math.round((km / length) * 240))), p = points[n];
+        walker.style.transform = `translate(${p.x}px, ${p.y + 2}px)`;
+        const stride = Math.sin(n * 0.9) * 6;
+        walker.querySelector('[data-legs]').setAttribute('d', `M14 30 ${14 - stride} 44M18 30 ${18 + stride} 44`);
+        done.setAttribute('d', points.slice(0, n + 1).map((q, j) => `${j ? 'L' : 'M'}${q.x} ${q.y}`).join(''));
+        trail.querySelector('.trail-text').textContent = `${p.km.toFixed(1)} km walked, ${Math.round(p.height).toLocaleString('en')} m high`;
+        nav.querySelectorAll('a').forEach((a, j) => { const on = km >= sections[j].dataset.km && !(sections[j + 1] && km >= sections[j + 1].dataset.km); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+      }
+      addEventListener('scroll', walk, { passive: true });
+      new ResizeObserver(build).observe(document.body);
+      build();
+    }
+  </script>
+</body>
+</html>

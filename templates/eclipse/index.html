@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countdown page</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 500 20px/1.5 Syne, "Trebuchet MS", system-ui, sans-serif; }
+    .eclipse {
+      --dark: 0;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px clamp(20px, 5vw, 64px) 46px;
+      overflow: hidden;
+      color: color-mix(in oklab, #10233f, #fff calc(var(--light-text, 0) * 100%));
+      background: linear-gradient(color-mix(in oklab, #58b4e8, #0c1638 calc(var(--dark) * 100%)), color-mix(in oklab, #f9e2b4, #e4603a calc(var(--dark) * 100%)));
+    }
+    .eclipse canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .eclipse > :not(canvas) { position: relative; }
+    .eclipse header { display: flex; justify-content: space-between; font-weight: 700; }
+    .eclipse h1 { max-width: 620px; margin: 0; font-size: clamp(48px, 7.4vw, 98px); font-weight: 800; line-height: .95; letter-spacing: -.045em; }
+    .eclipse-foot { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; }
+    .eclipse dl { display: flex; gap: clamp(16px, 3vw, 38px); margin: 0; }
+    .eclipse dl div { display: flex; flex-direction: column-reverse; min-width: 62px; }
+    .eclipse dd { margin: 0; font-size: clamp(40px, 5vw, 62px); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .eclipse form { width: min(430px, 100%); }
+    .eclipse label { display: block; margin-bottom: 9px; }
+    .eclipse form div { display: flex; padding: 6px; border-radius: 99px; background: #fff; }
+    .eclipse input { flex: 1; min-width: 0; height: 50px; padding: 0 20px; border: 0; background: none; color: #10233f; font: inherit; font-size: 18px; outline: 0; }
+    .eclipse form div:focus-within { box-shadow: 0 0 0 4px #ffb52e; }
+    .eclipse button { height: 50px; padding: 0 24px; border: 0; border-radius: 99px; background: #10233f; color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .eclipse button:focus-visible { outline: 3px solid #ffb52e; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main class="eclipse" data-date="2027-08-02T10:07:00Z">
+    <canvas aria-hidden="true"></canvas>
+    <header><span>Shadow Camp</span><span>Luxor, Egypt</span></header>
+    <h1>Six minutes of night at noon</h1>
+    <div class="eclipse-foot">
+      <dl role="timer" aria-label="Time left"><div><dt>days</dt><dd></dd></div><div><dt>hours</dt><dd></dd></div><div><dt>minutes</dt><dd></dd></div><div><dt>seconds</dt><dd></dd></div></dl>
+      <form><label for="eclipse-mail">We’ll write once, when places open.</label><div><input id="eclipse-mail" type="email" placeholder="Your email" autocomplete="email" required><button>Tell me</button></div></form>
+    </div>
+  </main>
+  <script>
+    {
+      const page = document.querySelector('.eclipse'), canvas = page.querySelector('canvas'), ctx = canvas.getContext('2d');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stars = Array.from({ length: 130 }, () => [Math.random(), Math.random() ** 1.4 * 0.75, Math.random() * 1.6 + 0.5]);
+      let w, h, sun, r, moon = -2.6, goal = -0.5, touched = false;
+
+      function resize() {
+        const ratio = Math.min(2, devicePixelRatio);
+        w = page.clientWidth; h = page.clientHeight;
+        canvas.width = w * ratio; canvas.height = h * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const narrow = w < 760;
+        r = narrow ? 84 : Math.min(150, h * 0.19);
+        sun = narrow ? [w * 0.68, 190] : [w * 0.74, h * 0.38];
+      }
+      function circle(x, y, radius, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, radius, 0, 7); ctx.fill(); }
+
+      function draw(time) {
+        if (!touched && !still) goal = -Math.cos(time / 5200) * 1.9;
+        moon += (goal - moon) * 0.06;
+        // How much of the sun is covered, from 0 to 1.
+        const cover = Math.max(0, 1 - Math.abs(moon) / 1.95), total = Math.max(0, (cover - 0.93) / 0.07), dark = cover ** 2.4;
+        page.style.setProperty('--dark', dark);
+        page.style.setProperty('--light-text', cover > 0.68 ? 1 : 0);
+        ctx.clearRect(0, 0, w, h);
+        const [x, y] = sun;
+
+        ctx.fillStyle = '#fff';
+        stars.forEach(([sx, sy, size], i) => { ctx.globalAlpha = Math.max(0, dark * 1.5 - 0.5) * (0.6 + Math.sin(time / 600 + i) * 0.4); ctx.fillRect(sx * w, sy * h, size, size); });
+        ctx.globalAlpha = 1;
+
+        const glow = ctx.createRadialGradient(x, y, r * 0.9, x, y, r * (3.4 - total));
+        glow.addColorStop(0, `rgba(255, ${240 - total * 10}, ${190 + total * 60}, ${0.75 - dark * 0.2})`);
+        glow.addColorStop(1, 'rgba(255, 240, 200, 0)');
+        circle(x, y, r * 3.4, glow);
+        if (total > 0) {
+          // The corona only shows when the disc is fully covered.
+          ctx.save(); ctx.translate(x, y); ctx.globalAlpha = total * 0.5; ctx.fillStyle = '#fff';
+          for (let i = 0; i < 40; i++) {
+            ctx.rotate(Math.PI / 20);
+            const long = r * (1.5 + Math.sin(i * 2.3) * 0.32 + Math.sin(i * 5.1 + time / 1400) * 0.12);
+            ctx.beginPath(); ctx.moveTo(-r * 0.1, r * 0.95); ctx.quadraticCurveTo(0, r * 1.2, 0, long); ctx.quadraticCurveTo(0, r * 1.2, r * 0.1, r * 0.95); ctx.fill();
+          }
+          ctx.restore();
+        }
+        circle(x, y, r, '#fff3c4');
+        // The moon takes the colour of the sky, so only the bite in the sun is visible.
+        ctx.save(); ctx.beginPath(); ctx.arc(x, y, r + 1, 0, 7); ctx.clip();
+        circle(x + moon * r, y + moon * r * 0.18, r * 1.025, `color-mix(in oklab, #7cc3ea, #0a1230 ${Math.min(100, 25 + dark * 90)}%)`);
+        ctx.restore();
+        if (cover > 0.9 && total < 1) { // the diamond ring, just before and after
+          const side = -Math.sign(moon), flash = 1 - total;
+          const spark = ctx.createRadialGradient(x + side * r, y, 0, x + side * r, y, r * 0.8);
+          spark.addColorStop(0, `rgba(255,255,255,${flash})`); spark.addColorStop(1, 'rgba(255,255,255,0)');
+          circle(x + side * r, y, r * 0.8, spark);
+        }
+        requestAnimationFrame(draw);
+      }
+      page.addEventListener('pointermove', (e) => {
+        touched = true;
+        goal = Math.max(-2.2, Math.min(2.2, (e.clientX - page.getBoundingClientRect().left - sun[0]) / (r * 1.25)));
+        if (Math.abs(goal) < 0.12) goal = 0; // rest on the perfect spot
+      });
+      page.addEventListener('pointerleave', () => { touched = false; });
+
+      const parts = page.querySelectorAll('dd'), date = new Date(page.dataset.date);
+      function count() {
+        const left = Math.floor((date - Date.now()) / 1000);
+        if (left <= 0) { page.querySelector('dl').textContent = 'It’s happening. Look up, with glasses on.'; return; }
+        [left / 86400, (left / 3600) % 24, (left / 60) % 60, left % 60].forEach((n, i) => { parts[i].textContent = String(Math.floor(n)).padStart(i ? 2 : 1, '0'); });
+        setTimeout(count, 1000 - (Date.now() % 1000));
+      }
+      page.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); e.target.innerHTML = '<p role="status">You’re on the list. Bring a hat.</p>'; });
+      new ResizeObserver(resize).observe(page);
+      resize(); count(); requestAnimationFrame(draw);
+    }
+  </script>
+</body>
+</html>

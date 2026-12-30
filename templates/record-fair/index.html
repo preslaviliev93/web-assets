@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record fair</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Instrument+Sans:wght@400;600&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+
+  </style>
+  <style>
+    :root { --blue: #1d3fbb; --orange: #ff6a3d; --pale: #ffd9e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--pale); color: var(--blue); font: 19px/1.55 "Instrument Sans", "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+    a { color: inherit; }
+    h1, h2 { margin: 0; font-family: "Dela Gothic One", Impact, "Arial Black", sans-serif; font-weight: 400; line-height: .98; letter-spacing: -.02em; }
+    h2 { font-size: clamp(34px, 5vw, 62px); }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+    .disc {
+      --hole: var(--pale);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--hole) 0 2.2%, var(--label) 2.4% 17%, #0000 17.2%),
+        conic-gradient(#fff0 8%, #ffffff40 12%, #fff0 17% 58%, #ffffff40 62%, #fff0 67%),
+        repeating-radial-gradient(circle, #0000 0 5px, #ffffff24 5px 6px),
+        var(--vinyl);
+      rotate: calc(var(--spin, 0) * 1deg);
+    }
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 34px clamp(18px, 4vw, 54px) 44px; overflow: hidden; }
+    .hero nav { display: flex; gap: 28px; font-weight: 600; z-index: 1; }
+    .hero nav span { margin-right: auto; }
+    .hero nav a { color: #fff; }
+    .hero .disc { position: absolute; }
+    .hero .disc:nth-of-type(1) { width: min(780px, 90vw); right: -170px; top: -90px; --vinyl: var(--blue); --label: var(--orange); }
+    .hero .disc:nth-of-type(2) { width: min(420px, 70vw); right: 33%; bottom: -240px; --vinyl: var(--orange); --label: var(--blue); }
+    .hero h1 { position: relative; font-size: clamp(58px, 12.6vw, 168px); color: var(--blue); }
+    .hero h1 span { display: block; }
+    .hero h1 span:last-child { color: var(--orange); margin-left: 1.05em; }
+    .hero-foot { position: relative; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .hero-foot p { max-width: 320px; margin: 0; font-weight: 600; font-size: 21px; line-height: 1.4; }
+    .button { display: inline-block; padding: 19px 32px; border: 0; border-radius: 99px; background: #fff; color: var(--blue); font: 600 20px "Instrument Sans", sans-serif; text-decoration: none; cursor: pointer; }
+    .button:hover { background: var(--blue); color: #fff; }
+
+    .stalls { padding: 110px clamp(18px, 4vw, 54px); background: var(--blue); color: #fff; }
+    .stalls ul { margin: 46px 0 0; padding: 0; list-style: none; }
+    .stalls li { display: grid; grid-template-columns: 72px 1.1fr 1.4fr auto; align-items: center; gap: 26px; padding: 15px 0; border-top: 2px solid #ffffff3d; }
+    .stalls .disc { width: 72px; --hole: var(--blue); --vinyl: #0f2270; transition: transform .5s; }
+    .stalls li:hover .disc { transform: rotate(200deg); }
+    .stalls b { font: 400 25px/1.1 "Dela Gothic One", Impact, sans-serif; }
+
+    .tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 120px clamp(18px, 4vw, 54px); }
+    .tickets form { padding: 36px; border-radius: 28px; background: var(--orange); color: #14102b; }
+    .tickets label { display: flex; justify-content: space-between; align-items: center; min-height: 60px; font-size: 21px; font-weight: 600; }
+    .tickets input { width: 84px; height: 48px; border: 0; border-radius: 10px; font: inherit; text-align: center; }
+    .tickets .button { width: 100%; margin-top: 16px; background: var(--blue); color: #fff; }
+    .tickets .button:hover { background: #14102b; }
+    footer { padding: 28px clamp(18px, 4vw, 54px); background: var(--orange); color: #14102b; font-weight: 600; }
+    @media (max-width: 760px) {
+      .hero nav a:first-of-type { display: none; }
+      .hero h1 span:last-child { margin-left: 0; }
+      .hero-foot { flex-direction: column; align-items: start; }
+      .stalls li { grid-template-columns: 54px 1fr; gap: 4px 16px; } .stalls .disc { width: 54px; grid-row: span 3; }
+      .tickets { grid-template-columns: 1fr; gap: 34px; padding-block: 70px; } .tickets form { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="disc"></div><div class="disc"></div>
+    <nav><span>Saturday 15 May</span><a href="#stalls">Stalls</a><a href="#tickets">Tickets</a></nav>
+    <h1><span>Dust &amp;</span><span>Wax</span></h1>
+    <div class="hero-foot"><p>A record fair in the old bus depot. Forty stalls, four turntables and a very good soup.</p><a class="button" href="#tickets">Get a ticket</a></div>
+  </header>
+  <section class="stalls" id="stalls">
+    <h2>Who’s bringing crates</h2>
+    <ul>
+      <li><div class="disc" style="--label: #ffd23f"></div><b>Night Bus Records</b><span>Dub, lovers rock and early house</span><span>Stall 4</span></li>
+      <li><div class="disc" style="--label: #ff6a3d"></div><b>Aunt Vera’s Attic</b><span>Sixties pop, all of it from one attic</span><span>Stall 9</span></li>
+      <li><div class="disc" style="--label: #7bdcb5"></div><b>Fjord &amp; Sons</b><span>Nordic jazz, sleeves in perfect shape</span><span>Stall 12</span></li>
+      <li><div class="disc" style="--label: #ffd9e8"></div><b>Loud Library</b><span>Punk singles for a coin each</span><span>Stall 21</span></li>
+      <li><div class="disc" style="--label: #b79cff"></div><b>Cinema Club</b><span>Film scores, mostly Italian</span><span>Stall 33</span></li>
+    </ul>
+  </section>
+  <section class="tickets" id="tickets">
+    <div><h2>Doors at ten, last song at six</h2><p>Early tickets let you in an hour before everyone else, when the good crates are still full. Under 16s come in free.</p></div>
+    <form>
+      <label>Early, $12<input type="number" min="0" max="9" value="0" data-price="12"></label>
+      <label>Regular, $5<input type="number" min="0" max="9" value="2" data-price="5"></label>
+      <button class="button"></button>
+    </form>
+  </section>
+  <footer>The Old Bus Depot, 8 Garage Lane. Trams 3 and 11 stop outside.</footer>
+  <script>
+    {
+      // The page scroll turns every record.
+      const spin = () => document.documentElement.style.setProperty('--spin', matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : scrollY * 0.22);
+      addEventListener('scroll', spin, { passive: true });
+      spin();
+
+      const form = document.querySelector('.tickets form'), button = form.querySelector('button');
+      function total() {
+        const sum = [...form.querySelectorAll('input')].reduce((n, i) => n + i.value * i.dataset.price, 0);
+        button.textContent = sum ? `Buy for $${sum}` : 'Choose your tickets';
+        button.disabled = !sum;
+      }
+      form.addEventListener('input', total);
+      form.addEventListener('submit', (e) => { e.preventDefault(); button.textContent = 'See you on Saturday!'; });
+      total();
+    }
+  </script>
+</body>
+</html>

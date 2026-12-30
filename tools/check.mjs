@@ -1,13 +1,15 @@
 // Opens every component and checks that it works: no script errors, no sideways
 // scrolling on a phone, and the main interaction of each one does its job.
-//   npm test
+//   npm test                              all components
+//   npm test -- buttons/,fields/sky       only slugs starting with these
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8'));
+const filters = (process.argv[2] ?? '').split(',');
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8')).filter((c) => filters.some((f) => c.slug.startsWith(f)));
 const browser = await chromium.launch({ channel: 'chrome' });
 const text = (page, selector) => page.locator(selector).first().textContent();
 const has = (page, selector) => page.locator(selector).count().then((n) => n > 0);
@@ -20,7 +22,7 @@ const checks = {
     await p.mouse.down(); await p.waitForTimeout(1700); await p.mouse.up();
     return has(p, '.hold.is-done');
   },
-  'buttons/paper-plane': async (p) => { await p.click('.plane'); await p.waitForTimeout(2000); return (await text(p, '.plane-label')) === 'Sent'; },
+  'buttons/paper-plane': async (p) => { await p.click('.plane'); await p.waitForFunction(() => document.querySelector('.plane-label').textContent === 'Sent'); return true; },
   'buttons/ticket-tear': async (p) => { await p.click('.ticket'); return (await text(p, '.ticket-main')) === 'See you Friday'; },
   'buttons/download': async (p) => { await p.click('.download'); await p.waitForSelector('.download.is-done', { timeout: 9000 }); return true; },
   'buttons/star-burst': async (p) => { await p.click('.star'); await p.waitForTimeout(700); return (await text(p, '.star-count')) === '1,000'; },
@@ -76,6 +78,62 @@ const checks = {
   'components/command-menu': async (p) => { await p.keyboard.press('Control+k'); await p.keyboard.type('pntry'); await p.keyboard.press('Enter'); return (await text(p, '.command-open')) === 'Showing the pantry'; },
   'components/record-player': async (p) => { await p.click('[data-skip="1"]'); await p.click('.record-play'); await p.waitForTimeout(1600); return (await text(p, '.record h2')) === 'Salt on the window' && Number(await p.inputValue('.record input')) >= 1; },
   'components/cookie-bites': async (p) => { await p.uncheck('[name="ads"]'); return has(p, '[data-bite="ads"].is-bitten') && (await text(p, '[data-save]')) === 'Save choice'; },
+  'buttons/zipper': async (p) => { await p.click('.zip'); return has(p, '.zip[aria-expanded="true"]'); },
+  'buttons/wax-seal': async (p) => { await p.click('.seal'); await p.waitForTimeout(700); return (await text(p, '.seal-text')) === 'Signed, thank you'; },
+  'buttons/rocker-switch': async (p) => { await p.click('.rocker'); return has(p, '.rocker[aria-checked="true"]'); },
+  'buttons/bubble-wrap': async (p) => { await p.click('.wrap-sheet button'); return (await text(p, '.wrap output')) === '49 left to pop'; },
+  'buttons/coin-slide': async (p) => { await p.locator('.coin input').fill('60'); const early = !(await has(p, '.coin.is-paid')); await p.locator('.coin input').fill('100'); return early && has(p, '.coin.is-paid'); },
+  'buttons/open-door': async (p) => { await p.hover('.door'); await p.waitForTimeout(800); return (await p.locator('.door-leaf').evaluate((el) => getComputedStyle(el).transform)) !== 'none'; },
+  'buttons/match-strike': async (p) => { await p.click('.match'); const lit = await has(p, '.match.is-lit'); await p.click('.match'); return lit && has(p, '.match.is-out'); },
+  'buttons/share-fan': async (p) => { await p.click('.fan > button'); await p.waitForTimeout(700); const open = await p.isVisible('.fan a'); await p.keyboard.press('Escape'); return open && !(await has(p, '.fan.is-open')); },
+  'buttons/copy-sheet': async (p) => { await p.evaluate(() => { window.saved = ''; navigator.clipboard.writeText = async (t) => { window.saved = t; }; }); await p.click('.sheet'); return (await text(p, '.sheet [role]')) === 'Copied' && (await p.evaluate(() => window.saved)).startsWith('https://'); },
+  'buttons/spring-launcher': async (p) => { await p.focus('[data-knob]'); await p.keyboard.press('Enter'); await p.waitForSelector('.is-ringing', { timeout: 5000 }); return (await text(p, '.launch p')).startsWith('Ding'); },
+  'fields/abacus-stepper': async (p) => { await p.locator('.abacus-rod button').nth(4).click(); const up = (await p.inputValue('#abacus-input')) === '54'; await p.fill('#abacus-input', '7'); return up && (await p.locator('.abacus-rod .is-on').count()) === 7; },
+  'fields/mood-face': async (p) => { await p.locator('.mood input').fill('2'); const low = await text(p, '.mood output'); await p.locator('.mood input').fill('100'); return low === 'Never again' && (await text(p, '.mood output')).startsWith('Best'); },
+  'fields/luggage-tags': async (p) => { await p.fill('#tags-input', 'Hat'); await p.keyboard.press('Enter'); await p.fill('#tags-input', 'hat'); await p.keyboard.press('Enter'); return (await p.inputValue('[name="packing"]')) === 'Raincoat,Torch,Good book,Hat'; },
+  'fields/time-zone-picker': async (p) => { await p.fill('.zone input', 'bogota'); await p.keyboard.press('Enter'); return (await p.getAttribute('.zone', 'data-zone')) === 'America/Bogota'; },
+  'fields/stay-dates': async (p) => { await p.click('[data-turn="1"]'); await p.locator('.stay-grid button').nth(4).click(); await p.locator('.stay-grid button').nth(9).click(); return (await text(p, '.stay output')).endsWith('5 nights') && (await p.inputValue('[name="to"]')).endsWith('-10'); },
+  'fields/paint-fan': async (p) => { await p.locator('.paint input').nth(0).check({ force: true }); return (await text(p, '.paint output')).startsWith('Brick dust'); },
+  'fields/bath-thermometer': async (p) => { await p.locator('.thermo input').fill('20'); await p.click('.thermo button'); return (await text(p, '.thermo output')) === '68°F'; },
+  'fields/clock-hands': async (p) => { await p.fill('.hands input', '09:15'); await p.click('[data-half="12"]'); return (await p.inputValue('.hands input')) === '21:15'; },
+  'fields/signature-pad': async (p) => { const b = await p.locator('.sign canvas').boundingBox(); await p.mouse.move(b.x + 60, b.y + 90); await p.mouse.down(); await p.mouse.move(b.x + 200, b.y + 60, { steps: 8 }); await p.mouse.up(); await p.click('[data-save]'); return (await p.inputValue('[name="signature"]')).length > 1000; },
+  'forms/pizza-order': async (p) => { await p.check('[value="basil"]', { force: true }); await p.check('[value="Large"]', { force: true }); return (await text(p, '.pizza output')) === '$18.00' && has(p, '[data-name="basil"]'); },
+  'forms/seat-map': async (p) => { await p.click('[data-seat="A1"]'); await p.click('[data-seat="B2"]'); return (await p.inputValue('[name="seats"]')) === 'A1,B2' && (await text(p, '.seats output')).includes('$18'); },
+  'forms/split-bill': async (p) => { await p.fill('#bill-sum', '100'); await p.check('[value="0"]', { force: true }); const all = await p.locator('.bill-slip b').allTextContents(); return all.join() === '$33.34,$33.33,$33.33'; },
+  'forms/growing-password': async (p) => { await p.fill('#grow-pass', 'password'); const weak = await p.locator('.grow button').isDisabled(); await p.fill('#grow-pass', 'teapot canyon 42'); return weak && (await p.locator('.grow button').isEnabled()); },
+  'forms/fill-the-gaps': async (p) => { await p.click('.gaps button'); const stopped = (await text(p, '.gaps output')).includes('call you'); await p.fill('[name="name"]', 'Bo'); await p.fill('[name="email"]', 'bo@mail.com'); await p.click('.gaps button'); return stopped && (await text(p, '.gaps output')) === 'See you soon, Bo!'; },
+  'forms/bike-repair': async (p) => { await p.locator('.repair input').first().check(); await p.focus('[data-part="Saddle"]'); await p.keyboard.press('Enter'); await p.locator('.repair input').nth(1).check(); return (await text(p, '.repair-send')) === 'Book a repair for 2 things'; },
+  'tables/league': async (p) => { const i = p.locator('.league input'); await i.nth(0).fill('0'); await i.nth(1).fill('5'); return (await text(p, '.league tbody tr')).includes('Orchard'); },
+  'tables/timeline': async (p) => { await p.locator('.plan-bar').first().focus(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Shift+ArrowRight'); return (await text(p, '.plan output')) === 'Paint the walls: Mar 2 to Mar 6'; },
+  'tables/mini-sheet': async (p) => { await p.click('[data-cell="B2"]'); await p.keyboard.type('100'); await p.keyboard.press('Enter'); const total = await text(p, '[data-cell="D7"]'); await p.click('[data-cell="A9"]'); await p.keyboard.type('=A9+1'); return total === '593.5' && (await text(p, '[data-cell="A9"]')) === 'Goes in a circle'; },
+  'tables/invoice': async (p) => { await p.locator('.invoice [name="hours"]').first().fill('10'); return (await text(p, '.invoice [data-total]')) === '€2,160.00'; },
+  'dashboards/beehives': async (p) => { await p.focus('[data-hive="4"]'); await p.keyboard.press('Enter'); return (await text(p, '.hives h2')) === 'Edith' && has(p, '.hives-note.is-warning'); },
+  'dashboards/metro': async (p) => { await p.focus('.metro-train'); await p.keyboard.press('Enter'); await p.waitForTimeout(3200); return (await text(p, '.metro [data-sum]')).includes('running late'); },
+  'dashboards/coffee-roast': async (p) => { await p.locator('#roast-gas').fill('100'); await p.waitForFunction(() => document.querySelector('.roast-word').textContent.includes('hot'), null, { timeout: 12000 }); await p.click('.roast header button'); return (await text(p, '.roast output')) === '66%'; },
+  'templates/record-fair': async (p) => { await p.locator('.tickets input').first().fill('1'); return (await text(p, '.tickets button')) === 'Buy for $22'; },
+  'templates/trail-guide': async (p) => { await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 1e5); }); await p.waitForTimeout(300); return (await text(p, '.trail-text')).startsWith('19.0 km'); },
+  'templates/eclipse': async (p) => { const days = Number(await text(p, '.eclipse dd')); await p.fill('#eclipse-mail', 'a@b.co'); await p.click('.eclipse button'); return days >= 0 && (await text(p, '.eclipse form')).includes('on the list'); },
+  'templates/vending-links': async (p) => { await p.keyboard.press('a'); await p.keyboard.press('3'); await p.waitForTimeout(1100); return (await p.getAttribute('.tray a', 'href')) === '#letters'; },
+  'animated/koi-pond': async (p) => { await p.mouse.click(300, 300); return has(p, '.pond[data-fed="1"]'); },
+  'animated/lava-lamp': async (p) => { const y = () => p.locator('.lava circle').first().getAttribute('cy'); const a = await y(); await p.waitForTimeout(500); return a !== (await y()); },
+  'animated/domino-text': async (p) => { await p.click('.domino button'); await p.waitForTimeout(900); return (await text(p, '.domino button')) === 'Stand them up' && (await p.locator('.domino h2 span').first().evaluate((el) => getComputedStyle(el).transform)) !== 'none'; },
+  'animated/train-marquee': async (p) => { const at = () => p.locator('.train li').first().evaluate((el) => getComputedStyle(el).offsetDistance); const a = await at(); await p.waitForTimeout(300); return a !== (await at()); },
+  'animated/folding-map': async (p) => { await p.locator('.map').press('Enter'); return has(p, '.map[aria-expanded="true"]') && (await p.locator('.map-panel').count()) === 6; },
+  'animated/starlings': async (p) => p.evaluate(() => { const c = document.querySelector('.flock canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 200); }),
+  'animated/spirograph': async (p) => { await p.waitForTimeout(500); await p.locator('[name="teeth"]').fill('30'); return (await text(p, '[data-out="teeth"]')) === '30' && p.evaluate(() => { const c = document.querySelector('.spiro canvas'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v); }); },
+  'animated/rainy-window': async (p) => { await p.mouse.move(200, 200); await p.mouse.move(400, 260, { steps: 6 }); return has(p, '.rain[data-wiped]'); },
+  'animated/kaleidoscope': async (p) => { await p.focus('.kaleido'); const now = () => p.getAttribute('.kaleido', 'aria-valuenow'); const a = await now(); for (let i = 0; i < 4; i++) await p.keyboard.press('ArrowRight'); await p.waitForTimeout(300); return a !== (await now()); },
+  'animated/pluck-strings': async (p) => { await p.focus('.strings'); await p.keyboard.press('4'); return has(p, '.strings[data-last="4"]'); },
+  'components/photo-wall': async (p) => { await p.locator('.wall figure').nth(2).press('Enter'); return (await p.locator('.wall dialog').isVisible()) && (await text(p, '.wall dialog p')) === 'Not allowed up here'; },
+  'components/filing-tabs': async (p) => { await p.locator('.files [role="tab"]').first().press('End'); return (await p.locator('#files-gripes').isVisible()) && !(await p.locator('#files-plots').isVisible()); },
+  'components/squeezebox': async (p) => { await p.locator('.squeeze summary').nth(2).click(); await p.waitForTimeout(700); return (await p.locator('.squeeze details[open]').count()) === 1 && (await p.locator('.squeeze-fold').nth(2).isVisible()); },
+  'components/roller-blind': async (p) => { await p.locator('.blind input').fill('80'); return (await p.locator('.blind').evaluate((el) => el.style.getPropertyValue('--v'))) === '80'; },
+  'components/slide-viewer': async (p) => { await p.focus('.viewer-lever'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); return (await text(p, '.viewer h2')) === 'Whale at nine'; },
+  'components/toy-piano': async (p) => { await p.keyboard.down('d'); return has(p, '.piano .is-down[data-n="4"]'); },
+  'components/sticky-board': async (p) => { await p.locator('.board li').first().focus(); await p.keyboard.press('Control+ArrowRight'); return (await p.locator('.board ul').nth(1).locator('li').count()) === 3; },
+  'components/pie-menu': async (p) => { await p.focus('.pie'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); return (await text(p, '.pie p')) === 'Fish added' && (await p.locator('.pie-stamps svg').count()) === 1; },
+  'components/balloon-reactions': async (p) => { await p.locator('.react button').first().click(); await p.locator('.react button').first().press('Enter'); return (await p.getAttribute('.react button', 'data-count')) === '26'; },
+  'components/parcel-tracker': async (p) => { for (let i = 0; i < 3; i++) await p.click('[data-go="1"]'); return (await text(p, '.parcel [role="status"]')).startsWith('Delivered') && (await p.locator('[data-go="1"]').isDisabled()); },
 };
 
 let failed = 0;

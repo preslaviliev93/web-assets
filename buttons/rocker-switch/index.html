@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rocker switch</title>
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    body { background: #d9b48f; font-family: "Segoe UI", system-ui, sans-serif; }
+  </style>
+  <style>
+    .rocker {
+      --size: 108px;
+      position: relative;
+      width: var(--size);
+      height: calc(var(--size) * 1.75);
+      padding: 11px;
+      border: 0;
+      border-radius: 20px;
+      background: linear-gradient(#24211f, #3b3633);
+      box-shadow: 0 0 0 5px #efe3d5, 0 2px 0 5px #fff, 0 18px 24px 2px #6d4a2a99;
+      perspective: 520px;
+      cursor: pointer;
+
+      & .rocker-key {
+        position: relative;
+        display: block;
+        height: 100%;
+        border-radius: 11px;
+        background: linear-gradient(#a81c14 49.5%, #7f0f0a 50%);
+        transform-origin: 50% 50% -20px;
+        transform: rotateX(-17deg);
+        transition: transform .13s cubic-bezier(.4, 0, .4, 1.6), background .13s;
+        box-shadow: inset 0 3px 3px #fff5, inset 0 -3px 5px #0006;
+      }
+      & .rocker-key::before, & .rocker-key::after { content: ""; position: absolute; left: 50%; border: 4px solid #ffd9cf; box-sizing: border-box; }
+      & .rocker-key::before { top: 17%; width: 0; height: 24px; margin-left: -4px; border-width: 0 0 0 6px; }
+      & .rocker-key::after { bottom: 15%; width: 25px; height: 25px; margin-left: -12.5px; border-width: 5px; border-radius: 50%; }
+
+      &[aria-checked="true"] .rocker-key {
+        transform: rotateX(17deg);
+        background: linear-gradient(#ff5b3e 49.5%, #ff3a20 50%);
+        box-shadow: inset 0 3px 3px #fff8, inset 0 -3px 5px #0003, 0 0 34px #ff5a3ccc;
+      }
+      &:focus-visible { outline: 3px solid #24211f; outline-offset: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .rocker .rocker-key { transition: none; } }
+  </style>
+</head>
+<body>
+  <button class="rocker" role="switch" aria-checked="false" aria-label="Power"><span class="rocker-key"></span></button>
+  <script>
+    {
+      document.querySelectorAll('.rocker').forEach((button) => {
+        button.addEventListener('click', () => {
+          button.setAttribute('aria-checked', button.getAttribute('aria-checked') !== 'true');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

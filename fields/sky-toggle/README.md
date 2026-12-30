@@ -20,6 +20,7 @@ Paste this into your page, or open [index.html](index.html) in a browser to try 
     display: block;
     width: 2.3em;
     height: 1em;
+    font-size: 40px;
     border-radius: 1em;
     overflow: hidden;
     background: #4aa8e8;

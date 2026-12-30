@@ -167,6 +167,229 @@ export const scenes = {
     pose: async (a) => { await a.click('.cookies input', 1); await a.click('.cookies input', 2); await a.to(300, 490, 60); await a.wait(1000); },
     act: async (a) => { for (const n of [1, 2, 3]) { await a.click('.cookies input', n); await a.wait(850); } await a.click('.cookies input', 1); await a.wait(600); await a.click('[data-save]'); await a.wait(1100); },
   },
+  'buttons/zipper': {
+    pose: async (a) => { await a.click('.zip'); await a.to(520, 330, 100); await a.wait(1300); },
+    act: async (a) => { await a.wait(200); await a.click('.zip'); await a.wait(1700); await a.click('.zip'); await a.wait(1200); },
+  },
+  'buttons/wax-seal': {
+    pose: async (a) => { await a.click('.seal', 0, 0.3); await a.wait(760); },
+    act: async (a) => { await a.wait(200); await a.click('.seal', 0, 0.3); await a.wait(2300); },
+  },
+  'buttons/rocker-switch': {
+    pose: async (a) => { await a.click('.rocker'); await a.wait(300); },
+    act: async (a) => { await a.wait(300); for (const y of [0.25, 0.75, 0.25]) { await a.click('.rocker', 0, 0.6, y); await a.wait(700); } },
+  },
+  'buttons/bubble-wrap': {
+    pose: async (a) => { for (const n of [3, 4, 13, 14, 15, 22, 24, 26, 37, 41]) await a.click('.wrap-sheet button', n); await a.to(700, 440, 50); await a.wait(200); },
+    act: async (a) => { await a.click('.wrap-sheet button', 3); await a.click('.wrap-sheet button', 14); await a.over('.wrap-sheet button', 20); await a.down(); await a.over('.wrap-sheet button', 29, 0.5, 0.5, 900); await a.over('.wrap-sheet button', 45, 0.5, 0.5, 600); await a.up(); await a.wait(500); await a.click('.wrap-new'); await a.wait(700); },
+  },
+  'buttons/coin-slide': {
+    pose: async (a) => { await a.over('.coin', 0, 0.1); await a.down(); await a.over('.coin', 0, 0.55, 0.5, 200); await a.wait(100); },
+    act: async (a) => { await a.over('.coin', 0, 0.12); await a.down(); await a.over('.coin', 0, 0.5, 0.5, 500); await a.up(); await a.wait(700); await a.over('.coin', 0, 0.12); await a.down(); await a.over('.coin', 0, 1, 0.5, 900); await a.up(); await a.wait(1300); },
+  },
+  'buttons/open-door': {
+    pose: async (a) => { await a.over('.door', 0, 0.7, 0.8); await a.wait(700); },
+    act: async (a) => { await a.wait(300); await a.over('.door', 0, 0.7, 0.7); await a.wait(1200); await a.to(530, 40, 400); await a.wait(900); },
+  },
+  'buttons/match-strike': {
+    quality: 92,
+    pose: async (a) => { await a.click('.match', 0, 0.3, 0.3); await a.to(120, 320, 100); await a.wait(1000); },
+    act: async (a) => { await a.wait(200); await a.click('.match', 0, 0.3, 0.45); await a.wait(1800); await a.click('.match', 0, 0.3, 0.45); await a.wait(1500); },
+  },
+  'buttons/share-fan': {
+    pose: async (a) => { await a.click('.fan > button'); await a.wait(800); },
+    act: async (a) => { await a.wait(200); await a.click('.fan > button'); await a.wait(800); await a.over('.fan a', 0); await a.over('.fan a', 3, 0.5, 0.5, 900); await a.wait(200); await a.click('.fan > button'); await a.wait(800); },
+  },
+  'buttons/copy-sheet': {
+    pose: async (a) => { await a.page.evaluate(() => { document.querySelector('.sheet').classList.add('is-copied'); document.querySelector('.sheet [role]').textContent = 'Copied'; }); await a.wait(700); },
+    act: async (a) => { await a.page.evaluate(() => { navigator.clipboard.writeText = async () => {}; }); await a.wait(200); await a.over('.sheet'); await a.wait(400); await a.click('.sheet'); await a.wait(3000); },
+  },
+  'buttons/spring-launcher': {
+    pose: async (a) => { const [x, y] = await a.center('[data-grip]'); await a.to(x, y, 100); await a.down(); await a.to(x, y + 40, 150); await a.wait(150); },
+    act: async (a) => { for (const d of [22, 50]) { const [x, y] = await a.center('[data-grip]'); await a.to(x, y); await a.down(); await a.to(x, y + d, 450); await a.wait(150); await a.up(); await a.wait(1500); } },
+  },
+  'fields/abacus-stepper': {
+    act: async (a) => { await a.wait(200); await a.click('.abacus-rod:nth-child(1) button', 5); await a.wait(600); await a.click('.abacus-rod:nth-child(2) button', 7); await a.wait(600); await a.click('.abacus-rod:nth-child(1) button', 2); await a.wait(600); await a.click('.abacus-rod:nth-child(2) button', 1); await a.wait(900); },
+  },
+  'fields/mood-face': {
+    pose: async (a) => { await a.page.locator('.mood input').fill('94'); await a.wait(400); },
+    act: async (a) => { await a.over('.mood input', 0, 0.76); await a.down(); await a.over('.mood input', 0, 0.02, 0.5, 1500); await a.wait(400); await a.over('.mood input', 0, 0.36, 0.5, 700); await a.wait(400); await a.over('.mood input', 0, 0.98, 0.5, 1200); await a.up(); await a.wait(800); },
+  },
+  'fields/luggage-tags': {
+    pose: async (a) => { await a.click('#tags-input'); for (const t of ['Swimsuit', 'Sun cream']) { await a.type(t, 5); await a.key('Enter'); } await a.type('Pass', 5); await a.wait(800); },
+    act: async (a) => { await a.click('#tags-input'); for (const t of ['Swimsuit', 'Sun cream', 'Torch']) { await a.type(t, 70); await a.key('Enter'); await a.wait(550); } await a.click('.tags-item button', 1); await a.wait(900); },
+  },
+  'fields/time-zone-picker': {
+    pose: async (a) => { await a.click('.zone input'); await a.wait(300); },
+    act: async (a) => { await a.click('.zone input'); await a.wait(700); await a.type('united', 110); await a.wait(700); for (let i = 0; i < 4; i++) { await a.key('Backspace'); await a.wait(60); } await a.key('Backspace'); await a.key('Backspace'); await a.type('tok', 160); await a.wait(700); await a.key('Enter'); await a.wait(1000); },
+  },
+  'fields/stay-dates': {
+    pose: async (a) => { await a.click('[data-turn="1"]'); await a.click('.stay-grid button:not(:disabled)', 10); await a.click('.stay-grid button:not(:disabled)', 19); await a.to(480, 580, 50); await a.wait(200); },
+    act: async (a) => { await a.click('[data-turn="1"]'); await a.wait(300); await a.click('.stay-grid button:not(:disabled)', 10); await a.over('.stay-grid button:not(:disabled)', 21, 0.5, 0.5, 900); await a.over('.stay-grid button:not(:disabled)', 36, 0.5, 0.5, 900); await a.wait(300); await a.click('.stay-grid button:not(:disabled)', 33); await a.wait(1100); },
+  },
+  'fields/paint-fan': {
+    act: async (a) => { for (const n of [2, 4, 8]) { await a.over('.paint label', n, 0.5, 0.12, 550); await a.wait(200); } await a.click('.paint label', 9, 0.5, 0.12); await a.wait(700); await a.click('.paint label', 1, 0.5, 0.12); await a.wait(900); },
+  },
+  'fields/bath-thermometer': {
+    act: async (a) => { await a.over('.thermo input', 0, 0.5, 0.32); await a.down(); await a.over('.thermo input', 0, 0.5, 0.85, 1100); await a.wait(400); await a.over('.thermo input', 0, 0.5, 0.05, 1300); await a.wait(400); await a.over('.thermo input', 0, 0.5, 0.3, 600); await a.up(); await a.wait(400); await a.click('.thermo button'); await a.wait(900); },
+  },
+  'fields/clock-hands': {
+    act: async (a) => { const [cx, cy] = await a.center('.hands svg'); const at = (deg, r) => [cx + Math.sin((deg * Math.PI) / 180) * r, cy - Math.cos((deg * Math.PI) / 180) * r]; await a.to(...at(120, 105)); await a.down(); for (const d of [160, 200, 240, 285, 330, 375, 420]) await a.to(...at(d, 105), 230); await a.up(); await a.wait(300); await a.to(...at(245, 60)); await a.down(); for (const d of [270, 295]) await a.to(...at(d, 60), 400); await a.up(); await a.wait(300); await a.click('[data-half="12"]'); await a.wait(800); },
+  },
+  'fields/signature-pad': {
+    pose: async (a) => { await scribble(a, 40); },
+    act: async (a) => { await a.wait(200); await scribble(a, 70); await a.wait(300); await a.click('[data-save]'); await a.wait(1000); },
+  },
+  'forms/pizza-order': {
+    pose: async (a) => { await a.click('.pizza label', 5); await a.click('.pizza label', 7); await a.click('.pizza label', 2); await a.wait(900); },
+    act: async (a) => { await a.wait(300); await a.click('.pizza label', 5); await a.wait(700); await a.click('.pizza label', 7); await a.wait(700); await a.click('.pizza label', 2); await a.wait(700); await a.click('.pizza label', 3); await a.wait(400); await a.click('.pizza-pay'); await a.wait(900); },
+  },
+  'forms/seat-map': {
+    pose: async (a) => { await a.click('[data-seat="E5"]'); await a.click('[data-seat="E6"]'); await a.wait(400); },
+    act: async (a) => { await a.over('[data-seat="A1"]'); await a.wait(300); await a.over('[data-seat="C13"]', 0, 0.5, 0.5, 900); await a.wait(300); await a.click('[data-seat="E5"]'); await a.wait(200); await a.click('[data-seat="E6"]'); await a.wait(500); await a.click('.seats-book'); await a.wait(1100); },
+  },
+  'forms/split-bill': {
+    pose: async (a) => { await a.click('[data-add="1"]'); await a.to(480, 590, 50); await a.wait(700); },
+    act: async (a) => { await a.wait(300); await a.click('[data-add="1"]'); await a.wait(400); await a.click('[data-add="1"]'); await a.wait(600); await a.click('.bill-tips label', 3); await a.wait(700); await a.click('[data-add="-1"]'); await a.wait(200); await a.click('[data-add="-1"]'); await a.wait(900); },
+  },
+  'forms/growing-password': {
+    pose: async (a) => { await a.click('#grow-mail'); await a.type('ines@mail.com', 5); await a.click('#grow-pass'); await a.type('teapot canyon 42', 5); await a.wait(1100); },
+    act: async (a) => { await a.click('#grow-pass'); await a.type('password', 90); await a.wait(700); await a.page.locator('#grow-pass').fill(''); await a.wait(400); await a.type('teapot canyon 42', 130); await a.wait(1400); },
+  },
+  'forms/fill-the-gaps': {
+    pose: async (a) => { await a.click('.gaps input', 0); await a.type('Marguerite', 5); await a.page.selectOption('.gaps select', 'the trumpet'); await a.click('.gaps input', 1); await a.type('mar@brass.co', 5); await a.wait(200); },
+    act: async (a) => { await a.click('.gaps input', 0); await a.type('Marguerite', 100); await a.wait(200); await a.over('.gaps select', 0); await a.page.selectOption('.gaps select', 'the trumpet'); await a.wait(500); await a.click('.gaps input', 1); await a.type('mar@brass.co', 80); await a.wait(200); await a.click('.gaps button'); await a.wait(1200); },
+  },
+  'forms/bike-repair': {
+    pose: async (a) => { await a.click('.repair label', 0); await a.click('[data-part="Chain"] .repair-hit'); await a.click('.repair label', 0); await a.wait(300); },
+    act: async (a) => { await a.click('.repair label', 0); await a.wait(300); await a.click('[data-part="Saddle"] .repair-hit'); await a.wait(400); await a.click('.repair label', 1); await a.wait(300); await a.click('[data-part="Chain"] .repair-hit'); await a.wait(400); await a.click('.repair label', 0); await a.wait(300); await a.click('.repair-send'); await a.wait(1000); },
+  },
+  'tables/league': {
+    pose: async (a) => { await a.page.locator('.league input').nth(0).fill('0'); await a.page.locator('.league input').nth(1).fill('2'); await a.wait(800); },
+    act: async (a) => { await a.wait(400); for (const [n, v] of [[0, '0'], [1, '2'], [2, '1'], [3, '4'], [4, '2'], [5, '0']]) { await a.click('.league input', n); await a.type(v); await a.wait(n % 2 ? 1100 : 100); } await a.wait(300); },
+  },
+  'tables/timeline': {
+    act: async (a) => { await a.over('.plan-bar', 2); await a.down(); const [x, y] = await a.center('.plan-bar', 2); await a.to(x + 120, y, 800); await a.up(); await a.wait(400); await a.over('.plan-bar', 0, 0.98); await a.down(); const [u, v] = await a.center('.plan-bar', 0, 0.98); await a.to(u + 120, v, 700); await a.up(); await a.wait(400); await a.over('.plan-bar', 5); await a.down(); const [m, n] = await a.center('.plan-bar', 5); await a.to(m - 120, n, 700); await a.up(); await a.wait(800); },
+  },
+  'tables/mini-sheet': {
+    pose: async (a) => { await a.click('[data-cell="F7"]'); await a.to(520, 640, 50); await a.wait(200); },
+    act: async (a) => { await a.click('[data-cell="F7"]'); await a.wait(700); await a.click('[data-cell="B2"]'); await a.wait(200); await a.type('180', 160); await a.wait(700); await a.key('Enter'); await a.wait(300); await a.click('[data-cell="F9"]'); await a.type('=F7*0.1', 100); await a.wait(300); await a.key('Enter'); await a.wait(900); },
+  },
+  'tables/invoice': {
+    act: async (a) => { await a.wait(300); await a.click('.invoice [data-add]'); await a.type('Sea urchin sketches', 50); await a.key('Tab'); await a.type('6', 60); await a.wait(400); await a.key('Tab'); await a.type('55', 90); await a.wait(700); await a.click('.invoice td button', 2); await a.wait(1000); },
+  },
+  'dashboards/beehives': {
+    pose: async (a) => { await a.click('[data-hive="4"]'); await a.over('.hives-chart', 0, 0.42, 0.5, 200); await a.wait(200); },
+    act: async (a) => { await a.click('[data-hive="4"]'); await a.wait(700); await a.click('[data-hive="0"]'); await a.wait(400); await a.over('.hives-chart', 0, 0.15, 0.5, 600); await a.over('.hives-chart', 0, 0.95, 0.5, 1300); await a.click('[data-hive="9"]'); await a.wait(800); },
+  },
+  'dashboards/metro': {
+    pose: async (a) => { await a.page.locator('.metro-train').nth(12).dispatchEvent('click'); await a.wait(6500); },
+    act: async (a) => { await a.wait(1200); const [x, y] = await a.center('.metro-train', 12); await a.to(x, y, 300); await a.page.locator('.metro-train').nth(12).dispatchEvent('click'); await a.wait(6000); await a.click('.metro-held button'); await a.wait(1800); },
+  },
+  'dashboards/coffee-roast': {
+    fps: 15, quality: 65,
+    pose: async (a) => { await a.wait(8000); await a.page.locator('#roast-gas').fill('88'); await a.wait(4500); await a.page.locator('#roast-gas').fill('58'); await a.wait(5000); },
+    act: async (a) => { await a.wait(3000); await a.over('#roast-gas', 0, 0.66); await a.down(); await a.over('#roast-gas', 0, 0.95, 0.5, 500); await a.up(); await a.wait(3200); await a.down(); await a.over('#roast-gas', 0, 0.3, 0.5, 600); await a.up(); await a.wait(3200); },
+  },
+  'templates/record-fair': {
+    act: async (a) => { await a.wait(500); await scrollBy(a, 1500, 3200); await a.wait(300); await scrollBy(a, 900, 1300); await a.wait(300); await a.page.locator('.tickets input').first().fill('1'); await a.wait(1000); },
+  },
+  'templates/trail-guide': {
+    pose: async (a) => { await a.page.evaluate(() => document.documentElement.style.scrollBehavior = 'auto'); await a.page.evaluate(() => scrollTo(0, 560)); await a.wait(400); },
+    act: async (a) => { await a.wait(500); await scrollBy(a, 3000, 6500); await a.wait(900); },
+  },
+  'templates/eclipse': {
+    fps: 18, quality: 62,
+    pose: async (a) => { await a.to(947, 460, 200); await a.wait(1800); },
+    act: async (a) => { await a.to(640, 420, 50); await a.wait(700); await a.to(860, 420, 1500); await a.to(947, 430, 900); await a.wait(1800); await a.to(1050, 430, 1200); await a.to(1240, 430, 900); await a.wait(700); },
+  },
+  'templates/vending-links': {
+    pose: async (a) => { await a.click('[data-code="B2"]'); await a.wait(1400); },
+    act: async (a) => { await a.wait(200); await a.over('[data-code="A1"]'); await a.click('[data-code="B2"]'); await a.wait(1500); await a.click('[data-key="C"]'); await a.wait(200); await a.click('[data-key="1"]'); await a.wait(1700); },
+  },
+  'animated/koi-pond': {
+    fps: 18, quality: 62,
+    pose: async (a) => { await a.click('.pond', 0, 0.52, 0.45); await a.wait(1300); },
+    act: async (a) => { await a.wait(700); await a.click('.pond', 0, 0.5, 0.42); await a.wait(3000); await a.click('.pond', 0, 0.68, 0.32); await a.wait(2800); },
+  },
+  'animated/lava-lamp': {
+    pose: async (a) => { await a.wait(2500); },
+    act: async (a) => { await a.wait(2200); await a.over('.lava input', 0, 0.3); await a.down(); await a.over('.lava input', 0, 0.97, 0.5, 700); await a.up(); await a.wait(4500); },
+  },
+  'animated/domino-text': {
+    pose: async (a) => { await a.click('.domino button'); await a.to(480, 590, 50); await a.wait(480); },
+    act: async (a) => { await a.wait(300); await a.click('.domino button'); await a.wait(1900); await a.click('.domino button'); await a.wait(1300); },
+  },
+  'animated/train-marquee': {
+    pose: async (a) => { await a.wait(600); },
+    noPointer: true,
+    act: async (a) => { await a.wait(6500); },
+  },
+  'animated/folding-map': {
+    pose: async (a) => { await a.click('.map', 0, 0.5, 0.5); await a.to(480, 595, 60); await a.wait(2000); },
+    act: async (a) => { await a.wait(400); await a.click('.map', 0, 0.5, 0.5); await a.wait(2600); await a.click('.map', 0, 0.5, 0.5); await a.wait(1900); },
+  },
+  'animated/starlings': {
+    fps: 18, quality: 60,
+    pose: async (a) => { await a.wait(1500); },
+    act: async (a) => { await a.wait(2400); for (let i = 0; i < 4; i++) { await a.to([420, 560, 380, 640][i], [220, 260, 180, 240][i], 700); } await a.to(940, 20, 400); await a.wait(1600); },
+  },
+  'animated/spirograph': {
+    fps: 18, quality: 62,
+    pose: async (a) => { await a.wait(5600); await a.page.locator('.spiro fieldset label').nth(1).click(); await a.page.locator('[name="teeth"]').fill('65'); await a.wait(3300); },
+    act: async (a) => { await a.wait(4200); await a.page.locator('[data-clear]').hover(); await a.click('.spiro fieldset label', 1); await a.over('[name="teeth"]', 0, 0.5); await a.down(); await a.over('[name="teeth"]', 0, 0.7, 0.5, 400); await a.up(); await a.wait(3800); },
+  },
+  'animated/rainy-window': {
+    pose: async (a) => { await a.to(300, 330, 60); for (const [x, y] of [[420, 220], [560, 330], [700, 210], [760, 320]]) await a.to(x, y, 260); await a.wait(1300); },
+    act: async (a) => { await a.wait(1000); await a.to(250, 330, 500); for (const [x, y] of [[380, 210], [500, 330], [640, 200], [740, 310]]) await a.to(x, y, 450); await a.wait(3200); },
+  },
+  'animated/kaleidoscope': {
+    fps: 16, quality: 50,
+    pose: async (a) => { await a.wait(1200); },
+    act: async (a) => { await a.wait(800); await a.to(640, 300, 300); await a.down(); for (const d of [40, 80, 120, 160, 200]) await a.to(480 + Math.cos(d / 57.3) * 160, 300 + Math.sin(d / 57.3) * 160, 330); await a.up(); await a.wait(3000); },
+  },
+  'animated/pluck-strings': {
+    fps: 20, quality: 60,
+    pose: async (a) => { await a.to(560, 60, 30); await a.to(560, 270, 500); await a.wait(60); await a.page.evaluate(() => document.querySelector('.strings').dispatchEvent(new KeyboardEvent('keydown', { key: '5' }))); await a.wait(90); },
+    act: async (a) => { await a.to(560, 60, 100); await a.wait(200); await a.to(600, 560, 1500); await a.wait(600); await a.to(540, 60, 420); await a.wait(500); await a.to(610, 300, 700); await a.wait(1300); },
+  },
+  'components/photo-wall': {
+    act: async (a) => { await a.over('.wall figure', 4); await a.down(); await a.to(470, 420, 800); await a.up(); await a.wait(300); await a.over('.wall figure', 0); await a.down(); await a.to(250, 230, 600); await a.up(); await a.wait(300); await a.click('.wall figure', 2, 0.5, 0.35); await a.wait(1500); await a.key('Escape'); await a.wait(500); },
+  },
+  'components/filing-tabs': {
+    act: async (a) => { await a.wait(200); await a.click('.files [role="tab"]', 1, 0.5, 0.25); await a.wait(1000); await a.click('.files [role="tab"]', 3, 0.5, 0.25); await a.wait(1100); await a.click('.files [role="tab"]', 2, 0.5, 0.25); await a.wait(1000); },
+  },
+  'components/squeezebox': {
+    act: async (a) => { await a.wait(300); await a.click('.squeeze summary', 1); await a.wait(1000); await a.click('.squeeze summary', 3); await a.wait(1000); await a.click('.squeeze summary', 0); await a.wait(1100); },
+  },
+  'components/roller-blind': {
+    pose: async (a) => { await a.page.locator('.blind input').fill('52'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(100); },
+    act: async (a) => { await a.over('.blind', 0, 0.5, 0.46); await a.down(); await a.over('.blind', 0, 0.5, 0.9, 1200); await a.wait(200); await a.over('.blind', 0, 0.5, 0.12, 1500); await a.over('.blind', 0, 0.5, 0.6, 900); await a.up(); await a.wait(700); },
+  },
+  'components/slide-viewer': {
+    act: async (a) => { await a.wait(300); for (let i = 0; i < 4; i++) { await a.click('.viewer-lever', 0, 0.75); await a.wait(1050); } },
+  },
+  'components/toy-piano': {
+    pose: async (a) => { for (const k of ['a', 'd', 'g']) await a.page.keyboard.down(k); await a.wait(150); },
+    act: async (a) => { await a.click('.piano header button'); await a.wait(5600); },
+  },
+  'components/sticky-board': {
+    pose: async (a) => { await a.over('.board li', 1); await a.down(); const [x, y] = await a.center('.board ul', 1, 0.6, 0.62); await a.to(x, y, 500); await a.wait(350); },
+    act: async (a) => { await a.wait(200); await a.over('.board li', 1); await a.down(); await a.over('.board ul', 1, 0.3, 0.55, 800); await a.up(); await a.wait(500); await a.over('.board ul:nth-of-type(1) li', 0); const [x, y] = await a.center('.board section:nth-child(2) li', 0); await a.to(x, y, 400); await a.down(); await a.over('.board ul', 2, 0.72, 0.16, 800); await a.up(); await a.wait(900); },
+  },
+  'components/pie-menu': {
+    quality: 95,
+    pose: async (a) => { await flick(a, 200, 240, -60, 40); await flick(a, 760, 420, 0, -70); await flick(a, 720, 170, 50, 50); await flick(a, 230, 460, 70, -30); await a.wait(400); await a.to(480, 330, 50); await a.down(); await a.to(480, 420, 200); await a.wait(300); },
+    act: async (a) => { await flick(a, 260, 240, 0, -80, 700); await flick(a, 680, 200, 0, 90, 600); await flick(a, 640, 420, 78, -44, 450); await flick(a, 300, 430, -78, 44, 350); await a.wait(900); },
+  },
+  'components/balloon-reactions': {
+    pose: async (a) => { for (const [n, t] of [[0, 900], [2, 500]]) { await a.over('.react button', n, 0.5, 0.5, 60); await a.down(); await a.wait(t); await a.up(); await a.wait(250); } await a.over('.react button', 1, 0.5, 0.5, 60); await a.down(); await a.wait(1000); },
+    act: async (a) => { await a.over('.react button', 0); await a.down(); await a.wait(1400); await a.up(); await a.click('.react button', 2); await a.click('.react button', 1); await a.click('.react button', 1); await a.click('.react button', 0); await a.over('.react button', 1); await a.down(); await a.wait(900); await a.up(); await a.wait(2300); },
+  },
+  'components/parcel-tracker': {
+    pose: async (a) => { for (let i = 0; i < 3; i++) await a.click('[data-go="1"]'); await a.wait(2400); },
+    act: async (a) => { await a.wait(200); for (let i = 0; i < 3; i++) { await a.click('[data-go="1"]'); await a.wait(1450); } await a.wait(900); },
+  },
 };
 
 async function doodle(a, ms) {
@@ -198,4 +421,37 @@ async function card(a, delay) {
   await a.type('Teo', delay);
   await a.click('.postcard input', 1);
   await a.type('teo@mail.com', delay);
+}
+async function scribble(a, ms) {
+  const [x, y] = await a.center('.sign canvas', 0, 0.12, 0.62);
+  const strokes = [
+    [[0, 0], [22, -52], [48, -92], [62, -96], [52, -50], [40, 6], [58, -34], [84, -44], [82, -8], [106, -34], [122, -38], [120, -4], [146, -34], [168, -40], [158, -8], [186, -14], [216, -34]],
+    [[246, -92], [240, -40], [236, 6], [252, -30], [280, -42], [284, -14], [262, 4], [300, -10], [330, -34], [336, -6], [366, -22], [430, -44]],
+  ];
+  for (const [first, ...rest] of strokes) {
+    await a.to(x + first[0], y + first[1], 200);
+    await a.down();
+    for (const [dx, dy] of rest) await a.to(x + dx, y + dy, ms);
+    await a.up();
+  }
+}
+async function scrollBy(a, distance, ms) {
+  await a.page.evaluate(([distance, ms]) => new Promise((done) => {
+    document.documentElement.style.scrollBehavior = 'auto';
+    const from = scrollY, started = performance.now();
+    requestAnimationFrame(function step(now) {
+      const t = Math.min(1, (now - started) / ms);
+      scrollTo(0, from + distance * (t * t * (3 - 2 * t)));
+      if (t < 1) requestAnimationFrame(step); else done();
+    });
+  }), [distance, ms]);
+}
+async function flick(a, x, y, dx, dy, ms = 60) {
+  await a.to(x, y, ms);
+  await a.down();
+  await a.wait(ms / 2);
+  await a.to(x + dx, y + dy, ms / 2);
+  await a.wait(ms / 3);
+  await a.up();
+  await a.wait(ms / 4);
 }

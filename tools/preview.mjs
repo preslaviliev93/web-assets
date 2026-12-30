@@ -1,6 +1,6 @@
 // Renders preview.png and preview.webp for every component.
 //   npm run preview                 all components
-//   npm run preview -- buttons/     only slugs starting with "buttons/"
+//   npm run preview -- buttons/     only slugs starting with "buttons/", or a comma separated list
 //   npm run preview -- buttons/ png skip the animations
 // Needs Google Chrome and ffmpeg on the PATH.
 import fs from 'node:fs';
@@ -107,9 +107,9 @@ async function render(item) {
     console.error(`FAILED ${item.slug}: ${error.message}`);
   }
 }
-// Stills render four at a time. Animations record two at a time so they stay smooth.
-const queue = catalog.filter((c) => c.slug.startsWith(filter));
-await Promise.all(Array.from({ length: only === 'png' ? 4 : 2 }, async () => {
+// Stills render six at a time. Animations record three at a time so they stay smooth.
+const queue = catalog.filter((c) => filter.split(',').some((f) => c.slug.startsWith(f)));
+await Promise.all(Array.from({ length: only === 'png' ? 6 : 3 }, async () => {
   while (queue.length) await render(queue.shift());
 }));
 

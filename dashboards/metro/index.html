@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live metro map</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    body { background: #f4f7f5; font-family: Overpass, "Segoe UI", system-ui, sans-serif; place-items: stretch; }
+  </style>
+  <style>
+    .metro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 370px;
+      min-height: 100vh;
+      color: #17222b;
+
+      & .metro-map { position: relative; padding: 34px 0 0 44px; display: flex; flex-direction: column; }
+      & h1 { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -.02em; }
+      & .metro-map > p { margin: 4px 0 0; font-size: 18px; }
+      & svg { flex: 1; width: 100%; min-height: 300px; overflow: visible; }
+      & .metro-river { fill: none; stroke: #cfe8f3; stroke-width: 56; stroke-linecap: round; }
+      & .metro-line { fill: none; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+      & .metro-stop { fill: #fff; stroke: #17222b; stroke-width: 4; }
+      & svg text { font-size: 16px; font-weight: 600; paint-order: stroke; stroke: #f4f7f5; stroke-width: 5px; stroke-linejoin: round; }
+      & .metro-train { cursor: pointer; outline: 0; }
+      & .metro-train rect { stroke: #17222b; stroke-width: 3; }
+      & .metro-train:hover rect, & .metro-train:focus-visible rect { stroke-width: 6; }
+      & .metro-train.is-held rect { fill: #ffd400; stroke-width: 5; }
+      & .metro-train circle { fill: #0000; }
+
+      & aside { display: flex; flex-direction: column; gap: 26px; padding: 40px 36px; background: #17222b; color: #fff; }
+      & h2 { margin: 0 0 4px; font-size: 22px; }
+      & .metro-row { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid #ffffff2b; font-size: 18px; }
+      & .metro-row i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; font-size: 18px; font-weight: 800; font-style: normal; }
+      & .metro-row small { display: block; margin-top: 2px; font-size: 15px; color: #b9c6cf; }
+      & .metro-row b { font-size: 16px; font-weight: 600; }
+      & .metro-row.is-late b { padding: 5px 9px 3px; border-radius: 5px; background: #ffd400; color: #17222b; }
+      & .metro-held { min-height: 104px; font-size: 18px; line-height: 1.45; }
+      & .metro-held p { margin: 0 0 14px; }
+      & button { height: 50px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffd400; color: #17222b; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+      & button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      @media (max-width: 940px) { grid-template-columns: 1fr; & .metro-map { padding: 22px 16px 0; } & aside { padding: 26px 20px; } & h1 { font-size: 28px; } & svg text { font-size: 24px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="metro">
+    <section class="metro-map">
+      <h1>Port Calder metro</h1><p data-sum></p>
+      <svg viewBox="0 0 840 640"></svg>
+    </section>
+    <aside><div><h2>Lines</h2><div data-lines></div></div><div class="metro-held" aria-live="polite"></div></aside>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.metro').forEach((board) => {
+        const lines = [
+          { id: 'A', name: 'Harbour line', color: '#d7263d', trains: 5, path: 'M60 130H300L420 250V400L540 520H780' },
+          { id: 'B', name: 'Hill line', color: '#0b7a75', trains: 5, path: 'M90 540H240L420 360 600 180H780' },
+          { id: 'C', name: 'Ring', color: '#5b3cc4', trains: 6, loop: true, path: 'M300 130H540Q600 130 600 180V460Q600 520 540 520H300Q240 520 240 460V190Q240 130 300 130Z' },
+        ];
+        const stops = [
+          [60, 130, 'Lighthouse', 0, 32], [150, 130, 'Fish Market', 0, -20], [270, 130, 'Ferry Pier', 0, -20], [420, 380, 'Central', 74, 7], [540, 520, 'Museum', 26, 34], [660, 520, 'Tannery', 0, 34], [780, 520, 'Airport', -4, 34],
+          [90, 540, 'Quarry', 0, 34], [240, 480, 'Old Mill', -52, 6], [600, 180, 'Gardens', 58, 26], [690, 180, 'Stadium', 0, -20], [780, 180, 'Hilltop', -4, 34], [450, 130, 'Opera', 0, -20], [600, 340, 'Hospital', 58, 6], [420, 520, 'Library', 0, 34], [240, 300, 'Baths', -46, 6],
+        ];
+        const svg = board.querySelector('svg'), panel = board.querySelector('.metro-held');
+        svg.innerHTML = `<path class="metro-river" d="M-60 330Q100 250 190 400T430 610 720 640"/>${lines.map((l) => `<path class="metro-line" stroke="${l.color}" d="${l.path}"/>`).join('')}${stops.map(([x, y, name, dx, dy]) => `<circle class="metro-stop" cx="${x}" cy="${y}" r="${name === 'Central' ? 14 : 9}"/><text x="${x + dx}" y="${y + dy}" text-anchor="middle">${name}</text>`).join('')}`;
+
+        const speed = 26, gap = 44; // units per second, and the space kept between trains
+        let held = null;
+        const trains = [];
+        lines.forEach((line, l) => {
+          line.shape = svg.querySelectorAll('.metro-line')[l];
+          line.length = line.shape.getTotalLength();
+          // Out and back is one long loop, so trains turn round at the end of the line.
+          line.lap = line.loop ? line.length : line.length * 2;
+          for (let i = 0; i < line.trains; i++) {
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            g.setAttribute('class', 'metro-train'); g.setAttribute('tabindex', 0); g.setAttribute('role', 'button');
+            g.innerHTML = `<circle r="24"/><rect x="-17" y="-9" width="34" height="18" rx="6" fill="${line.color}"/>`;
+            g.setAttribute('aria-label', `Train ${line.id}${i + 1}`);
+            svg.append(g);
+            const train = { g, line, name: `${line.id}${i + 1}`, at: (line.lap / line.trains) * i, late: 0 };
+            const hold = () => { held = held === train ? null : train; describe(); };
+            g.addEventListener('click', hold);
+            g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hold(); } });
+            trains.push(train);
+          }
+        });
+
+        function place(train) {
+          const { line } = train, back = train.at > line.length, d = back ? line.lap - train.at : train.at;
+          const p = line.shape.getPointAtLength(d), q = line.shape.getPointAtLength(d < 2 ? d + 2 : d - 2);
+          const turn = (Math.atan2(p.y - q.y, p.x - q.x) * 180) / Math.PI;
+          // Returning trains run on the other side of the track.
+          train.g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${turn % 180}) translate(0 ${line.loop ? 0 : back ? 7 : -7})`);
+        }
+        function move(seconds) {
+          trains.forEach((train) => {
+            const { line } = train;
+            const room = Math.min(...trains.filter((t) => t.line === line && t !== train).map((t) => (t.at - train.at + line.lap) % line.lap));
+            if (train === held || room < gap) train.late += seconds;
+            else { train.at = (train.at + speed * seconds) % line.lap; train.late = Math.max(0, train.late - seconds * 0.6); }
+            place(train);
+          });
+        }
+        function describe() {
+          trains.forEach((t) => t.g.classList.toggle('is-held', t === held));
+          panel.innerHTML = held ? `<p>Train ${held.name} is stopped. Everything behind it on the ${held.line.name} will slow down.</p><button>Let it go</button>` : '<p>Click a train to stop it. Click it again to send it on its way.</p>';
+          panel.querySelector('button')?.addEventListener('click', () => { held = null; describe(); });
+          list();
+        }
+        function list() {
+          const late = lines.map((line) => trains.filter((t) => t.line === line && t.late > 1.5).length);
+          board.querySelector('[data-lines]').innerHTML = lines.map((line, i) => `<div class="metro-row ${late[i] ? 'is-late' : ''}" style="--c:${line.color}"><i>${line.id}</i><span>${line.name}<small>${line.trains} trains running</small></span><b>${late[i] ? `${late[i]} late` : 'On time'}</b></div>`).join('');
+          const sum = late.reduce((a, b) => a + b);
+          board.querySelector('[data-sum]').textContent = `${trains.length} trains out, ${sum ? `${sum} running late` : 'all on time'}`;
+        }
+
+        let last = performance.now();
+        function tick(now) { move(Math.min(0.1, (now - last) / 1000)); last = now; requestAnimationFrame(tick); }
+        setInterval(list, 1000);
+        move(0); describe(); requestAnimationFrame(tick);
+      });
+    }
+  </script>
+</body>
+</html>

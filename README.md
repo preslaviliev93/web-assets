@@ -1,6 +1,6 @@
 # Web assets
 
-**44 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**100 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -33,11 +33,27 @@ Things worth pressing.
   <tr>
     <td width="33%" valign="top"><a href="buttons/ink-fill"><img src="buttons/ink-fill/preview.webp" alt="Ink fill"></a><br><b><a href="buttons/ink-fill">Ink fill</a></b><br>Ink spreads from the exact spot where the pointer enters and drains toward where it leaves.</td>
     <td width="33%" valign="top"><a href="buttons/ticket-tear"><img src="buttons/ticket-tear/preview.webp" alt="Ticket tear"></a><br><b><a href="buttons/ticket-tear">Ticket tear</a></b><br>A paper ticket whose stub rips off along the perforation when you buy.</td>
-    <td width="33%" valign="top"><a href="buttons/magnetic"><img src="buttons/magnetic/preview.webp" alt="Magnetic button"></a><br><b><a href="buttons/magnetic">Magnetic button</a></b><br>Leans toward the pointer on a spring, and the iron filings around it follow the field.</td>
+    <td width="33%" valign="top"><a href="buttons/magnetic"><img src="buttons/magnetic/preview.png" alt="Magnetic button"></a><br><b><a href="buttons/magnetic">Magnetic button</a></b><br>Leans toward the pointer on a spring, and the iron filings around it follow the field.</td>
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="buttons/download"><img src="buttons/download/preview.webp" alt="Download button"></a><br><b><a href="buttons/download">Download button</a></b><br>Shrinks to a progress bar while the file arrives, then opens out into the finished state.</td>
     <td width="33%" valign="top"><a href="buttons/star-burst"><img src="buttons/star-burst/preview.webp" alt="Star burst"></a><br><b><a href="buttons/star-burst">Star burst</a></b><br>A star toggle with a spin, a burst of confetti and a counter that rolls to the next number.</td>
+    <td width="33%" valign="top"><a href="buttons/zipper"><img src="buttons/zipper/preview.webp" alt="Zipper button"></a><br><b><a href="buttons/zipper">Zipper button</a></b><br>The fabric unzips from left to right and shows what is underneath. Click again to close it.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/wax-seal"><img src="buttons/wax-seal/preview.webp" alt="Wax seal"></a><br><b><a href="buttons/wax-seal">Wax seal</a></b><br>Click to sign. A brass stamp comes down and leaves your initial in red wax.</td>
+    <td width="33%" valign="top"><a href="buttons/rocker-switch"><img src="buttons/rocker-switch/preview.webp" alt="Rocker switch"></a><br><b><a href="buttons/rocker-switch">Rocker switch</a></b><br>A chunky power switch that really tips. The glow behind it changes with the state.</td>
+    <td width="33%" valign="top"><a href="buttons/bubble-wrap"><img src="buttons/bubble-wrap/preview.webp" alt="Bubble wrap"></a><br><b><a href="buttons/bubble-wrap">Bubble wrap</a></b><br>A sheet of buttons nobody can leave alone. Hold and drag to pop a whole row.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/coin-slide"><img src="buttons/coin-slide/preview.webp" alt="Slide to pay"></a><br><b><a href="buttons/coin-slide">Slide to pay</a></b><br>Roll the coin into the slot to confirm. Let go too early and it rolls back.</td>
+    <td width="33%" valign="top"><a href="buttons/open-door"><img src="buttons/open-door/preview.webp" alt="Open door"></a><br><b><a href="buttons/open-door">Open door</a></b><br>The door swings open on hover and warm light falls onto the step. CSS only.</td>
+    <td width="33%" valign="top"><a href="buttons/match-strike"><img src="buttons/match-strike/preview.webp" alt="Strike a match"></a><br><b><a href="buttons/match-strike">Strike a match</a></b><br>Click to drag a match along the box until it catches. Click again to blow it out.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/share-fan"><img src="buttons/share-fan/preview.webp" alt="Share fan"></a><br><b><a href="buttons/share-fan">Share fan</a></b><br>One button opens into a hand of choices, dealt out like cards along an arc.</td>
+    <td width="33%" valign="top"><a href="buttons/copy-sheet"><img src="buttons/copy-sheet/preview.webp" alt="Copy button"></a><br><b><a href="buttons/copy-sheet">Copy button</a></b><br>A second sheet slides out from behind the first when the text lands on the clipboard.</td>
+    <td width="33%" valign="top"><a href="buttons/spring-launcher"><img src="buttons/spring-launcher/preview.webp" alt="Spring launcher"></a><br><b><a href="buttons/spring-launcher">Spring launcher</a></b><br>Pull the plunger down and let go. A strong enough pull rings the bell.</td>
   </tr>
 </table>
 
@@ -58,6 +74,21 @@ Single inputs, all built on real form controls.
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="fields/folder-drop"><img src="fields/folder-drop/preview.webp" alt="Folder drop zone"></a><br><b><a href="fields/folder-drop">Folder drop zone</a></b><br>A file field shaped like a folder. It opens when you drag something over it and swallows the files.</td>
+    <td width="33%" valign="top"><a href="fields/abacus-stepper"><img src="fields/abacus-stepper/preview.webp" alt="Abacus counter"></a><br><b><a href="fields/abacus-stepper">Abacus counter</a></b><br>Set a number by pushing beads along two rods, or type it. Both stay in step.</td>
+    <td width="33%" valign="top"><a href="fields/mood-face"><img src="fields/mood-face/preview.png" alt="Mood face rating"></a><br><b><a href="fields/mood-face">Mood face rating</a></b><br>A rating slider with a face that changes expression all the way from furious to delighted.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/luggage-tags"><img src="fields/luggage-tags/preview.webp" alt="Luggage tag input"></a><br><b><a href="fields/luggage-tags">Luggage tag input</a></b><br>Type, press Enter, and each entry becomes a tag on a string. Paste a list to add many at once.</td>
+    <td width="33%" valign="top"><a href="fields/time-zone-picker"><img src="fields/time-zone-picker/preview.webp" alt="Time zone picker"></a><br><b><a href="fields/time-zone-picker">Time zone picker</a></b><br>Search a city and see what time it is there right now, with a small sky that shows day or night.</td>
+    <td width="33%" valign="top"><a href="fields/stay-dates"><img src="fields/stay-dates/preview.webp" alt="Date range picker"></a><br><b><a href="fields/stay-dates">Date range picker</a></b><br>Pick two dates and a band stretches between them, counting nights as you hover.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/paint-fan"><img src="fields/paint-fan/preview.webp" alt="Paint fan deck"></a><br><b><a href="fields/paint-fan">Paint fan deck</a></b><br>Choose a colour from a fan of paint strips. Each one lifts out when you point at it.</td>
+    <td width="33%" valign="top"><a href="fields/bath-thermometer"><img src="fields/bath-thermometer/preview.webp" alt="Thermometer slider"></a><br><b><a href="fields/bath-thermometer">Thermometer slider</a></b><br>Drag the mercury up a glass thermometer. The scale switches between Celsius and Fahrenheit.</td>
+    <td width="33%" valign="top"><a href="fields/clock-hands"><img src="fields/clock-hands/preview.webp" alt="Clock hands time picker"></a><br><b><a href="fields/clock-hands">Clock hands time picker</a></b><br>Set a time by turning the hands of a clock. The hour hand follows the minutes, as it should.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="fields/signature-pad"><img src="fields/signature-pad/preview.webp" alt="Signature pad"></a><br><b><a href="fields/signature-pad">Signature pad</a></b><br>Sign with a mouse, finger or pen. Quick strokes run thin and slow ones thick, like real ink.</td>
   </tr>
 </table>
 
@@ -69,11 +100,21 @@ Complete forms with validation and a finished state.
   <tr>
     <td width="33%" valign="top"><a href="forms/live-card"><img src="forms/live-card/preview.webp" alt="Live card payment"></a><br><b><a href="forms/live-card">Live card payment</a></b><br>The card fills in as you type, detects the brand and flips over for the security code.</td>
     <td width="33%" valign="top"><a href="forms/boarding-pass"><img src="forms/boarding-pass/preview.webp" alt="Boarding pass sign-up"></a><br><b><a href="forms/boarding-pass">Boarding pass sign-up</a></b><br>An event registration that prints itself onto a boarding pass while you fill it in.</td>
-    <td width="33%" valign="top"><a href="forms/one-question"><img src="forms/one-question/preview.webp" alt="One question at a time"></a><br><b><a href="forms/one-question">One question at a time</a></b><br>A full-page multi-step form. Enter moves on, the up arrow goes back, and the page changes colour with each answer.</td>
+    <td width="33%" valign="top"><a href="forms/one-question"><img src="forms/one-question/preview.png" alt="One question at a time"></a><br><b><a href="forms/one-question">One question at a time</a></b><br>A full-page multi-step form. Enter moves on, the up arrow goes back, and the page changes colour with each answer.</td>
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="forms/shy-owl"><img src="forms/shy-owl/preview.webp" alt="Shy owl login"></a><br><b><a href="forms/shy-owl">Shy owl login</a></b><br>The owl reads along as you type your email, hides behind its wings for the password, and peeks if you reveal it.</td>
     <td width="33%" valign="top"><a href="forms/postcard"><img src="forms/postcard/preview.webp" alt="Postcard contact form"></a><br><b><a href="forms/postcard">Postcard contact form</a></b><br>Write on the back of a postcard. Sending it stamps a postmark and slides it into the post.</td>
+    <td width="33%" valign="top"><a href="forms/pizza-order"><img src="forms/pizza-order/preview.png" alt="Pizza order"></a><br><b><a href="forms/pizza-order">Pizza order</a></b><br>Every choice lands on the pizza. Pick a size, add toppings and watch the price keep up.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="forms/seat-map"><img src="forms/seat-map/preview.png" alt="Cinema seats"></a><br><b><a href="forms/seat-map">Cinema seats</a></b><br>Pick seats in a curved hall. Point at one and the screen shows the view from there.</td>
+    <td width="33%" valign="top"><a href="forms/split-bill"><img src="forms/split-bill/preview.webp" alt="Split the bill"></a><br><b><a href="forms/split-bill">Split the bill</a></b><br>A paper receipt that works out the tip and each person's share. It tears off one slip per guest.</td>
+    <td width="33%" valign="top"><a href="forms/growing-password"><img src="forms/growing-password/preview.webp" alt="Plant password sign-up"></a><br><b><a href="forms/growing-password">Plant password sign-up</a></b><br>A seed in a pot grows as the password gets stronger, and blooms when it is good enough.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="forms/fill-the-gaps"><img src="forms/fill-the-gaps/preview.webp" alt="Fill in the gaps"></a><br><b><a href="forms/fill-the-gaps">Fill in the gaps</a></b><br>A sign-up written as one friendly sentence, with fields that grow to fit the words.</td>
+    <td width="33%" valign="top"><a href="forms/bike-repair"><img src="forms/bike-repair/preview.webp" alt="Point at the problem"></a><br><b><a href="forms/bike-repair">Point at the problem</a></b><br>Instead of a long dropdown, click the part of the bike that is broken. The questions follow.</td>
   </tr>
 </table>
 
@@ -84,11 +125,17 @@ Data people can sort, compare and read.
 <table>
   <tr>
     <td width="33%" valign="top"><a href="tables/stock-table"><img src="tables/stock-table/preview.webp" alt="Data table"></a><br><b><a href="tables/stock-table">Data table</a></b><br>Search, sort, select, bulk actions and paging in one small script. Shown here as a plant nursery's stock list.</td>
-    <td width="33%" valign="top"><a href="tables/departures"><img src="tables/departures/preview.webp" alt="Split-flap departures"></a><br><b><a href="tables/departures">Split-flap departures</a></b><br>A railway departure board whose letters flip through the alphabet to reach the next one.</td>
+    <td width="33%" valign="top"><a href="tables/departures"><img src="tables/departures/preview.png" alt="Split-flap departures"></a><br><b><a href="tables/departures">Split-flap departures</a></b><br>A railway departure board whose letters flip through the alphabet to reach the next one.</td>
     <td width="33%" valign="top"><a href="tables/plan-picker"><img src="tables/plan-picker/preview.webp" alt="Plan comparison"></a><br><b><a href="tables/plan-picker">Plan comparison</a></b><br>A pricing table where the whole column lifts when you choose it. The monthly and yearly prices roll over.</td>
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="tables/cohort-heatmap"><img src="tables/cohort-heatmap/preview.webp" alt="Cohort heatmap"></a><br><b><a href="tables/cohort-heatmap">Cohort heatmap</a></b><br>A retention table shaded by value. Hovering traces the row and the week and spells the number out in words.</td>
+    <td width="33%" valign="top"><a href="tables/league"><img src="tables/league/preview.webp" alt="League table"></a><br><b><a href="tables/league">League table</a></b><br>Type a score and the teams climb or drop to their new place, with points and goal difference worked out.</td>
+    <td width="33%" valign="top"><a href="tables/timeline"><img src="tables/timeline/preview.webp" alt="Drag-and-drop timeline"></a><br><b><a href="tables/timeline">Drag-and-drop timeline</a></b><br>A project plan where you drag bars to move them and pull the ends to change their length.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="tables/mini-sheet"><img src="tables/mini-sheet/preview.webp" alt="Tiny spreadsheet"></a><br><b><a href="tables/mini-sheet">Tiny spreadsheet</a></b><br>A real spreadsheet in one file. Formulas, SUM, arrow keys, and cells that update each other.</td>
+    <td width="33%" valign="top"><a href="tables/invoice"><img src="tables/invoice/preview.webp" alt="Editable invoice"></a><br><b><a href="tables/invoice">Editable invoice</a></b><br>Change a line and the totals follow. It prints on one clean page or saves as a PDF.</td>
   </tr>
 </table>
 
@@ -102,6 +149,11 @@ Full screens with live charts and working controls.
     <td width="33%" valign="top"><a href="dashboards/server-rack"><img src="dashboards/server-rack/preview.webp" alt="Server rack monitor"></a><br><b><a href="dashboards/server-rack">Server rack monitor</a></b><br>A rack you can click through. Lights blink with the load, charts stream live, and one machine is running hot.</td>
     <td width="33%" valign="top"><a href="dashboards/smart-home"><img src="dashboards/smart-home/preview.webp" alt="Smart home floor plan"></a><br><b><a href="dashboards/smart-home">Smart home floor plan</a></b><br>Control a flat from its floor plan. Tap a room to light it, turn the dial for heat, and watch the power use react.</td>
   </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="dashboards/beehives"><img src="dashboards/beehives/preview.png" alt="Beehive dashboard"></a><br><b><a href="dashboards/beehives">Beehive dashboard</a></b><br>Every hive is a cell that fills with honey as it gets heavier. Pick one to see its last two weeks.</td>
+    <td width="33%" valign="top"><a href="dashboards/metro"><img src="dashboards/metro/preview.png" alt="Live metro map"></a><br><b><a href="dashboards/metro">Live metro map</a></b><br>Trains crawl along the lines in real time. Pause one and see the queue build up behind it.</td>
+    <td width="33%" valign="top"><a href="dashboards/coffee-roast"><img src="dashboards/coffee-roast/preview.png" alt="Coffee roaster"></a><br><b><a href="dashboards/coffee-roast">Coffee roaster</a></b><br>A live roast you control. Turn the gas up or down to follow the curve while the beans change colour.</td>
+  </tr>
 </table>
 
 ## [Templates](templates)
@@ -111,11 +163,17 @@ Whole pages, ready for your own words.
 <table>
   <tr>
     <td width="33%" valign="top"><a href="templates/desktop-portfolio"><img src="templates/desktop-portfolio/preview.webp" alt="Desktop portfolio"></a><br><b><a href="templates/desktop-portfolio">Desktop portfolio</a></b><br>A portfolio that behaves like a small computer. Drag the windows, open the artwork, and doodle in the paint app.</td>
-    <td width="33%" valign="top"><a href="templates/desk-timer"><img src="templates/desk-timer/preview.webp" alt="Product landing page"></a><br><b><a href="templates/desk-timer">Product landing page</a></b><br>A one-product shop page where the hero is the product. Turn the dial and the timer really runs.</td>
-    <td width="33%" valign="top"><a href="templates/tin-bar"><img src="templates/tin-bar/preview.webp" alt="Restaurant page"></a><br><b><a href="templates/tin-bar">Restaurant page</a></b><br>A tinned fish bar whose menu is a shelf of tins. Tap one to peel it open and read what's inside.</td>
+    <td width="33%" valign="top"><a href="templates/desk-timer"><img src="templates/desk-timer/preview.png" alt="Product landing page"></a><br><b><a href="templates/desk-timer">Product landing page</a></b><br>A one-product shop page where the hero is the product. Turn the dial and the timer really runs.</td>
+    <td width="33%" valign="top"><a href="templates/tin-bar"><img src="templates/tin-bar/preview.png" alt="Restaurant page"></a><br><b><a href="templates/tin-bar">Restaurant page</a></b><br>A tinned fish bar whose menu is a shelf of tins. Tap one to peel it open and read what's inside.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><a href="templates/lights-out-404"><img src="templates/lights-out-404/preview.webp" alt="Lights out 404"></a><br><b><a href="templates/lights-out-404">Lights out 404</a></b><br>A not-found page in a dark room. The pointer is a torch, and something in there is watching it.</td>
+    <td width="33%" valign="top"><a href="templates/lights-out-404"><img src="templates/lights-out-404/preview.png" alt="Lights out 404"></a><br><b><a href="templates/lights-out-404">Lights out 404</a></b><br>A not-found page in a dark room. The pointer is a torch, and something in there is watching it.</td>
+    <td width="33%" valign="top"><a href="templates/record-fair"><img src="templates/record-fair/preview.png" alt="Record fair"></a><br><b><a href="templates/record-fair">Record fair</a></b><br>An event page built from giant vinyl records that spin as you scroll, with a stall list and tickets.</td>
+    <td width="33%" valign="top"><a href="templates/trail-guide"><img src="templates/trail-guide/preview.png" alt="Trail guide"></a><br><b><a href="templates/trail-guide">Trail guide</a></b><br>A long-read page where scrolling walks a hiker along the mountain profile at the top.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="templates/eclipse"><img src="templates/eclipse/preview.png" alt="Countdown page"></a><br><b><a href="templates/eclipse">Countdown page</a></b><br>A coming-soon page for a solar eclipse. Move across the sky to slide the moon over the sun.</td>
+    <td width="33%" valign="top"><a href="templates/vending-links"><img src="templates/vending-links/preview.webp" alt="Vending machine links"></a><br><b><a href="templates/vending-links">Vending machine links</a></b><br>A link-in-bio page. Press a snack, watch it drop into the tray, then open the link.</td>
   </tr>
 </table>
 
@@ -126,16 +184,32 @@ Physics, shaders and things that flip.
 <table>
   <tr>
     <td width="33%" valign="top"><a href="animated/pull-lamp"><img src="animated/pull-lamp/preview.webp" alt="Pull-cord lamp"></a><br><b><a href="animated/pull-lamp">Pull-cord lamp</a></b><br>Tug the cord and it swings, clicks and lights the room. The rope is a small physics simulation.</td>
-    <td width="33%" valign="top"><a href="animated/foil-card"><img src="animated/foil-card/preview.webp" alt="Holographic foil card"></a><br><b><a href="animated/foil-card">Holographic foil card</a></b><br>A collectible card that tilts under the pointer while the foil shifts colour and the art moves in layers.</td>
-    <td width="33%" valign="top"><a href="animated/scatter-text"><img src="animated/scatter-text/preview.webp" alt="Scatter text"></a><br><b><a href="animated/scatter-text">Scatter text</a></b><br>Words made of thousands of dots that dodge the pointer and flow into the next word when you click.</td>
+    <td width="33%" valign="top"><a href="animated/foil-card"><img src="animated/foil-card/preview.png" alt="Holographic foil card"></a><br><b><a href="animated/foil-card">Holographic foil card</a></b><br>A collectible card that tilts under the pointer while the foil shifts colour and the art moves in layers.</td>
+    <td width="33%" valign="top"><a href="animated/scatter-text"><img src="animated/scatter-text/preview.png" alt="Scatter text"></a><br><b><a href="animated/scatter-text">Scatter text</a></b><br>Words made of thousands of dots that dodge the pointer and flow into the next word when you click.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><a href="animated/tablecloth"><img src="animated/tablecloth/preview.webp" alt="Tablecloth physics"></a><br><b><a href="animated/tablecloth">Tablecloth physics</a></b><br>A gingham cloth on a washing line. Grab it, fling it, and let the wind settle it.</td>
-    <td width="33%" valign="top"><a href="animated/silk-shader"><img src="animated/silk-shader/preview.webp" alt="Silk shader background"></a><br><b><a href="animated/silk-shader">Silk shader background</a></b><br>Slow folds of coloured silk behind your content, drawn on the GPU. The pointer pushes the fabric.</td>
+    <td width="33%" valign="top"><a href="animated/tablecloth"><img src="animated/tablecloth/preview.png" alt="Tablecloth physics"></a><br><b><a href="animated/tablecloth">Tablecloth physics</a></b><br>A gingham cloth on a washing line. Grab it, fling it, and let the wind settle it.</td>
+    <td width="33%" valign="top"><a href="animated/silk-shader"><img src="animated/silk-shader/preview.png" alt="Silk shader background"></a><br><b><a href="animated/silk-shader">Silk shader background</a></b><br>Slow folds of coloured silk behind your content, drawn on the GPU. The pointer pushes the fabric.</td>
     <td width="33%" valign="top"><a href="animated/flip-clock"><img src="animated/flip-clock/preview.webp" alt="Flip clock"></a><br><b><a href="animated/flip-clock">Flip clock</a></b><br>Hinged cards that fall one over the other. Works as a clock or as a countdown to a date.</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><a href="animated/postcard-deck"><img src="animated/postcard-deck/preview.webp" alt="Throwable card deck"></a><br><b><a href="animated/postcard-deck">Throwable card deck</a></b><br>Flick the top card away with real momentum and it slides back under the pile.</td>
+    <td width="33%" valign="top"><a href="animated/postcard-deck"><img src="animated/postcard-deck/preview.png" alt="Throwable card deck"></a><br><b><a href="animated/postcard-deck">Throwable card deck</a></b><br>Flick the top card away with real momentum and it slides back under the pile.</td>
+    <td width="33%" valign="top"><a href="animated/koi-pond"><img src="animated/koi-pond/preview.png" alt="Koi pond"></a><br><b><a href="animated/koi-pond">Koi pond</a></b><br>Fish wander under the lily pads and come over for food when you click the water.</td>
+    <td width="33%" valign="top"><a href="animated/lava-lamp"><img src="animated/lava-lamp/preview.png" alt="Lava lamp"></a><br><b><a href="animated/lava-lamp">Lava lamp</a></b><br>Blobs of wax stretch, split and merge. Drag the heat up for a livelier lamp.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/domino-text"><img src="animated/domino-text/preview.webp" alt="Domino headline"></a><br><b><a href="animated/domino-text">Domino headline</a></b><br>Each letter stands on a domino. Push the first one and the whole word goes down.</td>
+    <td width="33%" valign="top"><a href="animated/train-marquee"><img src="animated/train-marquee/preview.png" alt="Train marquee"></a><br><b><a href="animated/train-marquee">Train marquee</a></b><br>A marquee that isn't a straight line. Your words ride in wagons along a winding track.</td>
+    <td width="33%" valign="top"><a href="animated/folding-map"><img src="animated/folding-map/preview.png" alt="Folding map"></a><br><b><a href="animated/folding-map">Folding map</a></b><br>A paper map that opens panel by panel in 3D, then folds itself away again.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/starlings"><img src="animated/starlings/preview.png" alt="Starlings"></a><br><b><a href="animated/starlings">Starlings</a></b><br>A thousand birds turning as one over a marsh at dusk. Your pointer is the hawk.</td>
+    <td width="33%" valign="top"><a href="animated/spirograph"><img src="animated/spirograph/preview.png" alt="Spirograph"></a><br><b><a href="animated/spirograph">Spirograph</a></b><br>Two plastic gears draw endless flowers. Change the wheel, the pen hole or the ink and start again.</td>
+    <td width="33%" valign="top"><a href="animated/rainy-window"><img src="animated/rainy-window/preview.png" alt="Rainy window"></a><br><b><a href="animated/rainy-window">Rainy window</a></b><br>Drops gather and run down a foggy window at night. Wipe the glass with your pointer to see out.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/kaleidoscope"><img src="animated/kaleidoscope/preview.png" alt="Kaleidoscope"></a><br><b><a href="animated/kaleidoscope">Kaleidoscope</a></b><br>Drag to turn the tube. Loose beads tumble inside and the mirrors turn them into a star.</td>
+    <td width="33%" valign="top"><a href="animated/pluck-strings"><img src="animated/pluck-strings/preview.png" alt="Pluck the strings"></a><br><b><a href="animated/pluck-strings">Pluck the strings</a></b><br>Six strings that bend, snap back and ring with a real synthesised sound. Strum across them all.</td>
   </tr>
 </table>
 
@@ -145,14 +219,32 @@ Menus, players, notifications and loaders.
 
 <table>
   <tr>
-    <td width="33%" valign="top"><a href="components/fruit-dock"><img src="components/fruit-dock/preview.webp" alt="Magnifying dock"></a><br><b><a href="components/fruit-dock">Magnifying dock</a></b><br>Icons swell as the pointer passes, pushing their neighbours aside, and hop when you open one.</td>
+    <td width="33%" valign="top"><a href="components/fruit-dock"><img src="components/fruit-dock/preview.png" alt="Magnifying dock"></a><br><b><a href="components/fruit-dock">Magnifying dock</a></b><br>Icons swell as the pointer passes, pushing their neighbours aside, and hop when you open one.</td>
     <td width="33%" valign="top"><a href="components/toaster"><img src="components/toaster/preview.webp" alt="Toast notifications from a toaster"></a><br><b><a href="components/toaster">Toast notifications from a toaster</a></b><br>Notifications that pop out of an actual toaster, stack up, and slide away on their own.</td>
-    <td width="33%" valign="top"><a href="components/loaders"><img src="components/loaders/preview.webp" alt="Nine small loaders"></a><br><b><a href="components/loaders">Nine small loaders</a></b><br>Loading indicators that each tell a tiny story: a kettle, a snail, a bouncing ball, a bookworm and more. CSS only.</td>
+    <td width="33%" valign="top"><a href="components/loaders"><img src="components/loaders/preview.png" alt="Nine small loaders"></a><br><b><a href="components/loaders">Nine small loaders</a></b><br>Loading indicators that each tell a tiny story: a kettle, a snail, a bouncing ball, a bookworm and more. CSS only.</td>
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="components/command-menu"><img src="components/command-menu/preview.webp" alt="Command menu"></a><br><b><a href="components/command-menu">Command menu</a></b><br>A Ctrl+K menu with fuzzy matching, highlighted letters and full keyboard control.</td>
-    <td width="33%" valign="top"><a href="components/record-player"><img src="components/record-player/preview.webp" alt="Record player"></a><br><b><a href="components/record-player">Record player</a></b><br>A music player with a real turntable. The arm swings onto the record and tracks across it as the song plays.</td>
+    <td width="33%" valign="top"><a href="components/record-player"><img src="components/record-player/preview.png" alt="Record player"></a><br><b><a href="components/record-player">Record player</a></b><br>A music player with a real turntable. The arm swings onto the record and tracks across it as the song plays.</td>
     <td width="33%" valign="top"><a href="components/cookie-bites"><img src="components/cookie-bites/preview.webp" alt="Cookie consent with a cookie"></a><br><b><a href="components/cookie-bites">Cookie consent with a cookie</a></b><br>Each category you switch off takes a bite out of the cookie. Saying no is as easy as saying yes.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/photo-wall"><img src="components/photo-wall/preview.webp" alt="Photo wall"></a><br><b><a href="components/photo-wall">Photo wall</a></b><br>Instant photos pinned to a wall. Drag them around, or click one to bring it up close.</td>
+    <td width="33%" valign="top"><a href="components/filing-tabs"><img src="components/filing-tabs/preview.webp" alt="Filing cabinet tabs"></a><br><b><a href="components/filing-tabs">Filing cabinet tabs</a></b><br>Tabs as paper folders. The one you pick slides up out of the drawer.</td>
+    <td width="33%" valign="top"><a href="components/squeezebox"><img src="components/squeezebox/preview.webp" alt="Squeezebox accordion"></a><br><b><a href="components/squeezebox">Squeezebox accordion</a></b><br>An FAQ that opens and closes like the bellows of a real accordion, with a note for each fold.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/roller-blind"><img src="components/roller-blind/preview.webp" alt="Before and after blind"></a><br><b><a href="components/roller-blind">Before and after blind</a></b><br>Pull a roller blind down over one picture to show the other. Made for before and after shots.</td>
+    <td width="33%" valign="top"><a href="components/slide-viewer"><img src="components/slide-viewer/preview.webp" alt="Slide viewer carousel"></a><br><b><a href="components/slide-viewer">Slide viewer carousel</a></b><br>A carousel that works like a toy slide viewer. Pull the lever and the reel turns to the next picture.</td>
+    <td width="33%" valign="top"><a href="components/toy-piano"><img src="components/toy-piano/preview.webp" alt="Toy piano"></a><br><b><a href="components/toy-piano">Toy piano</a></b><br>A playable piano for mouse, touch and keyboard. It can play you a tune and light up the keys.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/sticky-board"><img src="components/sticky-board/preview.webp" alt="Sticky note board"></a><br><b><a href="components/sticky-board">Sticky note board</a></b><br>A to-do board with notes you drag between columns. They tilt as they move and make room for each other.</td>
+    <td width="33%" valign="top"><a href="components/pie-menu"><img src="components/pie-menu/preview.png" alt="Pie menu"></a><br><b><a href="components/pie-menu">Pie menu</a></b><br>Hold down anywhere and flick towards a slice. After a few tries you won't need to look.</td>
+    <td width="33%" valign="top"><a href="components/balloon-reactions"><img src="components/balloon-reactions/preview.png" alt="Balloon reactions"></a><br><b><a href="components/balloon-reactions">Balloon reactions</a></b><br>Reactions that inflate when you hold them and float away when you let go. The longer you hold, the bigger they get.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/parcel-tracker"><img src="components/parcel-tracker/preview.webp" alt="Parcel tracker"></a><br><b><a href="components/parcel-tracker">Parcel tracker</a></b><br>A progress tracker where the parcel rides a conveyor belt from the shop to your door.</td>
   </tr>
 </table>
 

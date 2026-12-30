@@ -409,5 +409,534 @@
     "width": 800,
     "height": 500,
     "js": true
+  },
+  {
+    "slug": "buttons/zipper",
+    "name": "Zipper button",
+    "blurb": "The fabric unzips from left to right and shows what is underneath. Click again to close it.",
+    "tip": "Put the hidden content in `.zip-inside`. The `--cloth` and `--lining` colours do the rest.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/wax-seal",
+    "name": "Wax seal",
+    "blurb": "Click to sign. A brass stamp comes down and leaves your initial in red wax.",
+    "tip": "Change the letter inside `.seal-wax`. The `--wax` colour also tints the shading.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/rocker-switch",
+    "name": "Rocker switch",
+    "blurb": "A chunky power switch that really tips. The glow behind it changes with the state.",
+    "tip": "Read the state from `aria-checked`, or listen for `click`. Set `--size` to scale it.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/bubble-wrap",
+    "name": "Bubble wrap",
+    "blurb": "A sheet of buttons nobody can leave alone. Hold and drag to pop a whole row.",
+    "tip": "Set `data-rows` and `data-columns`. The sheet sends an `empty` event when the last bubble goes.",
+    "width": 720,
+    "height": 450,
+    "js": true
+  },
+  {
+    "slug": "buttons/coin-slide",
+    "name": "Slide to pay",
+    "blurb": "Roll the coin into the slot to confirm. Let go too early and it rolls back.",
+    "tip": "It wraps a native range input, so arrow keys work. Listen for the `paid` event.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/open-door",
+    "name": "Open door",
+    "blurb": "The door swings open on hover and warm light falls onto the step. CSS only.",
+    "tip": "Use it for sign-in or enter links. Change `--wall`, `--door` and `--light`.",
+    "width": 560,
+    "height": 350,
+    "js": false
+  },
+  {
+    "slug": "buttons/match-strike",
+    "name": "Strike a match",
+    "blurb": "Click to drag a match along the box until it catches. Click again to blow it out.",
+    "tip": "The button has `is-lit` while the flame burns. Good for reminders, streaks or dark mode.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/share-fan",
+    "name": "Share fan",
+    "blurb": "One button opens into a hand of choices, dealt out like cards along an arc.",
+    "tip": "Add or remove links and the arc spaces itself. Works with Escape and arrow keys.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/copy-sheet",
+    "name": "Copy button",
+    "blurb": "A second sheet slides out from behind the first when the text lands on the clipboard.",
+    "tip": "Put the text to copy in `data-copy`. It falls back to a clear message if the browser blocks the clipboard.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/spring-launcher",
+    "name": "Spring launcher",
+    "blurb": "Pull the plunger down and let go. A strong enough pull rings the bell.",
+    "tip": "Listen for `launch`. Its `detail.power` runs from 0 to 1, and `detail.bell` is true on a full hit.",
+    "width": 640,
+    "height": 400,
+    "js": true
+  },
+  {
+    "slug": "fields/abacus-stepper",
+    "name": "Abacus counter",
+    "blurb": "Set a number by pushing beads along two rods, or type it. Both stay in step.",
+    "tip": "The number input holds the value. Beads count tens on the top rod and ones on the bottom.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/mood-face",
+    "name": "Mood face rating",
+    "blurb": "A rating slider with a face that changes expression all the way from furious to delighted.",
+    "tip": "Everything is calculated from one number, so you can use any range. Edit `words` for your own labels.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/luggage-tags",
+    "name": "Luggage tag input",
+    "blurb": "Type, press Enter, and each entry becomes a tag on a string. Paste a list to add many at once.",
+    "tip": "The joined value is in the hidden input named `packing`. Backspace in the empty field removes the last tag.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/time-zone-picker",
+    "name": "Time zone picker",
+    "blurb": "Search a city and see what time it is there right now, with a small sky that shows day or night.",
+    "tip": "Add any place to `cities` with its IANA zone name. The chosen zone is stored in `data-zone`.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Sora"
+  },
+  {
+    "slug": "fields/stay-dates",
+    "name": "Date range picker",
+    "blurb": "Pick two dates and a band stretches between them, counting nights as you hover.",
+    "tip": "Read the ISO dates from the hidden `from` and `to` inputs. Past days are switched off.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Nunito Sans"
+  },
+  {
+    "slug": "fields/paint-fan",
+    "name": "Paint fan deck",
+    "blurb": "Choose a colour from a fan of paint strips. Each one lifts out when you point at it.",
+    "tip": "Add shades to the `paints` array. The radio value is the hex code.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "fields/bath-thermometer",
+    "name": "Thermometer slider",
+    "blurb": "Drag the mercury up a glass thermometer. The scale switches between Celsius and Fahrenheit.",
+    "tip": "The hidden range always stores Celsius. Set `min`, `max` and the comfort zone in the markup.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/clock-hands",
+    "name": "Clock hands time picker",
+    "blurb": "Set a time by turning the hands of a clock. The hour hand follows the minutes, as it should.",
+    "tip": "The native time input is the source of truth, so you can type into it as well.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/signature-pad",
+    "name": "Signature pad",
+    "blurb": "Sign with a mouse, finger or pen. Quick strokes run thin and slow ones thick, like real ink.",
+    "tip": "`pad.toDataURL()` gives you a transparent PNG. The saved image goes into the hidden input named `signature`.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "forms/pizza-order",
+    "name": "Pizza order",
+    "blurb": "Every choice lands on the pizza. Pick a size, add toppings and watch the price keep up.",
+    "tip": "Add a topping by copying one label and giving it a price, a colour and a shape. The form posts like any other.",
+    "width": 1040,
+    "height": 650,
+    "js": true,
+    "font": "Bricolage Grotesque"
+  },
+  {
+    "slug": "forms/seat-map",
+    "name": "Cinema seats",
+    "blurb": "Pick seats in a curved hall. Point at one and the screen shows the view from there.",
+    "tip": "Taken seats come from `data-taken`. The chosen seats are posted in the hidden input named `seats`.",
+    "width": 1040,
+    "height": 650,
+    "js": true,
+    "font": "Archivo"
+  },
+  {
+    "slug": "forms/split-bill",
+    "name": "Split the bill",
+    "blurb": "A paper receipt that works out the tip and each person's share. It tears off one slip per guest.",
+    "tip": "Money is counted in whole cents, so the shares always add up to the total exactly.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "forms/growing-password",
+    "name": "Plant password sign-up",
+    "blurb": "A seed in a pot grows as the password gets stronger, and blooms when it is good enough.",
+    "tip": "Strength grows with length and variety, and common words shrink it. The button unlocks at `needed`.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Fredoka"
+  },
+  {
+    "slug": "forms/fill-the-gaps",
+    "name": "Fill in the gaps",
+    "blurb": "A sign-up written as one friendly sentence, with fields that grow to fit the words.",
+    "tip": "Give every gap a `name` and an `aria-label`. Text inputs resize to their content automatically.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Young Serif, Figtree"
+  },
+  {
+    "slug": "forms/bike-repair",
+    "name": "Point at the problem",
+    "blurb": "Instead of a long dropdown, click the part of the bike that is broken. The questions follow.",
+    "tip": "Each clickable group has `data-part` and `data-ask`. Swap the drawing for any product you repair.",
+    "width": 1040,
+    "height": 650,
+    "js": true,
+    "font": "Outfit"
+  },
+  {
+    "slug": "tables/league",
+    "name": "League table",
+    "blurb": "Type a score and the teams climb or drop to their new place, with points and goal difference worked out.",
+    "tip": "Results live in the `results` array. Standings are always calculated from it, so they can't drift.",
+    "width": 1040,
+    "height": 650,
+    "js": true,
+    "font": "Barlow Condensed"
+  },
+  {
+    "slug": "tables/timeline",
+    "name": "Drag-and-drop timeline",
+    "blurb": "A project plan where you drag bars to move them and pull the ends to change their length.",
+    "tip": "Each task is `[name, person, start, days]`. Listen for `plan` to save the new dates.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "DM Sans"
+  },
+  {
+    "slug": "tables/mini-sheet",
+    "name": "Tiny spreadsheet",
+    "blurb": "A real spreadsheet in one file. Formulas, SUM, arrow keys, and cells that update each other.",
+    "tip": "Start a cell with `=`. It understands + - * / ( ), cell names, SUM, AVG, MIN and MAX, and spots circular references.",
+    "width": 1040,
+    "height": 650,
+    "js": true,
+    "font": "IBM Plex Sans"
+  },
+  {
+    "slug": "tables/invoice",
+    "name": "Editable invoice",
+    "blurb": "Change a line and the totals follow. It prints on one clean page or saves as a PDF.",
+    "tip": "Everything is a real input, so it also posts as a form. The print styles hide the buttons.",
+    "width": 1040,
+    "height": 650,
+    "js": true,
+    "font": "Libre Franklin"
+  },
+  {
+    "slug": "dashboards/beehives",
+    "name": "Beehive dashboard",
+    "blurb": "Every hive is a cell that fills with honey as it gets heavier. Pick one to see its last two weeks.",
+    "tip": "Replace the `hives` array with your readings. The chart scales itself to whatever numbers it gets.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Bitter"
+  },
+  {
+    "slug": "dashboards/metro",
+    "name": "Live metro map",
+    "blurb": "Trains crawl along the lines in real time. Pause one and see the queue build up behind it.",
+    "tip": "Draw your own lines as SVG paths. Trains keep their distance on any shape.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Overpass"
+  },
+  {
+    "slug": "dashboards/coffee-roast",
+    "name": "Coffee roaster",
+    "blurb": "A live roast you control. Turn the gas up or down to follow the curve while the beans change colour.",
+    "tip": "The roast is simulated in `step()`. Feed it a real sensor reading and the chart keeps working.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Gabarito"
+  },
+  {
+    "slug": "templates/record-fair",
+    "name": "Record fair",
+    "blurb": "An event page built from giant vinyl records that spin as you scroll, with a stall list and tickets.",
+    "tip": "Three colours at the top run the whole page. The records are plain CSS, so there are no images to replace.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Dela Gothic One, Instrument Sans"
+  },
+  {
+    "slug": "templates/trail-guide",
+    "name": "Trail guide",
+    "blurb": "A long-read page where scrolling walks a hiker along the mountain profile at the top.",
+    "tip": "Give each section a `data-km`. The profile, the walker and the chapter links are built from those numbers.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Fraunces, Karla"
+  },
+  {
+    "slug": "templates/eclipse",
+    "name": "Countdown page",
+    "blurb": "A coming-soon page for a solar eclipse. Move across the sky to slide the moon over the sun.",
+    "tip": "Set the moment in `data-date`. When it passes, the countdown switches to its own message.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Syne"
+  },
+  {
+    "slug": "templates/vending-links",
+    "name": "Vending machine links",
+    "blurb": "A link-in-bio page. Press a snack, watch it drop into the tray, then open the link.",
+    "tip": "Edit the `snacks` list with your name, address and colours. It also works by typing the code on a keyboard.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Lilita One, Nunito"
+  },
+  {
+    "slug": "animated/koi-pond",
+    "name": "Koi pond",
+    "blurb": "Fish wander under the lily pads and come over for food when you click the water.",
+    "tip": "Set the number of fish and their colours at the top of the script. It fills whatever box you put it in.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/lava-lamp",
+    "name": "Lava lamp",
+    "blurb": "Blobs of wax stretch, split and merge. Drag the heat up for a livelier lamp.",
+    "tip": "The goo is one SVG filter over plain circles. Change `--wax` and `--liquid` for a new mood.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/domino-text",
+    "name": "Domino headline",
+    "blurb": "Each letter stands on a domino. Push the first one and the whole word goes down.",
+    "tip": "Write any word in the `h2`. Screen readers get the plain text, and a second push stands them back up.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Rubik"
+  },
+  {
+    "slug": "animated/train-marquee",
+    "name": "Train marquee",
+    "blurb": "A marquee that isn't a straight line. Your words ride in wagons along a winding track.",
+    "tip": "Add a wagon by adding a list item and give it the next `--i`. The track is a normal SVG path. CSS only.",
+    "width": 960,
+    "height": 600,
+    "js": false
+  },
+  {
+    "slug": "animated/folding-map",
+    "name": "Folding map",
+    "blurb": "A paper map that opens panel by panel in 3D, then folds itself away again.",
+    "tip": "It is one inline SVG shown across six panels, so any artwork works. Click, tap or press Enter.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/starlings",
+    "name": "Starlings",
+    "blurb": "A thousand birds turning as one over a marsh at dusk. Your pointer is the hawk.",
+    "tip": "Each bird only looks at a few neighbours. Change `count`, or the three numbers in `weights` for a tighter or wilder flock.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/spirograph",
+    "name": "Spirograph",
+    "blurb": "Two plastic gears draw endless flowers. Change the wheel, the pen hole or the ink and start again.",
+    "tip": "The pattern closes itself after the right number of turns. The Save button gives you a PNG with no background.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Quicksand"
+  },
+  {
+    "slug": "animated/rainy-window",
+    "name": "Rainy window",
+    "blurb": "Drops gather and run down a foggy window at night. Wipe the glass with your pointer to see out.",
+    "tip": "The view behind the glass is drawn with code. Use a photo instead by drawing it in `paintView()`.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/kaleidoscope",
+    "name": "Kaleidoscope",
+    "blurb": "Drag to turn the tube. Loose beads tumble inside and the mirrors turn them into a star.",
+    "tip": "Set `mirrors` to any even number. Beads are simple shapes, so swap in your own colours.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/pluck-strings",
+    "name": "Pluck the strings",
+    "blurb": "Six strings that bend, snap back and ring with a real synthesised sound. Strum across them all.",
+    "tip": "The notes are in `notes`. The sound is made in the browser from a burst of noise, so there are no audio files.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "components/photo-wall",
+    "name": "Photo wall",
+    "blurb": "Instant photos pinned to a wall. Drag them around, or click one to bring it up close.",
+    "tip": "Swap the drawings for `<img>` tags. Photos stay focusable, and the large view is a native dialog.",
+    "width": 1040,
+    "height": 650,
+    "js": true
+  },
+  {
+    "slug": "components/filing-tabs",
+    "name": "Filing cabinet tabs",
+    "blurb": "Tabs as paper folders. The one you pick slides up out of the drawer.",
+    "tip": "It follows the standard tab pattern, so arrow keys, Home and End work and screen readers announce each folder.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "components/squeezebox",
+    "name": "Squeezebox accordion",
+    "blurb": "An FAQ that opens and closes like the bellows of a real accordion, with a note for each fold.",
+    "tip": "Built on native `details`, so it works without JavaScript. The script only adds the notes and closes the others.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "components/roller-blind",
+    "name": "Before and after blind",
+    "blurb": "Pull a roller blind down over one picture to show the other. Made for before and after shots.",
+    "tip": "Put any two pictures in the slots. It wraps a range input, so keyboards and screen readers can use it.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "components/slide-viewer",
+    "name": "Slide viewer carousel",
+    "blurb": "A carousel that works like a toy slide viewer. Pull the lever and the reel turns to the next picture.",
+    "tip": "Add slides to the `slides` array as inline SVG or `<img>` tags. Arrow keys and swipes work too.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Chango"
+  },
+  {
+    "slug": "components/toy-piano",
+    "name": "Toy piano",
+    "blurb": "A playable piano for mouse, touch and keyboard. It can play you a tune and light up the keys.",
+    "tip": "Notes are made with the Web Audio API. Write your own tune in the `tune` list as note numbers and beats.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "components/sticky-board",
+    "name": "Sticky note board",
+    "blurb": "A to-do board with notes you drag between columns. They tilt as they move and make room for each other.",
+    "tip": "Listen for `board` to save changes. With the keyboard, focus a note and use Ctrl with the arrow keys.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Shantell Sans"
+  },
+  {
+    "slug": "components/pie-menu",
+    "name": "Pie menu",
+    "blurb": "Hold down anywhere and flick towards a slice. After a few tries you won't need to look.",
+    "tip": "Listen for `pick` on the area. A quick click keeps the menu open, and it also opens with right click or the Menu key.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Gluten"
+  },
+  {
+    "slug": "components/balloon-reactions",
+    "name": "Balloon reactions",
+    "blurb": "Reactions that inflate when you hold them and float away when you let go. The longer you hold, the bigger they get.",
+    "tip": "Each button keeps its own count. Listen for `react` to save it. A quick tap works like a normal reaction.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Baloo 2"
+  },
+  {
+    "slug": "components/parcel-tracker",
+    "name": "Parcel tracker",
+    "blurb": "A progress tracker where the parcel rides a conveyor belt from the shop to your door.",
+    "tip": "Set the step with `data-step` and the parcel travels there. Steps are a normal ordered list underneath.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Lexend"
   }
 ]

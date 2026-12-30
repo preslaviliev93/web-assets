@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beehive dashboard</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;600;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+    body { background: #fff; font-family: Bitter, Georgia, serif; place-items: stretch; }
+  </style>
+  <style>
+    .hives {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      min-height: 100vh;
+      color: #2b1c05;
+
+      & .hives-comb { display: flex; flex-direction: column; padding: 38px 36px 24px 46px; background: #ffc62b; }
+      & h1 { margin: 0; font-size: 42px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+      & .hives-comb p { margin: 8px 0 0; font-size: 19px; }
+      & .hives-comb svg { flex: 1; width: 100%; min-height: 320px; overflow: visible; }
+      & [data-hive] { cursor: pointer; outline: 0; }
+      & [data-hive] .hives-wall { fill: #ffe08a; stroke: #2b1c05; stroke-width: 3; }
+      & [data-hive] text { font: 600 19px Bitter, Georgia, serif; fill: #2b1c05; text-anchor: middle; pointer-events: none; }
+      & [data-hive] .hives-kilo { font-size: 15px; font-weight: 400; }
+      & [data-hive]:hover .hives-wall, & [data-hive]:focus-visible .hives-wall { stroke-width: 6; }
+      & [data-hive].is-picked .hives-wall { stroke-width: 7; }
+      & .hives-honey { fill: #e8930c; animation: hives-slosh 5s infinite linear; }
+      & .hives-flag { fill: #c92a2a; stroke: #fff; stroke-width: 2; }
+
+      & .hives-detail { padding: 42px 50px 30px 46px; display: flex; flex-direction: column; }
+      & h2 { margin: 0; font-size: 34px; }
+      & .hives-note { margin: 8px 0 26px; font-size: 19px; line-height: 1.45; min-height: 55px; }
+      & .hives-note.is-warning::before { content: "!"; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 9px; border-radius: 50%; background: #c92a2a; color: #fff; font-size: 16px; font-weight: 800; }
+      & dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin: 0 0 30px; }
+      & dt { font-size: 16px; }
+      & dd { margin: 3px 0 0; font-size: 29px; font-weight: 600; }
+      & h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+      & .hives-chart { position: relative; flex: 1; min-height: 270px; }
+      & .hives-chart svg { width: 100%; height: 100%; position: absolute; inset: 0; overflow: visible; touch-action: pan-y; }
+      & .hives-chart text { font: 14px Bitter, Georgia, serif; fill: #6b5a38; }
+      & .hives-tip { position: absolute; padding: 7px 11px; border-radius: 6px; background: #2b1c05; color: #fff; font-size: 15px; white-space: nowrap; pointer-events: none; transform: translate(-50%, -150%); opacity: 0; }
+      @media (max-width: 900px) { grid-template-columns: 1fr; & .hives-comb { padding: 24px 18px; } & .hives-detail { padding: 26px 20px; } & h1 { font-size: 32px; } & dd { font-size: 23px; } }
+    }
+    @keyframes hives-slosh { to { transform: translateX(-60px); } }
+    @media (prefers-reduced-motion: reduce) { .hives .hives-honey { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="hives">
+    <section class="hives-comb"><h1>Hill Farm hives</h1><p data-sum></p><svg viewBox="-20 -10 600 500" role="group" aria-label="Hives"></svg></section>
+    <section class="hives-detail" aria-live="polite">
+      <h2></h2><p class="hives-note"></p>
+      <dl><div><dt>Weight</dt><dd data-weight></dd></div><div><dt>Brood nest</dt><dd data-temp></dd></div><div><dt>Trips today</dt><dd data-trips></dd></div></dl>
+      <h3>Weight over 14 days, in kilos</h3>
+      <div class="hives-chart"><svg></svg><div class="hives-tip"></div></div>
+    </section>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.hives').forEach((board) => {
+        // name, first weight, daily gain, brood temperature, trips, note, warning
+        const hives = [
+          ['Agnes', 28, 0.9, 34.8, 6200, 'Building fast. Give her a new box this week.'], ['Beatrix', 31, 0.4, 35.1, 5100, 'Calm and steady. Nothing to do here.'],
+          ['Clover', 24, 0.7, 34.6, 4700, 'Good spring growth on the south side.'], ['Dolly', 36, 0.3, 35, 6800, 'Nearly full. Plan the harvest.'],
+          ['Edith', 27, -0.6, 32.1, 1900, 'Losing weight and too cool inside. Check for a missing queen.', true], ['Flora', 33, 0.6, 35.2, 5900, 'Strong colony with plenty of stores.'],
+          ['Greta', 21, 0.8, 34.7, 3800, 'New this year and catching up.'], ['Hazel', 38, 0.35, 34.9, 7100, 'The heaviest hive on the farm.'],
+          ['Iris', 26, 0.5, 34.5, 4400, 'Close to the lime trees, which flower next.'], ['Juno', 30, -0.15, 36.4, 7900, 'Warm and restless. She may be about to swarm.', true],
+          ['Kitty', 23, 0.65, 34.8, 4100, 'Doing well after the late start.'],
+        ].map(([name, start, gain, temp, trips, note, warning], n) => ({
+          name, temp, trips, note, warning, days: Array.from({ length: 14 }, (_, i) => start + gain * i + Math.sin(i * 1.7 + n * 2) * 0.45),
+        }));
+        const comb = board.querySelector('.hives-comb svg'), chart = board.querySelector('.hives-chart svg'), tip = board.querySelector('.hives-tip');
+        const $ = (q) => board.querySelector(q);
+        const kilo = (v) => `${v.toFixed(1)} kg`;
+        const full = 48, size = 78, points = 'M0-78 67.500-39V39L0 78-67.500 39V-39z';
+        let picked = null;
+
+        comb.innerHTML = `<clipPath id="hives-cell"><path d="${points}"/></clipPath>${hives.map((hive, i) => {
+          // Rows of 4, 3, 4 cells, with the short row pushed in by half a cell.
+          const row = i < 4 ? 0 : i < 7 ? 1 : 2, col = [i, i - 4, i - 7][row];
+          const now = hive.days.at(-1), level = size - (now / full) * size * 2;
+          return `<g data-hive="${i}" tabindex="0" role="button" aria-label="${hive.name}, ${kilo(now)}" transform="translate(${70 + col * 140 + (row === 1 ? 70 : 0)} ${88 + row * 158})">
+            <path class="hives-wall" d="${points}"/><g clip-path="url(#hives-cell)"><path class="hives-honey" style="animation-delay:${-i}s" d="M-75 ${level}${'q15-7 30 0t30 0'.repeat(4)}V90H-75z"/></g><path d="${points}" fill="none" class="hives-wall" style="fill:none"/>
+            <text y="2">${hive.name}</text><text class="hives-kilo" y="25">${kilo(now)}</text>${hive.warning ? '<circle class="hives-flag" cx="0" cy="-44" r="13"/><text y="-38" style="fill:#fff;font-size:17px">!</text>' : ''}</g>`;
+        }).join('')}`;
+        $('[data-sum]').textContent = `${hives.length} hives holding ${Math.round(hives.reduce((n, h) => n + h.days.at(-1), 0))} kg. ${hives.filter((h) => h.warning).length} need a visit.`;
+
+        const day = (i) => new Date(Date.now() - (13 - i) * 864e5).toLocaleDateString('en', { day: 'numeric', month: 'short' });
+        let place = null;
+        function draw() {
+          const { days } = picked, { width: w, height: h } = chart.getBoundingClientRect();
+          const low = Math.floor(Math.min(...days) - 1), high = Math.ceil(Math.max(...days) + 1);
+          const x = (i) => 34 + (i / 13) * (w - 50), y = (v) => h - 34 - ((v - low) / (high - low)) * (h - 50);
+          const step = high - low > 9 ? 4 : 2, lines = [];
+          for (let v = Math.ceil(low / step) * step; v <= high; v += step) lines.push(`<path d="M34 ${y(v)}H${w}" stroke="#eadfc6"/><text x="0" y="${y(v) + 5}">${v}</text>`);
+          const line = days.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${y(v)}`).join('');
+          chart.innerHTML = `${lines.join('')}${[0, 6, 13].map((i) => `<text x="${x(i)}" y="${h - 6}" text-anchor="${i === 0 ? 'start' : i === 13 ? 'end' : 'middle'}">${i === 13 ? 'Today' : day(i)}</text>`).join('')}
+            <path d="${line}V${h - 34}H34z" fill="#ffc62b" opacity=".28"/><path d="${line}" fill="none" stroke="#c97a00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle data-dot r="6" fill="#c97a00" stroke="#fff" stroke-width="2" cx="${x(13)}" cy="${y(days[13])}"/>`;
+          place = { x, y, w };
+        }
+        function pick(i) {
+          picked = hives[i];
+          comb.querySelectorAll('[data-hive]').forEach((g) => { g.classList.toggle('is-picked', g.dataset.hive === String(i)); g.setAttribute('aria-pressed', g.dataset.hive === String(i)); });
+          comb.append(comb.querySelector('.is-picked')); // keep the thick outline on top
+          $('h2').textContent = picked.name;
+          $('.hives-note').textContent = picked.note;
+          $('.hives-note').classList.toggle('is-warning', Boolean(picked.warning));
+          $('[data-weight]').textContent = kilo(picked.days.at(-1));
+          $('[data-temp]').textContent = `${picked.temp.toFixed(1)}°C`;
+          $('[data-trips]').textContent = picked.trips.toLocaleString('en');
+          draw();
+        }
+
+        comb.addEventListener('click', (e) => { const g = e.target.closest('[data-hive]'); if (g) pick(Number(g.dataset.hive)); });
+        comb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); const g = e.target; pick(Number(g.dataset.hive)); g.focus(); } });
+        chart.addEventListener('pointermove', (e) => {
+          const at = e.clientX - chart.getBoundingClientRect().left;
+          const i = Math.max(0, Math.min(13, Math.round(((at - 34) / (place.w - 50)) * 13))), v = picked.days[i];
+          const dot = chart.querySelector('[data-dot]');
+          dot.setAttribute('cx', place.x(i)); dot.setAttribute('cy', place.y(v));
+          tip.textContent = `${i === 13 ? 'Today' : day(i)}, ${kilo(v)}`;
+          tip.style.cssText = `opacity:1;left:${Math.max(60, Math.min(place.w - 60, place.x(i)))}px;top:${place.y(v)}px`;
+        });
+        chart.addEventListener('pointerleave', () => { tip.style.opacity = 0; draw(); });
+        pick(7);
+        new ResizeObserver(draw).observe(chart);
+      });
+    }
+  </script>
+</body>
+</html>

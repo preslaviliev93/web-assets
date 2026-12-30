@@ -39,8 +39,10 @@ function snippet(slug) {
 
 const repo = 'https://github.com/preslaviliev93/web-assets';
 const site = 'https://preslaviliev93.github.io/web-assets/';
-const grid = (items, prefix, columns = 3) => {
-  const cell = (c) => `    <td width="${Math.floor(100 / columns)}%" valign="top"><a href="${prefix(c)}"><img src="${prefix(c)}/${image(c)}" alt="${c.name}"></a><br><b><a href="${prefix(c)}">${c.name}</a></b><br>${c.blurb}</td>`;
+// The main README shows every component at once, so only the light animations play there.
+const light = (item) => (image(item) === 'preview.webp' && fs.statSync(at(item.slug, 'preview.webp')).size < 350e3 ? 'preview.webp' : 'preview.png');
+const grid = (items, prefix, columns = 3, pick = image) => {
+  const cell = (c) => `    <td width="${Math.floor(100 / columns)}%" valign="top"><a href="${prefix(c)}"><img src="${prefix(c)}/${pick(c)}" alt="${c.name}"></a><br><b><a href="${prefix(c)}">${c.name}</a></b><br>${c.blurb}</td>`;
   const rows = [];
   for (let i = 0; i < items.length; i += columns) rows.push(`  <tr>\n${items.slice(i, i + columns).map(cell).join('\n')}\n  </tr>`);
   return `<table>\n${rows.join('\n')}\n</table>`;
@@ -87,7 +89,7 @@ ${grid(items, (c) => c.slug.split('/')[1], 2)}
 
 const list = Object.entries(groups).map(([id, [title, line]]) => {
   const items = catalog.filter((c) => c.slug.startsWith(`${id}/`));
-  return `## [${title}](${id})\n\n${line}\n\n${grid(items, (c) => c.slug)}`;
+  return `## [${title}](${id})\n\n${line}\n\n${grid(items, (c) => c.slug, 3, light)}`;
 }).join('\n\n');
 const jump = Object.entries(groups).map(([id, [title]]) => `[${title}](#${id})`).join(' | ');
 
@@ -152,11 +154,11 @@ for (const id of Object.keys(groups)) {
   const width = 1200;
   await shoot(`<div style="display:grid;grid-template-columns:repeat(${columns},1fr)">${shown.map(tile).join('')}</div>`, `${id}/preview.png`, width, Math.round((shown.length / columns) * (width / columns / 1.6)));
 }
-const pick = ['animated/foil-card', 'dashboards/bike-share', 'fields/rotary-dial', 'templates/tin-bar', 'buttons/star-burst',
-  'forms/shy-owl', 'templates/desktop-portfolio', 'animated/tablecloth', 'components/cookie-bites', 'tables/departures',
-  'dashboards/server-rack', 'components/record-player', 'templates/desk-timer', 'forms/live-card', 'animated/silk-shader',
-  'fields/folder-drop', 'components/loaders', 'dashboards/smart-home', 'buttons/ticket-tear', 'forms/postcard',
-  'components/toaster', 'tables/plan-picker', 'animated/pull-lamp', 'forms/boarding-pass', 'buttons/keycap'];
+const pick = ['animated/koi-pond', 'forms/pizza-order', 'fields/rotary-dial', 'templates/record-fair', 'buttons/star-burst',
+  'forms/shy-owl', 'templates/desktop-portfolio', 'animated/kaleidoscope', 'components/slide-viewer', 'tables/departures',
+  'dashboards/beehives', 'components/record-player', 'templates/eclipse', 'forms/live-card', 'animated/folding-map',
+  'fields/paint-fan', 'components/toy-piano', 'dashboards/metro', 'forms/growing-password', 'templates/vending-links',
+  'components/toaster', 'tables/league', 'animated/pull-lamp', 'components/photo-wall', 'buttons/keycap'];
 const wall = pick.map((slug) => catalog.find((c) => c.slug === slug));
 await shoot(`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:1560px;transform:translate(-140px,-150px) rotate(-8deg)">${wall.map(tile).join('')}</div>`, 'cover.png', 1280, 640);
 

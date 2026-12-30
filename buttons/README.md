@@ -19,6 +19,26 @@ Things worth pressing.
     <td width="50%" valign="top"><a href="download"><img src="download/preview.webp" alt="Download button"></a><br><b><a href="download">Download button</a></b><br>Shrinks to a progress bar while the file arrives, then opens out into the finished state.</td>
     <td width="50%" valign="top"><a href="star-burst"><img src="star-burst/preview.webp" alt="Star burst"></a><br><b><a href="star-burst">Star burst</a></b><br>A star toggle with a spin, a burst of confetti and a counter that rolls to the next number.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="zipper"><img src="zipper/preview.webp" alt="Zipper button"></a><br><b><a href="zipper">Zipper button</a></b><br>The fabric unzips from left to right and shows what is underneath. Click again to close it.</td>
+    <td width="50%" valign="top"><a href="wax-seal"><img src="wax-seal/preview.webp" alt="Wax seal"></a><br><b><a href="wax-seal">Wax seal</a></b><br>Click to sign. A brass stamp comes down and leaves your initial in red wax.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="rocker-switch"><img src="rocker-switch/preview.webp" alt="Rocker switch"></a><br><b><a href="rocker-switch">Rocker switch</a></b><br>A chunky power switch that really tips. The glow behind it changes with the state.</td>
+    <td width="50%" valign="top"><a href="bubble-wrap"><img src="bubble-wrap/preview.webp" alt="Bubble wrap"></a><br><b><a href="bubble-wrap">Bubble wrap</a></b><br>A sheet of buttons nobody can leave alone. Hold and drag to pop a whole row.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="coin-slide"><img src="coin-slide/preview.webp" alt="Slide to pay"></a><br><b><a href="coin-slide">Slide to pay</a></b><br>Roll the coin into the slot to confirm. Let go too early and it rolls back.</td>
+    <td width="50%" valign="top"><a href="open-door"><img src="open-door/preview.webp" alt="Open door"></a><br><b><a href="open-door">Open door</a></b><br>The door swings open on hover and warm light falls onto the step. CSS only.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="match-strike"><img src="match-strike/preview.webp" alt="Strike a match"></a><br><b><a href="match-strike">Strike a match</a></b><br>Click to drag a match along the box until it catches. Click again to blow it out.</td>
+    <td width="50%" valign="top"><a href="share-fan"><img src="share-fan/preview.webp" alt="Share fan"></a><br><b><a href="share-fan">Share fan</a></b><br>One button opens into a hand of choices, dealt out like cards along an arc.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="copy-sheet"><img src="copy-sheet/preview.webp" alt="Copy button"></a><br><b><a href="copy-sheet">Copy button</a></b><br>A second sheet slides out from behind the first when the text lands on the clipboard.</td>
+    <td width="50%" valign="top"><a href="spring-launcher"><img src="spring-launcher/preview.webp" alt="Spring launcher"></a><br><b><a href="spring-launcher">Spring launcher</a></b><br>Pull the plunger down and let go. A strong enough pull rings the bell.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)
