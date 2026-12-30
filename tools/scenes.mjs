@@ -752,8 +752,8 @@ export const scenes = {
   },
   'animated/zen-garden': {
     fps: 16, quality: 55, noPointer: true,
-    pose: async (a) => { await a.to(120, 470, 30); await a.down(); for (let i = 0; i <= 40; i++) { const t = i / 40; await a.to(120 + t * 420, 440 + Math.sin(t * 9) * 80, 16); } await a.to(620, 220, 300); await a.to(850, 160, 300); },
-    act: async (a) => { await a.wait(200); await a.to(120, 470, 200); await a.down(); for (let i = 0; i <= 30; i++) { const t = i / 30; await a.to(120 + t * 420, 440 + Math.sin(t * 9) * 80, 60); } await a.to(600, 200, 500); await a.to(860, 130, 500); await a.up(); await a.wait(400); await a.click('.sand button'); await a.wait(1400); },
+    pose: async (a) => { await a.to(120, 440, 30); await a.down(); for (let i = 0; i <= 40; i++) { const t = i / 40; await a.to(120 + t * 420, 440 + Math.sin(t * 9) * 80, 16); } await a.to(620, 220, 300); await a.to(850, 160, 300); },
+    act: async (a) => { await a.wait(200); await a.to(120, 440, 200); await a.down(); for (let i = 0; i <= 30; i++) { const t = i / 30; await a.to(120 + t * 420, 440 + Math.sin(t * 9) * 80, 60); } await a.to(600, 200, 500); await a.to(860, 130, 500); await a.up(); await a.wait(400); await a.click('.sand button'); await a.wait(1400); },
   },
   'animated/windmill-hill': {
     fps: 11, quality: 28,

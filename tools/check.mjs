@@ -12,6 +12,8 @@ const filters = (process.argv[2] ?? '').split(',');
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8')).filter((c) => filters.some((f) => c.slug.startsWith(f)));
 const browser = await chromium.launch({ channel: 'chrome' });
 const text = (page, selector) => page.locator(selector).first().textContent();
+// Waits until an element shows this text, so a slow first frame does not fail the check.
+const shows = (page, selector, wanted) => page.waitForFunction(([s, w]) => document.querySelector(s)?.textContent === w, [selector, wanted]).then(() => true);
 const has = (page, selector) => page.locator(selector).count().then((n) => n > 0);
 
 const checks = {
@@ -25,7 +27,7 @@ const checks = {
   'buttons/paper-plane': async (p) => { await p.click('.plane'); await p.waitForFunction(() => document.querySelector('.plane-label').textContent === 'Sent'); return true; },
   'buttons/ticket-tear': async (p) => { await p.click('.ticket'); return (await text(p, '.ticket-main')) === 'See you Friday'; },
   'buttons/download': async (p) => { await p.click('.download'); await p.waitForSelector('.download.is-done', { timeout: 9000 }); return true; },
-  'buttons/star-burst': async (p) => { await p.click('.star'); await p.waitForTimeout(700); return (await text(p, '.star-count')) === '1,000'; },
+  'buttons/star-burst': async (p) => { await p.click('.star'); return shows(p, '.star-count', '1,000'); },
   'fields/code-reels': async (p) => {
     await p.fill('.code input', '111111'); const wrong = await has(p, '.code.is-wrong');
     await p.fill('.code input', '246810'); return wrong && has(p, '.code.is-right');
@@ -35,7 +37,7 @@ const checks = {
     await p.fill('.lock input', 'password1'); const weak = await has(p, '.lock[data-level="1"]');
     await p.fill('.lock input', 'marble otter 41 Kite'); return weak && has(p, '.lock[data-level="4"]');
   },
-  'fields/elastic-slider': async (p) => { await p.locator('.elastic input').fill('25'); await p.waitForTimeout(100); return (await text(p, '.elastic output')) === '25'; },
+  'fields/elastic-slider': async (p) => { await p.locator('.elastic input').fill('25'); return shows(p, '.elastic output', '25'); },
   'fields/rotary-dial': async (p) => { await p.focus('.rotary'); await p.keyboard.type('10'); await p.waitForTimeout(2600); return (await p.inputValue('[name="phone"]')) === '10'; },
   'fields/folder-drop': async (p) => { await p.setInputFiles('.folder input', { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('a') }); await p.waitForTimeout(3500); return (await text(p, '.folder li small')) === 'Saved'; },
   'forms/live-card': async (p) => {
@@ -224,7 +226,7 @@ const checks = {
   'buttons/trapdoor-delete': async (p) => { const b = '.trapdoor button'; await p.click(b); const a = await text(p, '.trapdoor [data-word]'); await p.click(b); const back = await text(p, '.trapdoor p'); await p.evaluate(() => { window.gone = 0; document.addEventListener('gone', () => { window.gone++; }); }); await p.click(b); await p.waitForTimeout(4900); return a === 'Undo' && back === 'Pulled it back up' && (await p.evaluate(() => window.gone)) === 1; },
   'buttons/volcano-hold': async (p) => { await p.evaluate(() => { window.boom = 0; document.addEventListener('launch', () => { window.boom++; }); }); await p.hover('.volcano'); await p.mouse.down(); await p.waitForTimeout(400); await p.mouse.up(); await p.waitForTimeout(900); const early = await p.evaluate(() => window.boom); await p.focus('.volcano'); await p.keyboard.down(' '); await p.waitForFunction(() => window.boom === 1, null, { timeout: 6000 }); await p.keyboard.up(' '); return early === 0 && (await text(p, '.volcano [data-word]')) === 'Boom'; },
   'buttons/rocket-top': async (p) => { const hidden = !(await p.isVisible('.rocket')); await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(500); await p.click('.rocket'); await p.waitForFunction(() => document.scrollingElement.scrollTop === 0, null, { timeout: 6000 }); await p.waitForTimeout(400); return hidden && !(await p.isVisible('.rocket')); },
-  'fields/eye-chart': async (p) => { const size = () => p.locator('.eyechart output').evaluate((e) => getComputedStyle(e).fontSize); await p.click('.eyechart label >> nth=0'); await p.waitForTimeout(400); const a = await size(); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(400); return a === '34px' && (await size()) === '28px'; },
+  'fields/eye-chart': async (p) => { const grows = (size) => p.waitForFunction((s) => getComputedStyle(document.querySelector('.eyechart output')).fontSize === s, size, { timeout: 5000 }); await p.click('.eyechart label >> nth=0'); await grows('34px'); await p.keyboard.press('ArrowDown'); await grows('28px'); return true; },
   'fields/sock-drawers': async (p) => { const v = () => p.evaluate(() => document.querySelector('.drawers :checked').value); const a = await v(); await p.click('.drawers label >> nth=3'); const b = await v(); await p.keyboard.press('ArrowUp'); return a === 'sport' && b === 'none' && (await v()) === 'wool'; },
   'forms/lost-cat': async (p) => { await p.fill('.lostcat [name="cat"]', 'Susan'); await p.check('.lostcat [value="sleepy"]', { force: true }); const name = await text(p, '.lostcat-poster b'); await p.fill('.lostcat [name="phone"]', ''); await p.click('.lostcat button'); const stopped = !(await has(p, '.lostcat.is-up')); await p.fill('.lostcat [name="phone"]', '123'); await p.click('.lostcat button'); return name === 'Susan' && stopped && (await has(p, '.lostcat.is-up')) && (await text(p, '.lostcat-tabs i')) === '123'; },
   'forms/worry-shredder': async (p) => { await p.evaluate(() => { window.done = 0; document.addEventListener('shredded', () => { window.done++; }); }); await p.fill('.shred textarea', 'taxes'); await p.click('.shred button'); await p.waitForTimeout(400); const strips = await p.locator('.shred-strip').count(); await p.waitForFunction(() => window.done === 1, null, { timeout: 8000 }); await p.waitForTimeout(100); return strips === 20 && (await p.inputValue('.shred textarea')) === '' && (await p.locator('.shred-strip').count()) === 0; },
@@ -247,15 +249,15 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     page.setDefaultTimeout(6000);
     page.on('pageerror', (e) => problems.push(`script error: ${e.message}`));
     page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
-    await page.goto(url);
     try {
+      await page.goto(url);
       const check = checks[item.slug];
       if (check && !(await check(page))) problems.push('the interaction did not give the expected result');
     } catch (e) { problems.push(e.message.split('\n')[0]); }
     await page.setViewportSize({ width: 390, height: 780 });
-    await page.goto(url);
+    const loaded = await page.goto(url).then(() => true, (e) => { problems.push(`phone: ${e.message.split('\n')[0]}`); });
     await page.waitForTimeout(400);
-    const extra = await page.evaluate(() => {
+    const extra = !loaded ? {} : await page.evaluate(() => {
       const hidden = [document.body, document.documentElement].some((el) => getComputedStyle(el).overflowX === 'hidden');
       const cut = [...document.querySelectorAll('button, input, a, h1, h2, output')].filter((el) => {
         const box = el.getBoundingClientRect();
