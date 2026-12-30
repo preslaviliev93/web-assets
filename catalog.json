@@ -1,0 +1,413 @@
+[
+  {
+    "slug": "buttons/keycap",
+    "name": "Keycap button",
+    "blurb": "A mechanical keyboard key that travels when you press it, by mouse or by the real key.",
+    "tip": "Change `--cap` and `--legend` to recolour a key. Add `data-key=\"s\"` to link it to a physical key.",
+    "width": 720,
+    "height": 450,
+    "js": true
+  },
+  {
+    "slug": "buttons/hold-to-delete",
+    "name": "Hold to delete",
+    "blurb": "A destructive button that needs a steady press. Let go early and nothing happens.",
+    "tip": "Set `--hold` to change how long the press takes. Listen for the `confirm` event on the button.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/paper-plane",
+    "name": "Paper plane send",
+    "blurb": "The button folds itself into a paper plane and flies away, then lands as a confirmation.",
+    "tip": "Swap the two label strings in the markup. The animation takes 1.7 seconds in total.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/ink-fill",
+    "name": "Ink fill",
+    "blurb": "Ink spreads from the exact spot where the pointer enters and drains toward where it leaves.",
+    "tip": "Set `--ink` for the fill colour and `--paper` for the text on top of it.",
+    "width": 720,
+    "height": 450,
+    "js": true
+  },
+  {
+    "slug": "buttons/ticket-tear",
+    "name": "Ticket tear",
+    "blurb": "A paper ticket whose stub rips off along the perforation when you buy.",
+    "tip": "Change `--paper` and `--print` for other events. `data-done` is the text shown after the tear.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/magnetic",
+    "name": "Magnetic button",
+    "blurb": "Leans toward the pointer on a spring, and the iron filings around it follow the field.",
+    "tip": "`reach` is how close the pointer must be, `pull` is how far the button follows. Remove the canvas if you only want the button.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "buttons/download",
+    "name": "Download button",
+    "blurb": "Shrinks to a progress bar while the file arrives, then opens out into the finished state.",
+    "tip": "Replace the fake timer in `start()` with your real progress and call `setProgress(0 to 1)`.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "buttons/star-burst",
+    "name": "Star burst",
+    "blurb": "A star toggle with a spin, a burst of confetti and a counter that rolls to the next number.",
+    "tip": "Read the state from `aria-pressed`. Set the starting number in `data-count`.",
+    "width": 560,
+    "height": 350,
+    "js": true
+  },
+  {
+    "slug": "fields/code-reels",
+    "name": "One-time code reels",
+    "blurb": "A six-digit code input where every digit rolls into place like a combination lock.",
+    "tip": "It is one real input, so paste and SMS autofill work. The demo code is 246810. Replace the check in `verify()` with your server call.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/notched-label",
+    "name": "Notched label inputs",
+    "blurb": "Labels slide up into the border when you type. Validation messages included, no JavaScript.",
+    "tip": "CSS only. Keep `placeholder=\" \"` on the input, because the label position depends on it.",
+    "width": 800,
+    "height": 500,
+    "js": false
+  },
+  {
+    "slug": "fields/password-lock",
+    "name": "Password lock",
+    "blurb": "A padlock that closes as the password gets stronger, with an honest estimate of how long it would last.",
+    "tip": "The estimate assumes ten billion guesses per second. It is a guide for people, not a security check. Always validate on the server as well.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/elastic-slider",
+    "name": "Elastic slider",
+    "blurb": "A range slider made of string. Pull the thumb up or down and it twangs back.",
+    "tip": "It wraps a native `<input type=\"range\">`, so forms, keyboard and screen readers work as usual.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/sky-toggle",
+    "name": "Day and night toggle",
+    "blurb": "A theme switch where the sun rolls into a cratered moon and the clouds give way to stars. No JavaScript.",
+    "tip": "It is a checkbox. Use `:root:has(.sky input:checked)` to switch your page theme with CSS alone.",
+    "width": 800,
+    "height": 500,
+    "js": false
+  },
+  {
+    "slug": "fields/rotary-dial",
+    "name": "Rotary phone input",
+    "blurb": "Enter a phone number the slow way. Drag a finger hole to the stop, let go, and it winds back.",
+    "tip": "Dragging, clicking a hole and typing digits all work. Read the number from the hidden input named `phone`.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "fields/folder-drop",
+    "name": "Folder drop zone",
+    "blurb": "A file field shaped like a folder. It opens when you drag something over it and swallows the files.",
+    "tip": "`upload(file, onProgress)` is a stand-in. Swap it for your own request. Files never leave the page in the demo.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "forms/live-card",
+    "name": "Live card payment",
+    "blurb": "The card fills in as you type, detects the brand and flips over for the security code.",
+    "tip": "This is only the interface. Never send raw card numbers to your own server. Hand them to a payment provider such as Stripe or Adyen.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "forms/boarding-pass",
+    "name": "Boarding pass sign-up",
+    "blurb": "An event registration that prints itself onto a boarding pass while you fill it in.",
+    "tip": "Every `<b data-from=\"field\">` on the pass mirrors the field with that name. The bars are generated from the text and are decorative.",
+    "width": 1024,
+    "height": 640,
+    "js": true,
+    "font": "Barlow Condensed"
+  },
+  {
+    "slug": "forms/one-question",
+    "name": "One question at a time",
+    "blurb": "A full-page multi-step form. Enter moves on, the up arrow goes back, and the page changes colour with each answer.",
+    "tip": "Add or remove `<fieldset>` blocks and the steps update on their own. Answers arrive as a normal `FormData` object.",
+    "width": 1024,
+    "height": 640,
+    "js": true,
+    "font": "Bricolage Grotesque"
+  },
+  {
+    "slug": "forms/shy-owl",
+    "name": "Shy owl login",
+    "blurb": "The owl reads along as you type your email, hides behind its wings for the password, and peeks if you reveal it.",
+    "tip": "The owl is inline SVG. Recolour it with `--feathers`, `--belly` and `--beak`.",
+    "width": 1088,
+    "height": 680,
+    "js": true
+  },
+  {
+    "slug": "forms/postcard",
+    "name": "Postcard contact form",
+    "blurb": "Write on the back of a postcard. Sending it stamps a postmark and slides it into the post.",
+    "tip": "Listen for `submit` as on any form. The postmark uses the visitor's own date.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Caveat, Alegreya Sans"
+  },
+  {
+    "slug": "tables/stock-table",
+    "name": "Data table",
+    "blurb": "Search, sort, select, bulk actions and paging in one small script. Shown here as a plant nursery's stock list.",
+    "tip": "Edit `columns` and `rows`. Each column can bring its own `render` function, and sorting follows the raw value.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Figtree"
+  },
+  {
+    "slug": "tables/departures",
+    "name": "Split-flap departures",
+    "blurb": "A railway departure board whose letters flip through the alphabet to reach the next one.",
+    "tip": "Call `board.update(rows)` with your own data. Only the characters that changed will flip.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Oswald"
+  },
+  {
+    "slug": "tables/plan-picker",
+    "name": "Plan comparison",
+    "blurb": "A pricing table where the whole column lifts when you choose it. The monthly and yearly prices roll over.",
+    "tip": "Column highlighting is CSS `:has()`. The script only changes the prices.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Gabarito"
+  },
+  {
+    "slug": "tables/cohort-heatmap",
+    "name": "Cohort heatmap",
+    "blurb": "A retention table shaded by value. Hovering traces the row and the week and spells the number out in words.",
+    "tip": "Replace `cohorts` with your own figures. Each row is `[label, people, week 1 %, week 2 %, ...]`.",
+    "width": 1120,
+    "height": 700,
+    "js": true,
+    "font": "Instrument Sans"
+  },
+  {
+    "slug": "dashboards/bike-share",
+    "name": "Bike share dashboard",
+    "blurb": "A city bike network at a glance: rides over time, stations that need a van, and the busiest hours. Light and dark.",
+    "tip": "Follows the system theme. Set `data-theme=\"dark\"` or `\"light\"` on `<html>` to force one. All figures come from `makeRides()` and `stations`.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Hanken Grotesk"
+  },
+  {
+    "slug": "dashboards/server-rack",
+    "name": "Server rack monitor",
+    "blurb": "A rack you can click through. Lights blink with the load, charts stream live, and one machine is running hot.",
+    "tip": "Push real readings into `server.cpu` and `server.net` in place of the random walk inside `tick()`.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Saira, Saira Condensed"
+  },
+  {
+    "slug": "dashboards/smart-home",
+    "name": "Smart home floor plan",
+    "blurb": "Control a flat from its floor plan. Tap a room to light it, turn the dial for heat, and watch the power use react.",
+    "tip": "Rooms are SVG paths with a `data-room` name. Redraw them to match your own home.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Outfit"
+  },
+  {
+    "slug": "templates/desktop-portfolio",
+    "name": "Desktop portfolio",
+    "blurb": "A portfolio that behaves like a small computer. Drag the windows, open the artwork, and doodle in the paint app.",
+    "tip": "Every `<section class=\"win\" id=\"...\">` is a window. Any button with `data-open=\"id\"` opens it. Swap the three SVGs for your own work.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Pixelify Sans, Work Sans"
+  },
+  {
+    "slug": "templates/desk-timer",
+    "name": "Product landing page",
+    "blurb": "A one-product shop page where the hero is the product. Turn the dial and the timer really runs.",
+    "tip": "The accent follows `--wedge`, and the three colour buttons just change that variable and `--page`.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Familjen Grotesk"
+  },
+  {
+    "slug": "templates/tin-bar",
+    "name": "Restaurant page",
+    "blurb": "A tinned fish bar whose menu is a shelf of tins. Tap one to peel it open and read what's inside.",
+    "tip": "The tins are plain HTML and CSS. Edit the `tins` array to change names, colours, prices and descriptions.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Bowlby One, Karla"
+  },
+  {
+    "slug": "templates/lights-out-404",
+    "name": "Lights out 404",
+    "blurb": "A not-found page in a dark room. The pointer is a torch, and something in there is watching it.",
+    "tip": "Everything is one SVG and a mask. Change the links in `.dark-help` to point at your own pages.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Chivo"
+  },
+  {
+    "slug": "animated/pull-lamp",
+    "name": "Pull-cord lamp",
+    "blurb": "Tug the cord and it swings, clicks and lights the room. The rope is a small physics simulation.",
+    "tip": "The lamp sends a `toggle` event with `detail.on`, so you can use it as a theme switch.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/foil-card",
+    "name": "Holographic foil card",
+    "blurb": "A collectible card that tilts under the pointer while the foil shifts colour and the art moves in layers.",
+    "tip": "Change `--foil` for the strength of the effect. The art is one inline SVG with three depth layers.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/scatter-text",
+    "name": "Scatter text",
+    "blurb": "Words made of thousands of dots that dodge the pointer and flow into the next word when you click.",
+    "tip": "Put your words in `data-words`, separated by commas. Raise `spacing` if you need fewer particles.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/tablecloth",
+    "name": "Tablecloth physics",
+    "blurb": "A gingham cloth on a washing line. Grab it, fling it, and let the wind settle it.",
+    "tip": "Change `colors` for a different pattern and `wind` for the weather. The cloth resizes with its canvas.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/silk-shader",
+    "name": "Silk shader background",
+    "blurb": "Slow folds of coloured silk behind your content, drawn on the GPU. The pointer pushes the fabric.",
+    "tip": "Pick three colours in `data-colors`. Anything you place inside `.silk` sits on top.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/flip-clock",
+    "name": "Flip clock",
+    "blurb": "Hinged cards that fall one over the other. Works as a clock or as a countdown to a date.",
+    "tip": "Leave `data-until` off for a clock, or set it to a date such as `2027-06-01T09:00` for a countdown.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "animated/postcard-deck",
+    "name": "Throwable card deck",
+    "blurb": "Flick the top card away with real momentum and it slides back under the pile.",
+    "tip": "Each `<article>` is a card and can hold anything. The deck sends a `next` event after every throw.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "components/fruit-dock",
+    "name": "Magnifying dock",
+    "blurb": "Icons swell as the pointer passes, pushing their neighbours aside, and hop when you open one.",
+    "tip": "`reach` sets how many neighbours react and `grow` how large they get. Icons can be any SVG, image or emoji.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "components/toaster",
+    "name": "Toast notifications from a toaster",
+    "blurb": "Notifications that pop out of an actual toaster, stack up, and slide away on their own.",
+    "tip": "Call `toaster.pop('Text', 'butter')` from anywhere. The tones are `butter`, `jam` and `burnt`.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "components/loaders",
+    "name": "Nine small loaders",
+    "blurb": "Loading indicators that each tell a tiny story: a kettle, a snail, a bouncing ball, a bookworm and more. CSS only.",
+    "tip": "Copy only the loader you need. Each one is a single class name and scales with `font-size`.",
+    "width": 960,
+    "height": 600,
+    "js": false
+  },
+  {
+    "slug": "components/command-menu",
+    "name": "Command menu",
+    "blurb": "A Ctrl+K menu with fuzzy matching, highlighted letters and full keyboard control.",
+    "tip": "Add entries to `commands`. Each has a name, a group, an optional shortcut and a `run` function.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Albert Sans"
+  },
+  {
+    "slug": "components/record-player",
+    "name": "Record player",
+    "blurb": "A music player with a real turntable. The arm swings onto the record and tracks across it as the song plays.",
+    "tip": "The demo plays a silent clock. Put your file in `new Audio('song.mp3')` and use its `currentTime` in place of `position`.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  },
+  {
+    "slug": "components/cookie-bites",
+    "name": "Cookie consent with a cookie",
+    "blurb": "Each category you switch off takes a bite out of the cookie. Saying no is as easy as saying yes.",
+    "tip": "Read the choice from the `consent` event. Both buttons have the same size and weight on purpose, which many privacy laws expect.",
+    "width": 800,
+    "height": 500,
+    "js": true
+  }
+]

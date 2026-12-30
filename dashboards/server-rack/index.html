@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server rack monitor</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&amp;family=Saira+Condensed:wght@500;600&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .rack {
+      --page: #14303a;
+      --panel: #1c3f4b;
+      --deep: #0d232b;
+      --ink: #eef6f4;
+      --soft: #9dbcc2;
+      --amber: #ffb02e;
+      --hot: #ff7a66;
+      --rule: #2d5563;
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 34px;
+      box-sizing: border-box;
+      min-height: 100vh;
+      padding: 30px 36px;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 16px/1.4 Saira, "Segoe UI", system-ui, sans-serif;
+
+      & * { box-sizing: border-box; }
+      & h1 { margin: 0 0 16px; font-size: 25px; font-weight: 600; }
+
+      & .rack-frame { padding: 16px 26px; border-radius: 10px; background: var(--deep); box-shadow: inset 11px 0 0 -3px #35606d, inset -11px 0 0 -3px #35606d; }
+      & .rack-unit {
+        display: grid;
+        grid-template-columns: 1fr auto 74px;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        height: 70px;
+        margin-bottom: 6px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 5px;
+        background: #2a505c;
+        box-shadow: inset 0 1px 0 #ffffff24, inset 0 -3px 0 #0003;
+        color: inherit;
+        font: 600 19px/1 sans-serif;
+        font-family: "Saira Condensed", "Arial Narrow", sans-serif;
+        text-align: left;
+        cursor: pointer;
+        transition: translate .2s, background .2s;
+      }
+      & .rack-unit.is-tall { height: 108px; }
+      & .rack-unit:hover { background: #33606e; }
+      & .rack-unit[aria-pressed="true"] { translate: 15px 0; background: #dce8e6; color: #0d232b; }
+      & .rack-unit:focus-visible, & button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+      & .rack-unit small { display: block; margin-top: 5px; font-size: 15px; font-weight: 500; opacity: .75; }
+      & .rack-vents { height: 24px; background: repeating-linear-gradient(90deg, #0d232b 0 4px, #0000 4px 9px); border-radius: 2px; opacity: .75; }
+      & .rack-lights { display: grid; grid-template-columns: repeat(4, 8px); gap: 5px; }
+      & .rack-lights i { width: 8px; height: 8px; border-radius: 50%; background: #0d232b66; }
+      & .rack-lights i.is-on { background: #7df0c4; box-shadow: 0 0 6px #7df0c4; }
+      & .is-hot .rack-lights i.is-on { background: var(--hot); box-shadow: 0 0 6px var(--hot); }
+      & [aria-pressed="true"] .rack-lights i.is-on { background: #0f8f68; box-shadow: none; }
+      & .is-hot[aria-pressed="true"] .rack-lights i.is-on { background: #d13b24; }
+
+      & .rack-view { display: flex; flex-direction: column; min-width: 0; }
+      & .rack-title { display: flex; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+      & .rack-title h2 { margin: 0; font-size: 46px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+      & .rack-title span { color: var(--soft); }
+      & .rack-alert { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 12px 18px; border-radius: 8px; background: var(--hot); color: #35100a; font-weight: 500; }
+      & .rack-alert[hidden] { display: none; }
+      & .rack-alert button { margin-left: auto; padding: 7px 16px; border: 0; border-radius: 6px; background: #35100a; color: #fff; font: inherit; cursor: pointer; }
+
+      & .rack-plot { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+      & .rack-plot p { margin: 0; color: var(--soft); }
+      & .rack-plot strong { display: block; color: var(--ink); font-size: 32px; font-weight: 500; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      & canvas { width: 100%; height: 160px; display: block; }
+
+      & .rack-bottom { display: grid; grid-template-columns: 1fr 1.5fr; gap: 34px; padding-top: 18px; border-top: 1px solid var(--rule); }
+      & .rack-bottom h3 { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+      & .rack-disk { display: grid; grid-template-columns: 1fr auto; gap: 5px; margin-bottom: 13px; }
+      & .rack-disk div { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #5c4a24; overflow: hidden; }
+      & .rack-disk i { display: block; height: 100%; border-radius: 4px; background: var(--amber); }
+      & ol { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+      & li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 4px 0; color: var(--soft); }
+      & li b { color: var(--ink); font-weight: 400; }
+      & li:first-child { animation: rack-new .4s; }
+
+      @media (max-width: 1000px) { grid-template-columns: 1fr; padding: 20px; & .rack-bottom { grid-template-columns: 1fr; } }
+    }
+    @keyframes rack-new { from { opacity: 0; transform: translateY(-10px); } }
+    @media (prefers-reduced-motion: reduce) { .rack * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="rack">
+    <section>
+      <h1>Rack 4, basement room</h1>
+      <div class="rack-frame"></div>
+    </section>
+    <section class="rack-view">
+      <div class="rack-title"><h2></h2><span></span></div>
+      <p class="rack-alert" role="alert"><span></span><button>Spin up the fans</button></p>
+      <div class="rack-plot"><p>Processor<strong data-now="cpu"></strong>last 60 seconds</p><canvas data-plot="cpu"></canvas></div>
+      <div class="rack-plot"><p>Network<strong data-now="net"></strong>last 60 seconds</p><canvas data-plot="net"></canvas></div>
+      <div class="rack-bottom">
+        <div><h3>Disks</h3><div data-disks></div></div>
+        <div><h3>Latest events</h3><ol aria-live="off"></ol></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.rack').forEach((app) => {
+        const $ = (selector) => app.querySelector(selector);
+        const servers = [
+          { name: 'core-switch', role: '48 ports, uplink 10 Gb', temp: 41, base: 22, traffic: 820, disks: { Config: 18 } },
+          { name: 'web-1', role: 'Serves the shop', temp: 52, base: 38, traffic: 410, disks: { System: 44, Logs: 61 } },
+          { name: 'web-2', role: 'Serves the shop', temp: 50, base: 35, traffic: 390, disks: { System: 43, Logs: 58 } },
+          { name: 'db-main', role: 'Orders and customers', temp: 78, base: 81, traffic: 240, disks: { System: 39, Data: 86 }, tall: true },
+          { name: 'db-copy', role: 'Follows db-main', temp: 55, base: 41, traffic: 210, disks: { System: 38, Data: 85 }, tall: true },
+          { name: 'mail', role: 'Receipts and alerts', temp: 44, base: 12, traffic: 35, disks: { System: 27, Mail: 52 } },
+          { name: 'backup', role: 'Runs every night at 02:00', temp: 46, base: 9, traffic: 60, disks: { Archive: 73 }, tall: true },
+        ];
+        const events = ['Health check passed', 'Certificate renewed', 'Slow query took 1.8 s', 'Cache cleared', 'New login from the office', 'Snapshot saved', 'Queue drained'];
+        const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+        const drift = (value, base, spread) => value + (base - value) * 0.12 + (Math.random() - 0.5) * spread;
+        let active = servers[3];
+
+        servers.forEach((s) => {
+          s.cpu = [s.base]; s.net = [s.traffic];
+          while (s.cpu.length < 60) {
+            s.cpu.push(clamp(drift(s.cpu.at(-1), s.base, 16), 2, 99));
+            s.net.push(clamp(drift(s.net.at(-1), s.traffic, s.traffic * 0.4), 1, 1000));
+          }
+        });
+
+        $('.rack-frame').innerHTML = servers.map((s, i) => `<button class="rack-unit ${s.tall ? 'is-tall' : ''}" data-i="${i}">
+          <span>${s.name}<small></small></span><span class="rack-lights">${'<i></i>'.repeat(8)}</span><span class="rack-vents"></span></button>`).join('');
+        const units = [...app.querySelectorAll('.rack-unit')];
+
+        function plot(canvas, values, max, unit) {
+          const { width, height } = canvas.getBoundingClientRect();
+          const scale = devicePixelRatio, ctx = canvas.getContext('2d'), css = getComputedStyle(app);
+          if (canvas.width !== Math.round(width * scale)) { canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale); }
+          ctx.setTransform(scale, 0, 0, scale, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+          const left = 50, x = (i) => left + (i / 59) * (width - left - 8), y = (v) => 10 + (1 - v / max) * (height - 20);
+          ctx.font = `13px ${css.fontFamily}`;
+          ctx.fillStyle = css.getPropertyValue('--soft');
+          ctx.strokeStyle = css.getPropertyValue('--rule');
+          ctx.lineWidth = 1;
+          [0, max / 2, max].forEach((v) => {
+            ctx.fillText(`${v}${unit}`, 0, y(v) + 4);
+            ctx.beginPath(); ctx.moveTo(left, y(v)); ctx.lineTo(width, y(v)); ctx.stroke();
+          });
+          const line = new Path2D();
+          values.forEach((v, i) => line.lineTo(x(i), y(v)));
+          ctx.strokeStyle = ctx.fillStyle = css.getPropertyValue('--amber');
+          ctx.lineWidth = 2; ctx.lineJoin = 'round';
+          ctx.stroke(line);
+          line.lineTo(x(59), y(0)); line.lineTo(left, y(0));
+          ctx.globalAlpha = 0.1; ctx.fill(line); ctx.globalAlpha = 1;
+          ctx.beginPath(); ctx.arc(x(59), y(values.at(-1)), 4, 0, 7); ctx.fill();
+        }
+
+        function render() {
+          units.forEach((unit, i) => {
+            const s = servers[i];
+            unit.setAttribute('aria-pressed', s === active);
+            unit.classList.toggle('is-hot', s.temp > 70);
+            unit.querySelector('small').textContent = `${Math.round(s.temp)} °C`;
+            unit.querySelectorAll('i').forEach((light) => light.classList.toggle('is-on', Math.random() * 100 < s.cpu.at(-1) + 12));
+          });
+          $('h2').textContent = active.name;
+          $('.rack-title span').textContent = active.role;
+          $('.rack-alert').hidden = active.temp <= 70;
+          $('.rack-alert span').textContent = `Running hot at ${Math.round(active.temp)} °C. It slows itself down at 85.`;
+          $('[data-now="cpu"]').textContent = `${Math.round(active.cpu.at(-1))}%`;
+          $('[data-now="net"]').textContent = `${Math.round(active.net.at(-1))} Mb/s`;
+          plot($('[data-plot="cpu"]'), active.cpu, 100, '%');
+          plot($('[data-plot="net"]'), active.net, 1000, '');
+        }
+
+        function log(text) {
+          const row = document.createElement('li');
+          row.innerHTML = `${new Date().toTimeString().slice(0, 5)} <b></b>`;
+          row.lastChild.textContent = text;
+          $('ol').prepend(row);
+          while ($('ol').children.length > 4) $('ol').lastChild.remove();
+        }
+
+        function select(server) {
+          active = server;
+          $('[data-disks]').innerHTML = Object.entries(server.disks).map(([name, used]) => `<div class="rack-disk"><span>${name}</span><span>${used}% full</span><div><i style="width:${used}%"></i></div></div>`).join('');
+          $('ol').innerHTML = '';
+          for (let i = 0; i < 4; i++) log(events[(servers.indexOf(server) * 2 + i) % events.length]);
+          render();
+        }
+
+        function tick() {
+          servers.forEach((s) => {
+            s.cpu.push(clamp(drift(s.cpu.at(-1), s.base, 16), 2, 99));
+            s.net.push(clamp(drift(s.net.at(-1), s.traffic, s.traffic * 0.4), 1, 1000));
+            s.cpu.shift(); s.net.shift();
+            if (s.cooling) { s.temp += (54 - s.temp) * 0.2; s.base += (46 - s.base) * 0.1; }
+          });
+          if (Math.random() < 0.18) log(events[Math.floor(Math.random() * events.length)]);
+          render();
+        }
+
+        $('.rack-frame').addEventListener('click', (e) => { const unit = e.target.closest('button'); if (unit) select(servers[unit.dataset.i]); });
+        $('.rack-alert button').addEventListener('click', () => { active.cooling = true; log('Fans set to full speed'); });
+        addEventListener('resize', render);
+        select(active);
+        setInterval(tick, 700);
+      });
+    }
+  </script>
+</body>
+</html>

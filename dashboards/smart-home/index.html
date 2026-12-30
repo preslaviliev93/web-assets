@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart home floor plan</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .home {
+      --page: #d8d5ee;
+      --night: #262247;
+      --ink: #262247;
+      --soft: #625d86;
+      --lamp: #ffd978;
+      --heat: #e8553d;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 34px;
+      box-sizing: border-box;
+      min-height: 100vh;
+      padding: 32px 36px;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 17px/1.4 Outfit, "Century Gothic", system-ui, sans-serif;
+
+      & * { box-sizing: border-box; }
+      & h1 { margin: 0; font-size: 31px; font-weight: 600; letter-spacing: -.01em; }
+      & .home-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+      & .home-off { padding: 12px 20px; border: 2px solid var(--ink); border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; }
+      & .home-off:hover { background: var(--ink); color: #fff; }
+
+      & .home-plan { padding: 26px; border-radius: 28px; background: var(--night); }
+      & svg { display: block; width: 100%; overflow: visible; }
+      & [data-room] { cursor: pointer; outline: 0; }
+      & [data-room] .home-floor { fill: #3a3566; transition: fill .35s; }
+      & [data-room]:hover .home-floor { fill: #484278; }
+      & [data-room][aria-pressed="true"] .home-floor { fill: color-mix(in oklab, var(--lamp) var(--level, 100%), #3a3566); }
+      & [data-room]:focus-visible .home-floor { stroke: #fff; stroke-width: 5; }
+      & [data-room] text { fill: #cfcaf0; font-size: 19px; transition: fill .35s; }
+      & [data-room][aria-pressed="true"] text { fill: #33270a; }
+      & .home-thing { fill: #0002; stroke: #ffffff38; stroke-width: 2; pointer-events: none; transition: stroke .35s; }
+      & [aria-pressed="true"] .home-thing { stroke: #5b43108a; }
+      & .home-walls { fill: none; stroke: #f3f1ff; stroke-width: 9; stroke-linecap: square; pointer-events: none; }
+
+      & aside { display: flex; flex-direction: column; gap: 26px; }
+      & h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+      & .home-dial { position: relative; width: 236px; margin: 0 auto; touch-action: none; cursor: grab; border-radius: 50%; }
+      & .home-dial:focus-visible { outline: 3px solid var(--heat); outline-offset: 4px; }
+      & .home-dial output { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: 56px; font-weight: 500; line-height: 1; }
+      & .home-dial small { margin-top: 8px; font-size: 16px; color: var(--soft); }
+
+      & .home-lamp { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+      & .home-lamp input { grid-column: 1 / -1; width: 100%; height: 34px; accent-color: var(--ink); }
+      & .home-lamp input:disabled { opacity: .35; }
+
+      & .home-power { margin-top: auto; }
+      & .home-power p { margin: 0 0 10px; color: var(--soft); }
+      & .home-power strong { color: var(--ink); font-size: 32px; font-weight: 500; }
+      & .home-bars { display: flex; align-items: flex-end; gap: 2px; height: 92px; border-bottom: 1px solid #a39ecb; }
+      & .home-bars i { flex: 1; border-radius: 4px 4px 0 0; background: #8f89bd; transition: height .4s; }
+      & .home-bars i:last-child { background: var(--heat); }
+      & .home-bars i:hover { background: var(--ink); }
+      & .home-axis { display: flex; justify-content: space-between; margin-top: 5px; font-size: 15px; color: var(--soft); }
+      & button:focus-visible { outline: 3px solid var(--heat); outline-offset: 3px; }
+
+      @media (max-width: 980px) { grid-template-columns: 1fr; padding: 20px; & .home-plan { padding: 14px; } }
+    }
+    @media (prefers-reduced-motion: reduce) { .home * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="home">
+    <section>
+      <div class="home-top"><h1>Good evening, Lena</h1><button class="home-off">Turn everything off</button></div>
+      <div class="home-plan">
+        <svg viewBox="0 0 800 580" aria-label="Floor plan">
+          <g data-room="Living room" data-watts="60"><path class="home-floor" d="M5 5h445v315H5z" /><rect class="home-thing" x="40" y="215" width="190" height="70" rx="14" /><circle class="home-thing" cx="135" cy="160" r="34" /><rect class="home-thing" x="300" y="24" width="120" height="16" rx="4" /><text x="30" y="46">Living room</text></g>
+          <g data-room="Kitchen" data-watts="45"><path class="home-floor" d="M450 5h345v205H450z" /><path class="home-thing" d="M640 22h138v170h-46V68h-92z" /><circle class="home-thing" cx="755" cy="105" r="13" /><circle class="home-thing" cx="755" cy="145" r="13" /><text x="475" y="46">Kitchen</text></g>
+          <g data-room="Bedroom" data-watts="25"><path class="home-floor" d="M5 320h315v255H5z" /><rect class="home-thing" x="110" y="430" width="150" height="130" rx="10" /><rect class="home-thing" x="124" y="516" width="54" height="32" rx="7" /><rect class="home-thing" x="192" y="516" width="54" height="32" rx="7" /><text x="30" y="361">Bedroom</text></g>
+          <g data-room="Hall" data-watts="15"><path class="home-floor" d="M320 320h130V210h120v365H320z" /><text x="345" y="361">Hall</text></g>
+          <g data-room="Bathroom" data-watts="20"><path class="home-floor" d="M570 210h225v170H570z" /><rect class="home-thing" x="690" y="236" width="80" height="122" rx="26" /><text x="592" y="251">Bathroom</text></g>
+          <g data-room="Study" data-watts="35"><path class="home-floor" d="M570 380h225v195H570z" /><rect class="home-thing" x="640" y="512" width="138" height="46" rx="6" /><circle class="home-thing" cx="708" cy="482" r="18" /><text x="592" y="421">Study</text></g>
+          <path class="home-walls" d="M5 5h790v570H480M400 575H5V5M450 5v110M450 180v140H360M5 320h225M320 380v195M450 210h30M550 210h245M570 210v60M570 340v90M570 500v75M570 380h225" />
+        </svg>
+      </div>
+    </section>
+    <aside>
+      <div>
+        <h2>Heating</h2>
+        <div class="home-dial" role="slider" tabindex="0" aria-label="Temperature" aria-valuemin="14" aria-valuemax="28">
+          <svg viewBox="-118 -118 236 236" aria-hidden="true"></svg>
+          <output></output>
+        </div>
+      </div>
+      <label class="home-lamp"><span data-lamp-name>Lamp</span><span data-lamp-value></span><input type="range" min="10" max="100"></label>
+      <div class="home-power">
+        <h2>Power use today</h2>
+        <p><strong data-watts-now></strong> right now</p>
+        <div class="home-bars"></div>
+        <div class="home-axis"><span>Midnight</span><span>Noon</span><span>Now</span></div>
+      </div>
+    </aside>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.home').forEach((app) => {
+        const $ = (selector) => app.querySelector(selector);
+        const rooms = [...app.querySelectorAll('[data-room]')].map((el) => ({ el, name: el.dataset.room, watts: Number(el.dataset.watts), on: false, level: 100 }));
+        const dial = $('.home-dial');
+        const [min, max] = [14, 28];
+        const usage = [180, 160, 150, 150, 155, 190, 420, 610, 480, 300, 260, 270, 390, 340, 280, 270, 330, 520, 0];
+        let heat = 21, focus = rooms[0];
+
+        $('.home-bars').innerHTML = usage.map((_, h) => `<i title="${h}:00"></i>`).join('');
+
+        function render() {
+          rooms.forEach((room) => {
+            room.el.setAttribute('aria-pressed', room.on);
+            room.el.style.setProperty('--level', `${room.level}%`);
+          });
+          $('[data-lamp-name]').textContent = `${focus.name} lamp`;
+          $('[data-lamp-value]').textContent = focus.on ? `${focus.level}%` : 'Off';
+          $('.home-lamp input').value = focus.level;
+          $('.home-lamp input').disabled = !focus.on;
+
+          const lamps = rooms.reduce((sum, r) => sum + (r.on ? (r.watts * r.level) / 100 : 0), 0);
+          const now = Math.round(140 + lamps + Math.max(0, heat - 16) * 55);
+          usage[usage.length - 1] = now;
+          $('[data-watts-now]').textContent = `${now} W`;
+          [...$('.home-bars').children].forEach((bar, h) => { bar.style.height = `${(usage[h] / 1000) * 100}%`; bar.title = `${h}:00, ${usage[h]} W`; });
+
+          // Ticks run from 7 o'clock round to 5 o'clock.
+          const steps = (max - min) * 4, reached = (heat - min) * 4;
+          dial.firstElementChild.innerHTML = Array.from({ length: steps + 1 }, (_, i) =>
+            `<path d="M0 -${i === reached ? 116 : 112}V-${i === reached ? 82 : 92}" transform="rotate(${-140 + (i / steps) * 280})" stroke="${i <= reached ? 'var(--heat)' : '#aaa5d2'}" stroke-width="${i === reached ? 6 : 3}" stroke-linecap="round"/>`).join('');
+          dial.querySelector('output').innerHTML = `${heat}°<small>${heat < 18 ? 'Saving energy' : heat > 24 ? 'Toasty' : 'Comfortable'}</small>`;
+          dial.setAttribute('aria-valuenow', heat);
+        }
+
+        rooms.forEach((room) => {
+          room.el.setAttribute('role', 'button');
+          room.el.setAttribute('tabindex', '0');
+          room.el.setAttribute('aria-label', `${room.name} light`);
+          const toggle = () => { room.on = !room.on; focus = room; render(); };
+          room.el.addEventListener('click', toggle);
+          room.el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+
+        $('.home-lamp input').addEventListener('input', (e) => { focus.level = Number(e.target.value); render(); });
+        $('.home-off').addEventListener('click', () => { rooms.forEach((r) => { r.on = false; }); heat = 16; render(); });
+
+        const setHeat = (value) => { heat = Math.max(min, Math.min(max, Math.round(value * 2) / 2)); render(); };
+        function turn(e) {
+          const box = dial.getBoundingClientRect();
+          const angle = (Math.atan2(e.clientX - box.left - box.width / 2, box.top + box.height / 2 - e.clientY) * 180) / Math.PI;
+          setHeat(min + ((Math.max(-140, Math.min(140, angle)) + 140) / 280) * (max - min));
+        }
+        dial.addEventListener('pointerdown', (e) => { dial.setPointerCapture(e.pointerId); turn(e); });
+        dial.addEventListener('pointermove', (e) => dial.hasPointerCapture(e.pointerId) && turn(e));
+        dial.addEventListener('keydown', (e) => {
+          const step = { ArrowUp: 0.5, ArrowRight: 0.5, ArrowDown: -0.5, ArrowLeft: -0.5 }[e.key];
+          if (step) { e.preventDefault(); setHeat(heat + step); }
+        });
+
+        // Start with two lamps on.
+        rooms[0].on = rooms[5].on = true;
+        rooms[5].level = 60;
+        render();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "web-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "preview": "node tools/preview.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

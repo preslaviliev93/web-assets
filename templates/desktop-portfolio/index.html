@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desktop portfolio</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Work+Sans:wght@400;600&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .desk {
+      --ink: #1b1b3a;
+      --paper: #fff;
+      --sun: #ffd84a;
+      --sea: #36b89c;
+      --rose: #ff9db1;
+      position: relative;
+      height: 100vh;
+      min-height: 560px;
+      overflow: hidden;
+      background: radial-gradient(#ffffff70 2px, #0000 2.5px) 0 0 / 26px 26px, var(--rose);
+      color: var(--ink);
+      font: 400 17px/1.5 "Work Sans", "Segoe UI", system-ui, sans-serif;
+
+      & * { box-sizing: border-box; }
+      & button { color: inherit; font: inherit; cursor: pointer; }
+      & :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+      & .desk-bar { position: absolute; inset: 0 0 auto; z-index: 9999; display: flex; align-items: center; gap: 24px; height: 40px; padding: 0 18px; border-bottom: 3px solid var(--ink); background: var(--paper); font-family: "Pixelify Sans", "Courier New", monospace; font-size: 19px; }
+      & .desk-bar strong { font-weight: 600; }
+      & .desk-bar time { margin-left: auto; }
+      & .desk-bar button { padding: 0; border: 0; background: none; }
+      & .desk-bar button:hover { text-decoration: underline; }
+
+      & .desk-icons { position: absolute; right: 26px; top: 66px; display: grid; gap: 20px; }
+      & .desk-icons button { display: grid; justify-items: center; gap: 6px; width: 96px; padding: 6px 0; border: 0; background: none; font-family: "Pixelify Sans", "Courier New", monospace; font-size: 18px; line-height: 1.1; }
+      & .desk-icons svg { width: 62px; filter: drop-shadow(4px 4px 0 #1b1b3a40); transition: translate .15s; }
+      & .desk-icons button:hover svg { translate: -2px -3px; }
+
+      & .win { position: absolute; left: var(--x); top: var(--y); width: var(--w); display: flex; flex-direction: column; border: 3px solid var(--ink); background: var(--paper); box-shadow: 7px 7px 0 #1b1b3a; }
+      & .win[hidden] { display: none; }
+      & .win.is-opening { animation: win-open .18s steps(4); }
+      & .win-title { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 6px 0 12px; border-bottom: 3px solid var(--ink); background: #e6e6ee; font-family: "Pixelify Sans", "Courier New", monospace; font-size: 19px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+      & .win-title:active { cursor: grabbing; }
+      & .is-front .win-title { background: repeating-linear-gradient(#0000 0 3px, #1b1b3a2b 3px 5px), var(--sun); }
+      & .win-title span { padding: 0 8px; background: inherit; }
+      & .is-front .win-title span { background: var(--sun); }
+      & .win-title button { width: 25px; height: 25px; margin-left: auto; padding: 0; border: 3px solid var(--ink); background: var(--paper); line-height: 1; position: relative; }
+      & .win-title button::before, & .win-title button::after { content: ""; position: absolute; left: 3px; right: 3px; top: 8px; height: 3px; background: var(--ink); rotate: 45deg; }
+      & .win-title button::after { rotate: -45deg; }
+      & .win-title button:hover { background: var(--rose); }
+      & .win-body { padding: 22px 24px; }
+
+      & h1 { margin: 0 0 12px; font: 600 50px/1 "Pixelify Sans", "Courier New", monospace; }
+      & p { margin: 0 0 14px; }
+      & .desk-cta { padding: 11px 20px; border: 3px solid var(--ink); background: var(--sea); box-shadow: 4px 4px 0 var(--ink); font-weight: 600; }
+      & .desk-cta:hover { background: #4bcdb1; }
+      & .desk-cta:active { translate: 4px 4px; box-shadow: none; }
+
+      & .desk-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 18px; }
+      & .desk-art button { padding: 0; border: 3px solid var(--ink); background: none; text-align: left; }
+      & .desk-art svg { display: block; width: 100%; }
+      & .desk-art span { display: block; padding: 7px 10px; border-top: 3px solid var(--ink); font-size: 15px; font-weight: 600; }
+      & .desk-art button:hover span { background: var(--sun); }
+      & .desk-view svg { display: block; width: 100%; }
+      & .desk-view p { margin: 0; padding: 12px 18px; border-top: 3px solid var(--ink); }
+
+      & .desk-tools { display: flex; gap: 6px; padding: 10px; border-bottom: 3px solid var(--ink); }
+      & .desk-tools button { width: 32px; height: 32px; border: 3px solid var(--ink); background: var(--c, #fff); }
+      & .desk-tools button[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff inset; }
+      & .desk-tools .desk-clear { width: auto; margin-left: auto; padding: 0 12px; line-height: 1; }
+      & canvas { display: block; width: 100%; height: 210px; cursor: crosshair; touch-action: none; }
+
+      & dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 20px; margin: 0; }
+      & dt { font-weight: 600; }
+      & dd { margin: 0; }
+      & a { color: inherit; text-underline-offset: 3px; }
+
+      @media (max-width: 760px) {
+        height: auto; min-height: 100vh; overflow: auto; padding: 56px 14px 20px;
+        & .win { position: relative; left: 0; top: 0; width: 100%; margin-bottom: 18px; }
+        & .desk-icons { display: none; }
+        & .desk-bar { position: fixed; }
+      }
+    }
+    @keyframes win-open { from { transform: scale(.3); } }
+    @media (prefers-reduced-motion: reduce) { .desk * { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="desk">
+    <div class="desk-bar">
+      <strong>Noor Haddad</strong>
+      <button data-open="about">About</button><button data-open="work">Work</button><button data-open="contact">Contact</button>
+      <time></time>
+    </div>
+
+    <nav class="desk-icons" aria-label="Desktop">
+      <button data-open="work"><svg viewBox="0 0 62 52"><path d="M2 8h22l6 7h30v35H2z" fill="#ffd84a" stroke="#1b1b3a" stroke-width="3" /><path d="M2 22h58" stroke="#1b1b3a" stroke-width="3" /></svg>Work</button>
+      <button data-open="paint"><svg viewBox="0 0 62 52"><path d="M6 6h50v40H6z" fill="#fff" stroke="#1b1b3a" stroke-width="3" /><path d="M14 36q8-24 16-10t18-12" fill="none" stroke="#ff5470" stroke-width="5" stroke-linecap="round" /></svg>Doodle</button>
+      <button data-open="contact"><svg viewBox="0 0 62 52"><path d="M4 8h54v36H4z" fill="#36b89c" stroke="#1b1b3a" stroke-width="3" /><path d="m4 9 27 21L58 9" fill="none" stroke="#1b1b3a" stroke-width="3" /></svg>Contact</button>
+    </nav>
+
+    <section class="win" id="work" style="--x: 552px; --y: 76px; --w: 570px">
+      <div class="win-title"><span>Work</span><button aria-label="Close Work"></button></div>
+      <div class="desk-art">
+        <button data-show="0"><svg viewBox="0 0 180 200"><path fill="#263a8f" d="M0 0h180v200H0z" /><circle cx="90" cy="78" r="46" fill="#ffd84a" /><path fill="#ff5470" d="M0 130q45-34 90 0t90 0v70H0z" /><path fill="#1b1b3a" d="M0 160q45-30 90 0t90 0v40H0z" /><path fill="#fff" d="M82 142V96l30 40zM76 142v-34l-20 28zM52 146h66l-10 13H62z" /></svg><span>Night ferry</span></button>
+        <button data-show="1"><svg viewBox="0 0 180 200"><path fill="#36b89c" d="M0 0h180v200H0z" /><path fill="#fff" d="M52 86h76l-9 86H61z" /><path fill="#1b1b3a" d="M52 86h76l-2 16H54z" /><path fill="#0f6b58" d="M90 88Q38 80 40 26q46 6 50 62zM90 88q52-8 50-62-46 6-50 62z" /><path fill="#ffd84a" d="M90 88Q66 44 90 8q24 36 0 80z" /></svg><span>House plant</span></button>
+        <button data-show="2"><svg viewBox="0 0 180 200"><path fill="#ffd84a" d="M0 0h180v200H0z" /><path fill="#ff5470" d="M36 196V96q0-54 54-54t54 54v100z" /><path fill="#ff5470" d="m40 70 2-44 34 24zM140 70l-2-44-34 24z" /><circle cx="70" cy="92" r="9" fill="#1b1b3a" /><circle cx="110" cy="92" r="9" fill="#1b1b3a" /><path d="M78 114q6 9 12 0 6 9 12 0" fill="none" stroke="#1b1b3a" stroke-width="4" stroke-linecap="round" /><path fill="#fff" d="M66 196q0-54 24-54t24 54z" /></svg><span>Marmalade</span></button>
+      </div>
+    </section>
+
+    <section class="win" id="paint" style="--x: 640px; --y: 414px; --w: 380px">
+      <div class="win-title"><span>Doodle</span><button aria-label="Close Doodle"></button></div>
+      <div class="desk-tools"></div>
+      <canvas aria-label="Drawing area"></canvas>
+    </section>
+
+    <section class="win" id="about" style="--x: 60px; --y: 150px; --w: 470px">
+      <div class="win-title"><span>About</span><button aria-label="Close About"></button></div>
+      <div class="win-body">
+        <h1>Hi, I’m Noor.</h1>
+        <p>I draw posters, book covers and the odd wine label from a small studio in Marseille. I like flat colour, thick shapes and cats that look slightly annoyed.</p>
+        <p>I’m free for new work from March.</p>
+        <button class="desk-cta" data-open="contact">Ask me to draw something</button>
+      </div>
+    </section>
+
+    <section class="win" id="contact" hidden style="--x: 250px; --y: 420px; --w: 400px">
+      <div class="win-title"><span>Contact</span><button aria-label="Close Contact"></button></div>
+      <div class="win-body"><dl><dt>Email</dt><dd><a href="mailto:noor@example.com">noor@example.com</a></dd><dt>Studio</dt><dd>14 rue Sainte, Marseille</dd><dt>Reply time</dt><dd>Two days, usually less</dd></dl></div>
+    </section>
+
+    <section class="win desk-view" id="viewer" hidden style="--x: 330px; --y: 66px; --w: 420px">
+      <div class="win-title"><span></span><button aria-label="Close picture"></button></div>
+      <div data-picture></div>
+      <p></p>
+    </section>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.desk').forEach((desk) => {
+        const $ = (selector) => desk.querySelector(selector);
+        const windows = [...desk.querySelectorAll('.win')];
+        const notes = ['Screen print, three inks. The last boat home from Frioul.', 'Label for a plant shop that never opens before noon.', 'Commissioned by his owner. He did not approve it.'];
+        let top = 10;
+
+        function focus(win) {
+          win.style.zIndex = ++top;
+          windows.forEach((w) => w.classList.toggle('is-front', w === win));
+        }
+        function open(id) {
+          const win = $(`#${id}`);
+          if (win.hidden) {
+            win.hidden = false;
+            win.classList.add('is-opening');
+            win.addEventListener('animationend', () => win.classList.remove('is-opening'), { once: true });
+          }
+          focus(win);
+          if (matchMedia('(max-width: 760px)').matches) win.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        desk.addEventListener('click', (e) => {
+          const button = e.target.closest('button');
+          if (button?.dataset.open) open(button.dataset.open);
+          if (button?.dataset.show) {
+            const viewer = $('#viewer');
+            viewer.querySelector('.win-title span').textContent = button.textContent.trim();
+            $('[data-picture]').replaceChildren(button.querySelector('svg').cloneNode(true));
+            viewer.querySelector('p').textContent = notes[button.dataset.show];
+            open('viewer');
+          }
+          if (button?.parentElement.className === 'win-title') {
+            button.closest('.win').hidden = true;
+            const next = windows.filter((w) => !w.hidden).sort((a, b) => b.style.zIndex - a.style.zIndex)[0];
+            if (next) focus(next);
+          }
+        });
+
+        windows.forEach((win) => {
+          const title = win.querySelector('.win-title');
+          let grab = null;
+          win.addEventListener('pointerdown', () => focus(win));
+          title.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            title.setPointerCapture(e.pointerId);
+            grab = { x: e.clientX - win.offsetLeft, y: e.clientY - win.offsetTop };
+          });
+          title.addEventListener('pointermove', (e) => {
+            if (!grab) return;
+            // Always leave part of the title bar within reach.
+            const x = Math.max(80 - win.offsetWidth, Math.min(desk.clientWidth - 80, e.clientX - grab.x));
+            const y = Math.max(40, Math.min(desk.clientHeight - 40, e.clientY - grab.y));
+            win.style.setProperty('--x', `${x}px`);
+            win.style.setProperty('--y', `${y}px`);
+          });
+          ['pointerup', 'pointercancel'].forEach((type) => title.addEventListener(type, () => { grab = null; }));
+        });
+
+        // Doodle app.
+        const canvas = $('canvas');
+        const ctx = canvas.getContext('2d');
+        const colors = ['#1b1b3a', '#ff5470', '#ffd84a', '#36b89c', '#263a8f'];
+        let color = colors[1], last = null;
+        $('.desk-tools').innerHTML = `${colors.map((c) => `<button style="--c:${c}" data-color="${c}" aria-label="Colour ${c}" aria-pressed="${c === color}"></button>`).join('')}<button class="desk-clear">Clear</button>`;
+        canvas.width = canvas.offsetWidth * 2;
+        canvas.height = canvas.offsetHeight * 2;
+
+        $('.desk-tools').addEventListener('click', ({ target }) => {
+          if (target.className === 'desk-clear') ctx.clearRect(0, 0, canvas.width, canvas.height);
+          if (!target.dataset.color) return;
+          color = target.dataset.color;
+          desk.querySelectorAll('[data-color]').forEach((b) => b.setAttribute('aria-pressed', b === target));
+        });
+        const point = (e) => { const box = canvas.getBoundingClientRect(); return [((e.clientX - box.left) / box.width) * canvas.width, ((e.clientY - box.top) / box.height) * canvas.height]; };
+        function stroke(from, to) {
+          ctx.strokeStyle = color; ctx.lineWidth = 14; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(...from); ctx.lineTo(...to); ctx.stroke();
+        }
+        canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); last = point(e); stroke(last, last); });
+        canvas.addEventListener('pointermove', (e) => { if (last) { const next = point(e); stroke(last, next); last = next; } });
+        ['pointerup', 'pointercancel'].forEach((type) => canvas.addEventListener(type, () => { last = null; }));
+
+        const clock = () => { $('time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+        clock();
+        setInterval(clock, 5000);
+        focus($('#about'));
+      });
+    }
+  </script>
+</body>
+</html>

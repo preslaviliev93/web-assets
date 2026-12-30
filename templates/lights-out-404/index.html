@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lights out 404</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .dark {
+      --x: 50vw;
+      --y: 45vh;
+      --beam: 210px;
+      position: relative;
+      height: 100vh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #17132b;
+      color: #fff;
+      font: 400 19px/1.5 Chivo, "Segoe UI", system-ui, sans-serif;
+      cursor: none;
+
+      & .dark-room { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .dark-shade {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle var(--beam) at var(--x) var(--y), #ffe9a81f 0 60%, #17132bb3 88%, #17132bfa 100%);
+        transition: opacity .5s;
+      }
+      &.is-lit .dark-shade { opacity: 0; }
+      &.is-lit { cursor: auto; }
+
+      /* Eyes sit above the darkness, so they are always visible. */
+      & .dark-eyes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      & .dark-eyes g { animation: dark-blink 4.7s infinite; transform-box: fill-box; transform-origin: center; }
+      & .dark-eyes g:nth-child(2) { animation-delay: -1.3s; }
+      & .dark-eyes g:nth-child(3) { animation-delay: -2.9s; }
+
+      & .dark-help { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; padding: 22px; background: #17132b; }
+      & .dark-help p { margin: 0; }
+      & .dark-help a, & .dark-help button { cursor: pointer; }
+      & .dark-help a { color: #ffd75e; text-underline-offset: 4px; }
+      & .dark-help button { padding: 11px 20px; border: 0; border-radius: 8px; background: #ffd75e; color: #17132b; font: inherit; font-weight: 700; }
+      & .dark-help :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    }
+    @keyframes dark-blink { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.06); } }
+    @media (prefers-reduced-motion: reduce) { .dark .dark-eyes g { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="dark">
+    <svg class="dark-room" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path fill="#6d63c9" d="M0 0h1280v620H0z" />
+      <path fill="#c98652" d="M0 620h1280v180H0z" />
+      <path fill="#a96a3c" d="M0 620h1280v14H0zM0 690h1280v4H0z" />
+      <text x="640" y="400" text-anchor="middle" font-size="380" font-weight="900" letter-spacing="-16" fill="#ff7a59">404</text>
+      <path fill="#8a7fe0" d="M58 110h170v240H58z" /><path fill="#1d2b6b" d="M72 124h142v212H72z" /><circle cx="172" cy="172" r="22" fill="#fff3c4" /><path fill="#8a7fe0" d="M138 124h10v212h-10zM72 226h142v9H72z" />
+      <path fill="#7c4425" d="M930 470h290v20H930zM950 490h16v160h-16zM1184 490h16v160h-16z" />
+      <path fill="#35c0a1" d="M1010 402h72l-8 68h-56z" /><path fill="#1c7d55" d="M1046 404q-60-30-44-96 44 24 44 96zM1046 404q60-30 44-96-44 24-44 96zM1046 404q-22-70 0-124 22 54 0 124z" />
+      <path fill="#e84a6f" d="M1120 440h66v30h-66z" /><path fill="#ffd75e" d="M1126 416h56v24h-56z" />
+      <ellipse cx="640" cy="726" rx="330" ry="44" fill="#e84a6f" /><ellipse cx="640" cy="726" rx="270" ry="33" fill="none" stroke="#ffd1dc" stroke-width="6" />
+      <path fill="#2b2352" d="M560 716q-14-120 62-132l-6-40 30 26h34l30-26-4 44q52 26 34 128z" /><path d="M738 706q60 8 52-60" fill="none" stroke="#2b2352" stroke-width="18" stroke-linecap="round" />
+      <path fill="#8a5a36" d="M86 470h150v170H86z" /><path fill="#6f4426" d="M86 528h150v8H86zM86 584h150v8H86z" /><circle cx="161" cy="500" r="6" fill="#ffd75e" /><circle cx="161" cy="560" r="6" fill="#ffd75e" /><circle cx="161" cy="614" r="6" fill="#ffd75e" />
+      <path fill="#3b3170" d="M116 470q-2-50 32-54l-2-18 14 12h14l14-12-2 20q24 8 20 52z" />
+      <path fill="#cfc8ff" d="M1000 640q0-34 34-34h8q-2-20 12-20t12 22q16 6 16 32z" />
+    </svg>
+    <div class="dark-shade"></div>
+    <svg class="dark-eyes" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g data-eyes="630 618 18"></g><g data-eyes="160 432 9"></g><g data-eyes="1053 604 5"></g>
+    </svg>
+    <div class="dark-help">
+      <p>This page doesn’t exist, or someone moved it in the dark.</p>
+      <button>Turn on the light</button>
+      <a href="/">Go to the home page</a>
+    </div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.dark').forEach((room) => {
+        const svg = room.querySelector('.dark-eyes');
+        const eyes = [...svg.querySelectorAll('[data-eyes]')].map((group) => {
+          const [x, y, r] = group.dataset.eyes.split(' ').map(Number);
+          group.innerHTML = [-1, 1].map((side) => `<circle cx="${x + side * r * 1.35}" cy="${y}" r="${r}" fill="#fff8d6"/><circle data-side="${side}" cx="${x + side * r * 1.35}" cy="${y}" r="${r * 0.5}" fill="#17132b"/>`).join('');
+          return { x, y, r, pupils: group.querySelectorAll('[data-side]') };
+        });
+
+        function shine(clientX, clientY) {
+          const box = room.getBoundingClientRect();
+          room.style.setProperty('--x', `${clientX - box.left}px`);
+          room.style.setProperty('--y', `${clientY - box.top}px`);
+          const point = new DOMPoint(clientX, clientY).matrixTransform(svg.getScreenCTM().inverse());
+          eyes.forEach(({ x, y, r, pupils }) => {
+            const angle = Math.atan2(point.y - y, point.x - x);
+            pupils.forEach((p) => {
+              p.setAttribute('cx', x + p.dataset.side * r * 1.35 + Math.cos(angle) * r * 0.45);
+              p.setAttribute('cy', y + Math.sin(angle) * r * 0.45);
+            });
+          });
+        }
+        room.addEventListener('pointermove', (e) => shine(e.clientX, e.clientY));
+        shine(innerWidth * 0.5, innerHeight * 0.4);
+
+        const button = room.querySelector('button');
+        button.addEventListener('click', () => {
+          button.textContent = room.classList.toggle('is-lit') ? 'Turn it off again' : 'Turn on the light';
+        });
+      });
+    }
+  </script>
+</body>
+</html>

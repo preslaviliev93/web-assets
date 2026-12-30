@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike share dashboard</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .bikes {
+      --page: #dfe8ee;
+      --card: #fff;
+      --ink: #14232e;
+      --soft: #526471;
+      --grid: #e3e9ed;
+      --members: #257de0;
+      --passes: #f47230;
+      --track: #cfe0ee;
+      color-scheme: light;
+      box-sizing: border-box;
+      min-height: 100vh;
+      padding: 26px 30px 30px;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 16px/1.4 "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+
+      & * { box-sizing: border-box; }
+      & header { display: flex; align-items: center; gap: 24px; margin-bottom: 22px; }
+      & h1 { margin: 0 auto 0 0; font-size: 28px; letter-spacing: -.02em; }
+      & h2 { margin: 0; font-size: 18px; }
+      & .bikes-range { display: flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--card); }
+      & .bikes-range label { padding: 7px 14px; border-radius: 7px; cursor: pointer; }
+      & .bikes-range label:has(:checked) { background: var(--ink); color: var(--card); font-weight: 600; }
+      & .bikes-range input { position: absolute; opacity: 0; }
+      & label:has(:focus-visible), & button:focus-visible { outline: 3px solid var(--passes); outline-offset: 2px; }
+
+      & .bikes-grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; }
+      & .bikes-card { min-width: 0; padding: 20px 22px; border-radius: 12px; background: var(--card); }
+      & .bikes-card-top { display: flex; align-items: center; gap: 18px; }
+      & .bikes-card-top h2 { margin-right: auto; }
+      & .bikes-card-top button { padding: 0; border: 0; background: none; color: var(--soft); font: inherit; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      & .bikes-key { font-size: 15px; color: var(--soft); }
+      & .bikes-key::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 7px; border-radius: 2px; background: var(--c); vertical-align: 4px; }
+
+      & .bikes-total { display: flex; align-items: baseline; gap: 12px; margin: 6px 0 4px; }
+      & .bikes-total strong { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+      & .bikes-total span { color: var(--soft); }
+
+      & .bikes-chart { position: relative; height: 260px; }
+      & svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      & svg text { fill: var(--soft); font-size: 13px; }
+      & .bikes-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      & .bikes-tip { position: absolute; top: 0; left: 0; padding: 9px 12px; border-radius: 8px; background: var(--ink); color: var(--card); font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
+      & .bikes-tip.is-on { opacity: 1; }
+      & .bikes-tip b { display: block; }
+      & .bikes-table { height: 260px; overflow: auto; }
+      & .bikes-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      & .bikes-table :is(th, td) { padding: 6px 8px; text-align: right; border-top: 1px solid var(--grid); }
+      & .bikes-table :is(th, td):first-child { text-align: left; }
+
+      & .bikes-stations { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+      & .bikes-stations li { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; }
+      & .bikes-stations small { grid-column: 1; font-size: 14px; color: var(--soft); }
+      & .bikes-stations span { font-variant-numeric: tabular-nums; }
+      & .bikes-meter { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+      & .bikes-meter i { display: block; height: 100%; border-radius: 4px; background: var(--members); transform-origin: 0; }
+      & .bikes-stations b { font-weight: 600; }
+      & .bikes-flag { font-size: 14px; font-weight: 600; }
+      & .bikes-flag::before { content: ""; display: inline-block; width: 0; border: 5px solid #0000; border-bottom: 9px solid #dc3c3d; border-top: 0; margin-right: 6px; }
+
+      & .bikes-hours { display: grid; grid-template-columns: 40px repeat(24, 1fr); gap: 2px; margin-top: 16px; font-size: 13px; color: var(--soft); }
+      & .bikes-hours i { height: 21px; border-radius: 3px; }
+      & .bikes-hours i:hover { outline: 2px solid var(--ink); }
+      & .bikes-hours span { align-self: center; white-space: nowrap; }
+      & .bikes-note { min-height: 22px; margin: 12px 0 0; font-size: 15px; color: var(--soft); }
+
+      & dl { display: grid; gap: 15px; margin: 16px 0 0; }
+      & dl div { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--grid); padding-bottom: 13px; }
+      & dl div:last-child { border: 0; }
+      & dt { color: var(--soft); }
+      & dd { margin: 0; font-size: 23px; font-weight: 600; }
+
+      @media (max-width: 900px) { padding: 18px; & .bikes-grid { grid-template-columns: 1fr; } & header { flex-wrap: wrap; } }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .bikes { --page: #0f181e; --card: #1a262e; --ink: #eef4f7; --soft: #9db0bc; --grid: #2b3a44; --members: #338ced; --passes: #e76624; --track: #24435f; color-scheme: dark; }
+    }
+    :root[data-theme="dark"] .bikes { --page: #0f181e; --card: #1a262e; --ink: #eef4f7; --soft: #9db0bc; --grid: #2b3a44; --members: #338ced; --passes: #e76624; --track: #24435f; color-scheme: dark; }
+  </style>
+</head>
+<body>
+  <main class="bikes">
+    <header>
+      <h1>Harbour Bikes</h1>
+      <div class="bikes-range" role="radiogroup" aria-label="Date range">
+        <label><input type="radio" name="range" value="7">Week</label>
+        <label><input type="radio" name="range" value="30" checked>Month</label>
+        <label><input type="radio" name="range" value="90">Quarter</label>
+      </div>
+    </header>
+    <div class="bikes-grid">
+      <section class="bikes-card">
+        <div class="bikes-card-top">
+          <h2>Rides per day</h2>
+          <span class="bikes-key" style="--c: var(--members)">Members</span>
+          <span class="bikes-key" style="--c: var(--passes)">Day passes</span>
+          <button data-view aria-pressed="false">Show as table</button>
+        </div>
+        <div class="bikes-total"><strong></strong><span></span></div>
+        <div class="bikes-chart"><svg role="img" aria-label="Line chart of rides per day"></svg><div class="bikes-tip"></div></div>
+        <div class="bikes-table" hidden></div>
+      </section>
+      <section class="bikes-card">
+        <h2>Bikes parked right now</h2>
+        <ul class="bikes-stations"></ul>
+      </section>
+      <section class="bikes-card">
+        <h2>Busiest hours</h2>
+        <div class="bikes-hours"></div>
+        <p class="bikes-note">Darker squares mean more rides. Point at one for the number.</p>
+      </section>
+      <section class="bikes-card">
+        <h2>Fleet today</h2>
+        <dl>
+          <div><dt>Bikes on the road</dt><dd>412</dd></div>
+          <div><dt>In the workshop</dt><dd>23</dd></div>
+          <div><dt>Average ride</dt><dd>14 min</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.bikes').forEach((app) => {
+        const $ = (selector) => app.querySelector(selector);
+        const noise = (n) => { const x = Math.sin(n * 127.1) * 43758.5; return x - Math.floor(x); };
+
+        // Sample data. Replace makeRides() with your own array of { date, members, passes }.
+        function makeRides(days) {
+          const today = new Date();
+          return Array.from({ length: days }, (_, i) => {
+            const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - days + i);
+            const weekend = [0, 6].includes(date.getDay());
+            const seed = date.getDate() + date.getMonth() * 31;
+            return {
+              date,
+              members: Math.round((weekend ? 1650 : 2500) + noise(seed) * 520),
+              passes: Math.round((weekend ? 1420 : 520) + noise(seed + 99) * 340),
+            };
+          });
+        }
+        const stations = [
+          { name: 'Fish Market', bikes: 2, docks: 28, flag: 'Almost empty' },
+          { name: 'Central Station', bikes: 41, docks: 60 },
+          { name: 'Lighthouse Steps', bikes: 18, docks: 24 },
+          { name: 'University Gate', bikes: 35, docks: 36, flag: 'No free docks' },
+          { name: 'Old Shipyard', bikes: 11, docks: 30 },
+        ];
+
+        const svg = $('.bikes-chart svg');
+        const tip = $('.bikes-tip');
+        const day = (date) => date.toLocaleDateString('en', { weekday: 'short', day: 'numeric', month: 'short' });
+        let rides = [];
+
+        function draw() {
+          const { width, height } = $('.bikes-chart').getBoundingClientRect();
+          if (!width) return;
+          const left = 46, right = 8, top = 14, bottom = 28, max = 4000;
+          const x = (i) => left + (i / (rides.length - 1)) * (width - left - right);
+          const y = (v) => top + (1 - v / max) * (height - top - bottom);
+          const line = (key) => rides.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(r[key]).toFixed(1)}`).join('');
+          const every = Math.ceil(rides.length / 6);
+
+          svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+          svg.innerHTML = [0, 1000, 2000, 3000, 4000].map((v) => `<path d="M${left} ${y(v)}H${width - right}" stroke="var(--grid)"/><text x="${left - 10}" y="${y(v) + 4}" text-anchor="end">${v.toLocaleString('en')}</text>`).join('')
+            + rides.map((r, i) => (i % every ? '' : `<text x="${x(i)}" y="${height - 4}" text-anchor="${i ? 'middle' : 'start'}">${r.date.toLocaleDateString('en', { day: 'numeric', month: 'short' })}</text>`)).join('')
+            + ['members', 'passes'].map((key) => `<path d="${line(key)}L${x(rides.length - 1)} ${y(0)}L${left} ${y(0)}Z" fill="var(--${key})" opacity=".1"/><path class="bikes-line" d="${line(key)}" stroke="var(--${key})"/>`).join('')
+            + '<g class="bikes-cross" visibility="hidden"><path stroke="var(--soft)"/><circle r="5" fill="var(--members)" stroke="var(--card)" stroke-width="2"/><circle r="5" fill="var(--passes)" stroke="var(--card)" stroke-width="2"/></g>';
+
+          svg.onpointermove = (e) => {
+            const box = svg.getBoundingClientRect();
+            const i = Math.max(0, Math.min(rides.length - 1, Math.round(((e.clientX - box.left - left) / (width - left - right)) * (rides.length - 1))));
+            const ride = rides[i];
+            const cross = svg.querySelector('.bikes-cross');
+            const [m, p] = cross.querySelectorAll('circle');
+            cross.setAttribute('visibility', 'visible');
+            cross.querySelector('path').setAttribute('d', `M${x(i)} ${top}V${height - bottom}`);
+            [[m, ride.members], [p, ride.passes]].forEach(([dot, v]) => { dot.setAttribute('cx', x(i)); dot.setAttribute('cy', y(v)); });
+            tip.innerHTML = `<b>${day(ride.date)}</b>Members ${ride.members.toLocaleString('en')}<br>Day passes ${ride.passes.toLocaleString('en')}`;
+            tip.classList.add('is-on');
+            const flip = x(i) + tip.offsetWidth + 24 > width;
+            tip.style.transform = `translate(${flip ? x(i) - tip.offsetWidth - 14 : x(i) + 14}px, 6px)`;
+          };
+          svg.onpointerleave = () => { tip.classList.remove('is-on'); svg.querySelector('.bikes-cross').setAttribute('visibility', 'hidden'); };
+        }
+
+        function load(days) {
+          const all = makeRides(days * 2);
+          rides = all.slice(days);
+          const sum = (list) => list.reduce((n, r) => n + r.members + r.passes, 0);
+          const change = (sum(rides) / sum(all.slice(0, days)) - 1) * 100;
+          $('.bikes-total strong').textContent = sum(rides).toLocaleString('en');
+          $('.bikes-total span').textContent = `rides, ${Math.abs(change).toFixed(1)}% ${change < 0 ? 'fewer' : 'more'} than the ${days} days before`;
+          $('.bikes-table').innerHTML = `<table><thead><tr><th>Day</th><th>Members</th><th>Day passes</th></tr></thead><tbody>${[...rides].reverse().map((r) => `<tr><td>${day(r.date)}</td><td>${r.members.toLocaleString('en')}</td><td>${r.passes.toLocaleString('en')}</td></tr>`).join('')}</tbody></table>`;
+          draw();
+        }
+
+        app.addEventListener('change', (e) => e.target.name === 'range' && load(Number(e.target.value)));
+        $('[data-view]').addEventListener('click', (e) => {
+          const table = e.target.getAttribute('aria-pressed') !== 'true';
+          e.target.setAttribute('aria-pressed', table);
+          e.target.textContent = table ? 'Show as chart' : 'Show as table';
+          $('.bikes-chart').hidden = table;
+          $('.bikes-table').hidden = !table;
+          draw();
+        });
+
+        $('.bikes-stations').innerHTML = stations.map((s) => `<li><b>${s.name}</b><span>${s.bikes} of ${s.docks}</span>
+          <div class="bikes-meter"><i style="width:${(s.bikes / s.docks) * 100}%"></i></div>${s.flag ? `<small class="bikes-flag">${s.flag}</small>` : ''}</li>`).join('');
+
+        const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const peak = (h, at, wide) => Math.exp(-((h - at) ** 2) / wide);
+        $('.bikes-hours').innerHTML = names.map((name, d) => `<span>${name}</span>${Array.from({ length: 24 }, (_, h) => {
+          const busy = d < 5 ? peak(h, 8, 3) * 0.9 + peak(h, 17.5, 5) + peak(h, 13, 6) * 0.3 : peak(h, 14, 18) * 0.85;
+          const share = Math.min(1, busy * (0.85 + noise(d * 24 + h) * 0.15) + 0.03);
+          return `<i style="background:color-mix(in oklab, var(--members) ${Math.round(share * 100)}%, var(--grid))" data-say="${name} at ${h}:00, about ${Math.round(share * 390)} rides"></i>`;
+        }).join('')}`).join('') + `<span></span>${Array.from({ length: 24 }, (_, h) => `<span>${h % 6 ? '' : `${h}:00`}</span>`).join('')}`;
+        const note = $('.bikes-note'), hint = note.textContent;
+        $('.bikes-hours').addEventListener('pointerover', (e) => { note.textContent = e.target.dataset.say ?? hint; });
+
+        new ResizeObserver(draw).observe($('.bikes-chart'));
+        load(30);
+      });
+    }
+  </script>
+</body>
+</html>
