@@ -1336,5 +1336,105 @@
     "height": 700,
     "js": true,
     "font": "Gloock, Work Sans"
+  },
+  {
+    "slug": "dashboards/weather-station",
+    "name": "Weather station",
+    "blurb": "A forecast you can scrub. Drag through the day and the sky, sun, rain and town change with the hour.",
+    "tip": "Put your forecast in the `hours` list: temperature, chance of rain, wind and cloud cover, one entry per hour.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Afacad"
+  },
+  {
+    "slug": "dashboards/submarine",
+    "name": "Submarine",
+    "blurb": "A control room for a small submarine: steer the depth, watch the sonar find things and keep an eye on the air.",
+    "tip": "Change `floor` for your own seabed and `finds` for what the sonar can hear. The depth lever is a normal range input.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Chakra Petch"
+  },
+  {
+    "slug": "dashboards/ski-lifts",
+    "name": "Ski resort",
+    "blurb": "A mountain with its lifts running. See queues, snow and which runs are open, and close a lift with one click.",
+    "tip": "Lifts and runs are lists of points on the mountain drawing. A chair moves along its lift only while it is open.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Dosis"
+  },
+  {
+    "slug": "dashboards/bakery",
+    "name": "Bakery counter",
+    "blurb": "A shop dashboard that is the shop: shelves empty as things sell, the till adds up and the oven tells you what to bake next.",
+    "tip": "Products live in the `goods` list with a price, stock and shape. Connect `sell` to your real orders.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Chewy, Mulish"
+  },
+  {
+    "slug": "dashboards/money-jars",
+    "name": "Money jars",
+    "blurb": "A budget kept in jars. Drag the lids to move money between them and see what the month looks like.",
+    "tip": "Set each jar in the `jars` list with a planned amount and what is spent. Whatever you add to one jar comes out of the rest.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Sour Gummy"
+  },
+  {
+    "slug": "dashboards/observatory",
+    "name": "Observatory tonight",
+    "blurb": "A star map for tonight. Turn the sky through the night, point the telescope and read what you are looking at.",
+    "tip": "Stars are given by right ascension in hours and declination in degrees. Set `latitude` to where your visitors live.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Marcellus, Mulish"
+  },
+  {
+    "slug": "dashboards/run-log",
+    "name": "Run log",
+    "blurb": "Your week of running: pick a run and trace its route while pace, hills and heart rate follow along.",
+    "tip": "Every run is a route path plus a few numbers per kilometre. Swap in your own from a GPX file.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Big Shoulders Display, Albert Sans"
+  },
+  {
+    "slug": "dashboards/wind-farm",
+    "name": "Wind farm",
+    "blurb": "Turbines that spin at their real speed. Change the wind, click one to stop it and see how many homes you can light.",
+    "tip": "Output follows a usual turbine curve: nothing under 3 m/s, full power from 12, and a safety stop above 25.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Red Hat Display"
+  },
+  {
+    "slug": "dashboards/aquarium",
+    "name": "Aquarium keeper",
+    "blurb": "A tank full of named fish. Feed them, dim the lights, and click a fish to read its file.",
+    "tip": "Add residents to the `fish` list with a colour, size and note. The gauges react to what you do in the tank.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Baloo Bhaijaan 2"
+  },
+  {
+    "slug": "dashboards/sound-desk",
+    "name": "Sound desk",
+    "blurb": "A mixing desk for a five-piece band. Push the faders, mute a player and watch the levels and the stage react.",
+    "tip": "The band is simulated, so it runs silently. Feed `level(i)` from your own audio analyser to drive the meters.",
+    "width": 1280,
+    "height": 800,
+    "js": true,
+    "font": "Oxanium"
   }
 ]

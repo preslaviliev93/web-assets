@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run log</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Albert+Sans:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .runs {
+      display: grid;
+      grid-template: 1fr auto / minmax(0, 1.250fr) minmax(0, 1fr);
+      min-height: 100vh;
+      background: #fff;
+      color: #101820;
+      font: 500 17px/1.35 "Albert Sans", "Trebuchet MS", sans-serif;
+
+      & .runs-map { position: relative; overflow: hidden; background: #c4e86b; min-height: 340px; } & .runs-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .runs-stats { display: flex; flex-direction: column; gap: 22px; padding: 34px 40px; }
+      & h1 { margin: 0; font: 900 74px/.9 "Big Shoulders Display", Impact, sans-serif; text-transform: none; }
+      & dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0; } & dd { margin: 0; font: 700 43px/1 "Big Shoulders Display", Impact, sans-serif; font-variant-numeric: tabular-nums; }
+      & .runs-lines { flex: 1; display: grid; gap: 14px; cursor: ew-resize; touch-action: pan-y; min-height: 270px; } & .runs-lines > div { position: relative; display: grid; grid-template-rows: auto 1fr; } & .runs-lines svg { width: 100%; height: 100%; min-height: 64px; overflow: visible; }
+      & .runs-lines header { display: flex; justify-content: space-between; } & .runs-lines b { font-variant-numeric: tabular-nums; }
+      & .runs-lines:focus-visible { outline: 3px solid #ff4f1f; outline-offset: 7px; }
+      & .runs-week { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); background: #101820; }
+      & .runs-week button { display: grid; grid-template-rows: 74px auto; gap: 9px; padding: 18px 8px 17px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; } & .runs-week button i { justify-self: center; align-self: end; width: 44px; height: calc(var(--km) * 6px); background: #c4e86b; } & .runs-week button[aria-pressed="true"] { background: #ff4f1f; } & .runs-week button[aria-pressed="true"] i { background: #fff; } & .runs-week button:disabled { color: #7c8894; cursor: default; } & .runs-week button:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+      @media (max-width: 860px) { grid-template: auto auto auto / 1fr; & .runs-stats { padding: 24px 20px; } & h1 { font-size: 54px; } & dd { font-size: 33px; } & .runs-week button i { width: 26px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="runs">
+    <div class="runs-map"><svg viewBox="0 0 720 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 420q120-90 260-40t240-60 260 30v280H-20z" fill="#a9d64a" /><path d="M430-20q-40 110 60 180t60 190-120 140-40 160" fill="none" stroke="#4db4e6" stroke-width="54" /><path d="M-20 170q190 60 330-10T740 230M150-20q40 200-20 330T190 640" fill="none" stroke="#fff" stroke-width="15" />
+      <g data-woods></g><path data-under fill="none" stroke="#101820" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" /><path data-route fill="none" stroke="#ff4f1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      <g data-runner><circle r="21" fill="#101820" /><circle cx="2" cy="-9" r="4" fill="#fff" /><path d="M0-4l-3 9 5 4-1 8M-3 5l-6 6M0-3l7 4M0-3l-7 4" stroke="#fff" stroke-width="3.200" fill="none" stroke-linecap="round" /></g>
+    </svg></div>
+    <section class="runs-stats"><h1></h1><dl><div><dt>Distance</dt><dd data-km></dd></div><div><dt>Time</dt><dd data-time></dd></div><div><dt>Pace</dt><dd data-pace></dd></div></dl>
+      <div class="runs-lines" role="slider" tabindex="0" aria-label="Position along the run" aria-valuemin="0" aria-valuemax="100"></div></section>
+    <nav class="runs-week" aria-label="This week"></nav>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.runs').forEach((page) => {
+        // Values are spread evenly over the run: metres above sea level, heart rate, and minutes per km.
+        const week = [
+          { day: 'Mon', name: 'Round the pond', km: 5.200, d: 'M170 470C120 360 210 300 300 330S430 420 380 490 220 560 170 470z', up: [12, 14, 20, 26, 24, 18, 13, 12], heart: [112, 138, 146, 152, 155, 154, 158, 161], pace: [5.900, 5.600, 5.500, 5.600, 5.400, 5.300, 5.300, 5.100] },
+          { day: 'Tue' },
+          { day: 'Wed', name: 'Hill, why', km: 7.800, d: 'M140 540Q80 400 160 300T140 140 300 80 400 200 330 330 250 430 300 540', up: [12, 30, 62, 98, 121, 90, 44, 16], heart: [118, 149, 166, 178, 181, 160, 151, 149], pace: [5.700, 6.100, 6.800, 7.400, 7.100, 5.200, 4.900, 5.100] },
+          { day: 'Thu', name: 'Late for the bus', km: 1.900, d: 'M150 330Q250 300 330 340T520 300 640 330', up: [15, 15, 16, 15, 14, 14, 15, 15], heart: [124, 151, 168, 175, 180, 184, 186, 188], pace: [4.700, 4.400, 4.200, 4.100, 4, 3.900, 3.900, 3.800] },
+          { day: 'Fri' },
+          { day: 'Sat', name: 'Both bridges', km: 12.400, d: 'M120 480Q90 330 220 250T400 170 560 120 640 260 600 400 470 470 320 520 120 480z', up: [12, 18, 25, 31, 22, 28, 19, 12], heart: [115, 141, 148, 151, 153, 158, 162, 165], pace: [5.800, 5.600, 5.500, 5.500, 5.600, 5.700, 5.700, 5.400] },
+          { day: 'Sun', name: 'With the dog', km: 3.400, d: 'M200 460Q150 380 230 360T260 270 170 240 210 150 330 210 300 320 380 400 290 470 200 460z', up: [12, 13, 15, 14, 16, 15, 13, 12], heart: [98, 118, 109, 128, 104, 121, 112, 119], pace: [7.900, 6.200, 9.100, 6, 9.800, 6.300, 8.800, 6.900] },
+        ];
+        const $ = (s) => page.querySelector(s), lines = $('.runs-lines'), route = $('[data-route]'), nav = $('.runs-week');
+        const kinds = [['up', 'Height', '#7bb51f', (v) => `${Math.round(v)} m`], ['heart', 'Heart', '#ff4f1f', (v) => `${Math.round(v)} bpm`], ['pace', 'Pace', '#1b86d1', (v) => clock(v)]];
+        const clock = (m) => { const s = Math.round(m * 60), h = Math.floor(s / 3600); return `${h ? `${h}:` : ''}${h ? String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+        let run = week[5], at = .62, frame;
+
+        const smooth = (list, t) => { const p = t * (list.length - 1), i = Math.min(list.length - 2, Math.floor(p)), f = p - i; return list[i] + (list[i + 1] - list[i]) * (f * f * (3 - 2 * f)); };
+        $('[data-woods]').innerHTML = [[60, 90], [90, 120], [50, 135], [560, 520], [600, 540], [640, 510], [580, 570], [240, 40], [330, 420], [360, 400], [670, 90], [40, 560], [90, 580]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="23" fill="#4d9440"/><circle cx="${x - 6}" cy="${y - 6}" r="10" fill="#7dbd55"/>`).join('');
+        nav.innerHTML = week.map((r, i) => `<button type="button" value="${i}" style="--km:${r.km ?? .35}" ${r.km ? '' : 'disabled'}><i></i><span>${r.day}<br>${r.km ? `${r.km} km` : 'Rest'}</span></button>`).join('');
+
+        function choose(next) {
+          run = next;
+          const mean = run.pace.reduce((a, b) => a + b) / run.pace.length;
+          $('h1').textContent = run.name;
+          $('[data-km]').textContent = run.km.toFixed(1);
+          $('[data-time]').textContent = clock(mean * run.km);
+          $('[data-pace]').textContent = clock(mean);
+          route.setAttribute('d', run.d);
+          $('[data-under]').setAttribute('d', run.d);
+          nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', week[b.value] === run));
+          lines.innerHTML = kinds.map(([id, name, c]) => {
+            const low = Math.min(...run[id]), high = Math.max(...run[id]), y = (v) => 60 - (v - low) / (high - low || 1) * 52;
+            const path = Array.from({ length: 81 }, (_, i) => `${i * 5} ${y(smooth(run[id], i / 80)).toFixed(1)}`).join('L');
+            return `<div><header><span>${name}</span><b></b></header><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><path d="M${path}L400 64L0 64z" fill="${c}" opacity=".2"/><path d="M${path}" fill="none" stroke="${c}" stroke-width="3.500" vector-effect="non-scaling-stroke"/><path data-mark d="M0-4v72" stroke="#101820" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`;
+          }).join('');
+          draw();
+        }
+        function draw() {
+          const length = route.getTotalLength(), p = route.getPointAtLength(at * length);
+          route.setAttribute('stroke-dasharray', `${at * length} ${length}`);
+          $('[data-runner]').setAttribute('transform', `translate(${p.x} ${p.y})`);
+          [...lines.children].forEach((row, i) => {
+            row.querySelector('b').textContent = kinds[i][3](smooth(run[kinds[i][0]], at));
+            row.querySelector('[data-mark]').setAttribute('transform', `translate(${at * 400})`);
+          });
+          lines.setAttribute('aria-valuenow', Math.round(at * 100));
+          lines.setAttribute('aria-valuetext', `${(at * run.km).toFixed(1)} km`);
+        }
+        function play() { // run the whole route once when a day is picked
+          cancelAnimationFrame(frame);
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) { at = 1; return draw(); }
+          const started = performance.now(), length = 1400 + run.km * 90;
+          frame = requestAnimationFrame(function go(now) { at = Math.max(0, Math.min(1, (now - started) / length)); draw(); if (at < 1) frame = requestAnimationFrame(go); });
+        }
+        const point = (event) => { cancelAnimationFrame(frame); const box = lines.getBoundingClientRect(); at = Math.max(0, Math.min(1, (event.clientX - box.left) / box.width)); draw(); };
+        lines.addEventListener('pointermove', point);
+        lines.addEventListener('pointerdown', point);
+        lines.addEventListener('keydown', (event) => { const by = { ArrowRight: .02, ArrowLeft: -.02 }[event.key]; if (by) { event.preventDefault(); cancelAnimationFrame(frame); at = Math.max(0, Math.min(1, at + by)); draw(); } });
+        nav.addEventListener('click', (event) => { const b = event.target.closest('button'); if (b) { choose(week[b.value]); play(); } });
+        choose(run);
+      });
+    }
+  </script>
+</body>
+</html>

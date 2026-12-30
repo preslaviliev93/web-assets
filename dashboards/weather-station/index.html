@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather station</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Afacad:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .weather {
+      --ink: #fff;
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(var(--top), var(--low) 78%);
+      color: #fff;
+      font: 500 21px/1.3 Afacad, "Trebuchet MS", sans-serif;
+
+      & .weather-scene { position: absolute; inset: 0; width: 100%; height: calc(100% - 240px); }
+      & canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      & .weather-now { position: relative; padding: 42px 52px 0; text-shadow: 0 2px 9px #0004; }
+      & h1 { margin: 0; font-size: 31px; font-weight: 700; line-height: 1.1; }
+      & .weather-now output { display: block; font-size: 148px; font-weight: 700; line-height: .95; letter-spacing: -.04em; }
+      & .weather-now p { margin: 0; font-size: 29px; }
+      & dl { position: absolute; right: 40px; top: 40px; display: grid; grid-template-columns: auto auto; gap: 5px 22px; margin: 0; padding: 15px 20px; background: #0b1b38a6; font-size: 23px; }
+      & dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+      & .weather-chart { position: absolute; inset: auto 0 0; height: 240px; background: #0b1b38; cursor: ew-resize; touch-action: pan-y; }
+      & .weather-chart svg { display: block; width: 100%; height: 100%; }
+      & .weather-chart:focus-visible { outline: 4px solid #ffd84d; outline-offset: -6px; }
+      & .weather-hours { position: absolute; inset: auto 0 14px; height: 24px; pointer-events: none; }
+      & .weather-hours span { position: absolute; translate: -50%; color: #b7c6e8; font-size: 19px; }
+      & .weather-tab { position: absolute; top: 0; width: 4px; height: 100%; margin-left: -2px; background: #ffd84d; pointer-events: none; }
+      & .weather-tab b { position: absolute; top: 14px; left: 14px; font-size: 24px; line-height: 1; white-space: nowrap; }
+      & .weather-tab.is-late b { left: auto; right: 14px; }
+      @media (max-width: 700px) { & .weather-now { padding: 28px 24px 0; } & .weather-now output { font-size: 104px; } & dl { inset: auto auto 256px 16px; font-size: 19px; gap: 1px 14px; padding: 10px 14px; } & .weather-hours span:nth-child(even) { display: none; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="weather">
+    <svg class="weather-scene" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="weather-stars" fill="#fff"></g>
+      <circle class="weather-sun" r="52" fill="#ffe27a" /><path class="weather-moon" d="M14-38a40 40 0 1 0 24 52A32 32 0 0 1 14-38z" fill="#f4f1dc" />
+      <g class="weather-clouds" fill="#fff"><g><path d="M0 60a34 34 0 0 1 20-62 52 52 0 0 1 98-14 40 40 0 0 1 60 34 22 22 0 0 1 2 42z" /></g><g><path d="M0 60a34 34 0 0 1 20-62 52 52 0 0 1 98-14 40 40 0 0 1 60 34 22 22 0 0 1 2 42z" /></g><g><path d="M0 60a34 34 0 0 1 20-62 52 52 0 0 1 98-14 40 40 0 0 1 60 34 22 22 0 0 1 2 42z" /></g><g><path d="M0 60a34 34 0 0 1 20-62 52 52 0 0 1 98-14 40 40 0 0 1 60 34 22 22 0 0 1 2 42z" /></g></g>
+      <path class="weather-far" d="M0 470q180-120 380-70t420-50 480 60v150H0z" /><path class="weather-near" d="M0 520q240-70 520-40t760-30v110H0z" />
+      <g class="weather-town"></g>
+    </svg>
+    <canvas aria-hidden="true"></canvas>
+    <div class="weather-now"><h1>Pebble Cove</h1><output></output><p></p></div>
+    <dl><dt>Rain</dt><dd data-rain></dd><dt>Wind</dt><dd data-wind></dd><dt>Sunrise</dt><dd>6:10</dd><dt>Sunset</dt><dd>19:40</dd></dl>
+    <div class="weather-chart" role="slider" tabindex="0" aria-label="Hour of the day" aria-valuemin="0" aria-valuemax="23.5"><svg viewBox="0 0 1280 240" preserveAspectRatio="none" aria-hidden="true"></svg><div class="weather-hours" aria-hidden="true"></div><div class="weather-tab"><b></b></div></div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.weather').forEach((page) => {
+        // Temperature, chance of rain, wind, cloud cover for every hour.
+        const hours = [[11, 5, 6, .1], [10, 5, 6, .1], [10, 5, 5, .1], [9, 5, 5, .2], [9, 10, 6, .2], [9, 10, 7, .3], [10, 5, 8, .2], [12, 0, 9, .1], [14, 0, 10, .1], [16, 0, 12, .2], [18, 5, 14, .3], [20, 15, 17, .5], [21, 35, 21, .7], [20, 70, 28, .9], [17, 95, 34, 1], [16, 90, 32, 1], [16, 60, 26, .8], [17, 25, 20, .5], [17, 10, 15, .3], [16, 5, 12, .3], [15, 0, 10, .2], [14, 0, 8, .1], [13, 0, 7, .1], [12, 0, 6, .1], [11, 0, 6, .1]];
+        const skies = [[0, '#0b1435', '#28346d'], [5, '#1c2560', '#6a5b9c'], [6.5, '#5f7fc8', '#ffb489'], [8.500, '#3f9bea', '#bfe6ff'], [16, '#3c93e0', '#c6e6fa'], [18.5, '#5673c9', '#ffc07f'], [19.8, '#40407f', '#f0766a'], [21, '#141c48', '#3b3f7d'], [24, '#0b1435', '#28346d']];
+        const $ = (s) => page.querySelector(s), chart = $('.weather-chart'), canvas = $('canvas'), ctx = canvas.getContext('2d');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let hour = 9.5, drops = [];
+
+        const mix = (a, b, t) => `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('')}`;
+        const at = (n) => { const i = Math.min(23, Math.floor(hour)); return hours[i][n] + (hours[i + 1][n] - hours[i][n]) * (hour - i); };
+        const x = (h) => h / 24 * 1280, y = (t) => 190 - (t - 6) * 8.200;
+
+        $('.weather-stars').innerHTML = Array.from({ length: 70 }, (_, i) => `<circle cx="${i * 197 % 1280}" cy="${i * 89 % 330}" r="${i % 5 ? 1.300 : 2.300}"/>`).join('');
+        let windows = '';
+        const homes = [[250, 70, 60, '#e85d4a'], [318, 54, 82, '#f4b942'], [376, 78, 52, '#4fa3a5'], [860, 62, 74, '#f08a5d'], [926, 84, 54, '#b8d0eb'], [1016, 52, 90, '#e85d4a']];
+        $('.weather-town').innerHTML = homes.map(([hx, w, h, c]) => {
+          const top = 498 - h;
+          for (let i = 0; i < Math.floor(w / 24); i++) for (let j = 0; j < Math.floor(h / 28); j++) windows += `<path d="M${hx + 9 + i * 24} ${top + 10 + j * 27}h11v14h-11z"/>`;
+          return `<path d="M${hx} 520V${top}h${w}v${520 - top}z" fill="${c}"/><path d="M${hx - 6} ${top}l${w / 2 + 6}-28 ${w / 2 + 6} 28z" fill="#33405e"/>`;
+        }).join('') + `<g data-windows>${windows}</g><path data-shade d="M0 0h1280v560H0z" fill="#0b1435"/>`;
+        $('[data-shade]').remove();
+
+        const curve = Array.from({ length: 49 }, (_, i) => { const h = i / 2, k = Math.min(23, Math.floor(h)); return `${x(h)} ${y(hours[k][0] + (hours[k + 1][0] - hours[k][0]) * (h - k))}`; }).join('L');
+        chart.querySelector('svg').innerHTML = `${hours.slice(0, 24).map(([, rain], i) => `<rect x="${x(i) + 3}" y="${200 - rain * 1.300}" width="${x(1) - 6}" height="${rain * 1.300}" fill="#2e6fd1"/>`).join('')}<path d="M${curve}" fill="none" stroke="#ff9d5c" stroke-width="5" vector-effect="non-scaling-stroke"/>`;
+        $('.weather-hours').innerHTML = [3, 6, 9, 12, 15, 18, 21].map((h) => `<span style="left:${h / 24 * 100}%">${h}:00</span>`).join('');
+
+        function draw() {
+          const i = skies.findIndex(([h]) => h > hour), a = skies[Math.max(0, i - 1)], b = skies[i] ?? a, t = (hour - a[0]) / ((b[0] - a[0]) || 1);
+          const grey = at(3) ** 2 * .7, day = Math.max(0, Math.sin((hour - 5.7) / 14.4 * Math.PI)), light = Math.min(1, day * 2.500);
+          page.style.setProperty('--top', mix(mix(a[1], b[1], t), light > .5 ? '#5d6f86' : '#1b2338', grey));
+          page.style.setProperty('--low', mix(mix(a[2], b[2], t), light > .5 ? '#a9b6c4' : '#333d57', grey));
+          const sun = (hour - 6.200) / 13.500, night = ((hour + 24 - 19.500) % 24) / 11;
+          $('.weather-sun').setAttribute('transform', `translate(${120 + sun * 1040} ${430 - Math.sin(sun * Math.PI) * 330})`);
+          $('.weather-moon').setAttribute('transform', `translate(${160 + night * 960} ${400 - Math.sin(Math.min(1.1, night) * Math.PI) * 300})`);
+          $('.weather-stars').setAttribute('opacity', Math.max(0, 1 - light * 2) * (1 - grey));
+          $('.weather-far').setAttribute('fill', mix('#22335c', '#7fbf8a', light * (1 - grey * .5)));
+          $('.weather-near').setAttribute('fill', mix('#172445', '#4c9c5c', light * (1 - grey * .5)));
+          $('.weather-town').style.filter = `brightness(${.35 + light * .65 - grey * .15})`;
+          $('[data-windows]').setAttribute('fill', light < .45 ? '#fff3a8' : '#fff9');
+          $('[data-windows]').style.filter = light < .45 ? 'brightness(2.6)' : '';
+          [...$('.weather-clouds').children].forEach((cloud, n) => {
+            cloud.setAttribute('transform', `translate(${(n * 370 + hour * 46) % 1560 - 200} ${90 + n * 47 % 110}) scale(${.9 + at(3) * .9})`);
+            cloud.setAttribute('opacity', Math.max(0, Math.min(1, at(3) * 2.500 - n * .35)));
+            cloud.setAttribute('fill', mix(light > .4 ? '#ffffff' : '#7681a8', '#6b7a90', grey));
+          });
+          const rain = Math.round(at(1) / 5) * 5, wind = Math.round(at(2));
+          const clock = `${Math.floor(hour)}:${hour % 1 >= .5 ? '30' : '00'}`;
+          const words = rain > 65 ? 'Heavy rain. Stay in, bake something' : rain > 30 ? 'Showers about. Take the big umbrella' : at(3) > .6 ? 'Clouding over' : light < .2 ? 'Clear night, good for stars' : wind > 15 ? 'Breezy and bright' : 'Blue sky, hardly a breeze';
+          $('output').textContent = `${Math.round(at(0))}\u00b0`;
+          $('.weather-now p').textContent = words;
+          $('[data-rain]').textContent = `${rain}%`;
+          $('[data-wind]').textContent = `${wind} km/h`;
+          const tab = $('.weather-tab');
+          tab.style.left = `${hour / 24 * 100}%`;
+          tab.classList.toggle('is-late', hour > 21);
+          tab.querySelector('b').textContent = clock;
+          chart.setAttribute('aria-valuenow', hour);
+          chart.setAttribute('aria-valuetext', `${clock}, ${Math.round(at(0))} degrees, ${rain}% rain`);
+        }
+        function fall() {
+          const w = canvas.width = canvas.clientWidth, h = canvas.height = canvas.clientHeight, want = at(1) > 30 ? Math.round((at(1) - 25) * 4) : 0, lean = at(2) * .07;
+          while (drops.length < want) drops.push({ x: Math.random() * w * 1.2, y: Math.random() * h, v: 11 + Math.random() * 9 });
+          drops.length = Math.min(drops.length, want);
+          ctx.strokeStyle = '#dcebffb0';
+          ctx.lineWidth = 1.600;
+          ctx.beginPath();
+          for (const d of drops) {
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x - lean * 6, d.y + d.v * 1.600);
+            d.x -= lean * 2; d.y += d.v;
+            if (d.y > h - 240) { d.y = -30; d.x = Math.random() * w * 1.200; }
+          }
+          ctx.stroke();
+          if (!calm) requestAnimationFrame(fall);
+        }
+        const set = (h) => { hour = Math.max(0, Math.min(23.5, Math.round(h * 4) / 4)); draw(); if (calm) fall(); };
+        const point = (event) => { const box = chart.getBoundingClientRect(); set((event.clientX - box.left) / box.width * 24); };
+        chart.addEventListener('pointerdown', (event) => { chart.setPointerCapture(event.pointerId); point(event); });
+        chart.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse' || chart.hasPointerCapture(event.pointerId)) point(event); });
+        chart.addEventListener('keydown', (event) => { const by = { ArrowRight: .5, ArrowLeft: -.5, PageUp: 3, PageDown: -3 }[event.key]; if (by) { event.preventDefault(); set(hour + by); } });
+        draw();
+        fall();
+      });
+    }
+  </script>
+</body>
+</html>

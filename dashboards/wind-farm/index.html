@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind farm</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;900&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .farm {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(#ff9a5a, #ffd98a 52%, #3b9c8f 52%, #1d6f74);
+      color: #17233c;
+      font: 500 18px/1.35 "Red Hat Display", "Trebuchet MS", sans-serif;
+
+      & .farm-sea { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .farm-mill { cursor: pointer; outline: none; } & .farm-mill:hover .farm-tower, & .farm-mill:focus-visible .farm-tower { fill: #ffe03d; }
+      & .farm-mill text { font-size: 17px; font-weight: 900; text-anchor: middle; fill: #fff; }
+      & .farm-mill.is-off .farm-blades { opacity: .55; }
+      & .farm-top { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; padding: 34px 44px 0; }
+      & h1 { margin: 0; font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+      & .farm-power { text-align: right; } & .farm-power b { display: block; font-size: 76px; font-weight: 900; line-height: .9; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      & label { display: grid; grid-template-columns: 1fr auto; gap: 7px; width: 300px; margin-top: 18px; font-weight: 900; }
+      & input { grid-column: 1 / -1; width: 100%; height: 34px; margin: 0; appearance: none; border-radius: 20px; background: linear-gradient(90deg, #fff, #17233c); cursor: pointer; }
+      & input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border: 6px solid #fff; border-radius: 50%; background: #e5383b; box-sizing: border-box; }
+      & input::-moz-range-thumb { width: 34px; height: 34px; border: 6px solid #fff; border-radius: 50%; background: #e5383b; box-sizing: border-box; }
+      & input:focus-visible { outline: 3px solid #17233c; outline-offset: 3px; }
+      & .farm-homes { position: absolute; inset: auto 0 0; background: #17233c; } & .farm-homes svg { display: block; width: 100%; height: 130px; }
+      & .farm-homes p { position: absolute; right: 44px; bottom: 100%; margin: 0; padding: 9px 18px 5px; border-radius: 12px 12px 0 0; background: #17233c; color: #fff; font-weight: 900; }
+      & .farm-homes path { transition: fill .4s; }
+      @media (max-width: 760px) { & .farm-top { padding: 22px 20px 0; } & h1 { font-size: 30px; } & .farm-power { text-align: left; } & .farm-power b { font-size: 54px; } & .farm-homes p { right: 20px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="farm">
+    <svg class="farm-sea" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice"><circle cx="660" cy="416" r="120" fill="#fff3c4" /><path d="M0 416h1280v384H0z" fill="#2c8f8c" /><g data-waves stroke="#7fd1c4" stroke-width="4" stroke-linecap="round" fill="none"></g><g data-mills></g></svg>
+    <div class="farm-top"><div><h1>Sandbank wind farm</h1><label>Wind <output></output><input type="range" min="0" max="30" step="0.5" value="9" aria-label="Wind speed in metres per second"></label></div>
+      <div class="farm-power" aria-live="off"><b></b><span></span></div></div>
+    <div class="farm-homes"><p></p><svg viewBox="0 0 1280 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.farm').forEach((farm) => {
+        const $ = (s) => farm.querySelector(s), slider = $('input'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const mills = [[250, 470, .72], [430, 500, .92], [640, 455, .62], [820, 520, 1], [1010, 475, .76], [1150, 505, .9]].map(([x, y, s], i) => ({ x, y, s, on: true, angle: i * 37, speed: 0, name: `T${i + 1}` }));
+        const biggest = 8, perHome = .0021; // megawatts for one turbine, and for one home
+        const order = [2, 0, 4, 1, 5, 3]; // far ones first, so near ones are drawn on top
+
+        $('[data-mills]').innerHTML = order.map((i) => { const m = mills[i]; return `<g class="farm-mill" role="switch" tabindex="0" data-i="${i}" aria-label="Turbine ${i + 1}" transform="translate(${m.x} ${m.y}) scale(${m.s})"><path d="M-120-300h240v420h-240z" fill="#0000"/><ellipse cy="112" rx="42" ry="9" fill="#1d6f74"/><path class="farm-tower" d="M-6-160h12l8 272h-28z" fill="#fff"/><path d="M-17 78h34v34h-34z" fill="#e5383b"/><text y="101">${m.name}</text><g class="farm-blades" transform="translate(0 -166)"><g data-spin>${[0, 120, 240].map((a) => `<path d="M-7 0Q-15-60 0-134 9-60 7 0z" fill="#fff" stroke="#c9d5de" stroke-width="2" transform="rotate(${a})"/>`).join('')}</g><circle r="11" fill="#17233c"/></g></g>`; }).join('');
+        const nodes = Object.fromEntries([...farm.querySelectorAll('.farm-mill')].map((n) => [n.dataset.i, n]));
+        const homes = [];
+        let art = '';
+        for (let x = 0, i = 0; x < 1280; i++) {
+          const w = 42 + i * 13 % 30, h = 34 + i * 29 % 62;
+          art += `<path d="M${x} 130V${130 - h}h${w - 4}v${h}z" fill="${['#2c3e66', '#364b7a', '#24345a'][i % 3]}"/>`;
+          for (let c = 0; c < Math.floor(w / 17); c++) for (let r = 0; r < Math.floor(h / 19); r++) homes.push(`M${x + 6 + c * 16} ${130 - h + 8 + r * 19}h8v10h-8z`);
+          x += w;
+        }
+        $('.farm-homes svg').innerHTML = art + homes.map((d) => `<path data-home d="${d}"/>`).join('');
+        // A shuffled order makes the lights come on here and there instead of left to right.
+        const lights = [...farm.querySelectorAll('[data-home]')].map((n, i) => [Math.sin(i * 78.2) * 1e4 % 1, n]).sort((a, b) => a[0] - b[0]).map(([, n]) => n);
+
+        const share = (wind) => (wind < 3 || wind > 25 ? 0 : Math.min(1, ((wind ** 3) - 27) / (12 ** 3 - 27)));
+        function draw() {
+          const wind = Number(slider.value), running = mills.filter((m) => m.on).length, power = share(wind) * biggest * running;
+          $('output').textContent = `${wind} m/s`;
+          $('.farm-power b').textContent = `${power.toFixed(1)} MW`;
+          $('.farm-power span').textContent = wind > 25 ? 'Too strong. Blades locked for safety' : wind < 3 ? 'Not enough wind to turn' : `${running} of ${mills.length} turbines on`;
+          $('.farm-homes p').textContent = `${Math.round(power / perHome / 100) * 100} homes lit`;
+          const lit = Math.round(power / (biggest * mills.length) * lights.length);
+          lights.forEach((n, i) => n.setAttribute('fill', i < lit ? '#ffe03d' : '#17233c'));
+          mills.forEach((m, i) => { nodes[i].classList.toggle('is-off', !m.on); nodes[i].setAttribute('aria-checked', m.on); });
+        }
+        let last = 0;
+        function step(now) {
+          const dt = Math.min(.05, (now - last) / 1000 || 0), wind = Number(slider.value);
+          last = now;
+          mills.forEach((m, i) => {
+            const want = m.on && share(wind) ? 40 + share(wind) * 190 : 0;
+            m.speed += (want - m.speed) * dt * .9; // heavy blades take a while
+            m.angle = (m.angle + m.speed * dt) % 360;
+            nodes[i].querySelector('[data-spin]').setAttribute('transform', `rotate(${m.angle})`);
+          });
+          let d = '';
+          for (let i = 0; i < 40; i++) { const row = i % 8, y = 440 + row * row * 6, w = 14 + row * 5, x = ((i * 211 + now / 1000 * (4 + wind * 3) * (1 + row * .3)) % 1400) - 60; d += `M${x} ${y}q${w / 2}-${2 + wind * .35} ${w} 0`; }
+          $('[data-waves]').innerHTML = `<path d="${d}"/>`;
+          if (!calm) requestAnimationFrame(step);
+        }
+        const flip = (event) => { const n = event.target.closest('.farm-mill'); if (n) { mills[n.dataset.i].on = !mills[n.dataset.i].on; draw(); } };
+        $('[data-mills]').addEventListener('click', flip);
+        $('[data-mills]').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(event); } });
+        slider.addEventListener('input', draw);
+        draw();
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>

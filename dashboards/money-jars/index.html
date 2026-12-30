@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Money jars</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@500;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .jars {
+      min-height: 100vh;
+      padding: 34px 44px 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      background: #ffd9e8;
+      color: #40183c;
+      font: 500 19px/1.35 "Sour Gummy", "Trebuchet MS", sans-serif;
+
+      & header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 40px; }
+      & h1 { margin: 0; font-size: 49px; font-weight: 800; line-height: 1; }
+      & header p { margin: 9px 0 0; max-width: 46ch; }
+      & header strong { font-size: 49px; font-weight: 800; line-height: 1; }
+      & .jars-row { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 26px; margin: 24px -44px 0; padding: 0 44px; background: linear-gradient(#0000 calc(100% - 122px), #a24a78 0 calc(100% - 100px), #8a3a65 0); }
+      & .jars-jar { position: relative; padding-bottom: 28px; text-align: center; }
+      & .jars-glass { position: relative; height: 420px; margin-bottom: 40px; }
+      & .jars-body { position: absolute; inset: auto 0 0; height: calc(var(--plan) * 1%); min-height: 40px; border: 7px solid #fff; border-top: 0; border-radius: 10px 10px 34px 34px; box-sizing: border-box; background: #ffffff70; overflow: hidden; }
+      & .jars-fill { position: absolute; inset: auto 0 0; height: calc(var(--left) * 1%); background: var(--c); transition: height .25s; }
+      & .jars-fill::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 200%; height: 11px; background: radial-gradient(ellipse at 50% 100%, var(--c) 68%, #0000 70%) 0 0 / 44px 12px; animation: jars-wave 2.400s linear infinite; }
+      & .jars-body::after { content: ""; position: absolute; left: 13px; top: 18px; bottom: 34px; width: 11px; border-radius: 9px; background: #ffffffa6; }
+      & .jars-lid { position: absolute; left: -7px; right: -7px; bottom: calc(max(var(--plan) * 1%, 40px) - 4px); height: 38px; border: 0; border-radius: 11px; background: repeating-linear-gradient(90deg, #40183c 0 11px, #5a2855 11px 14px); cursor: ns-resize; touch-action: none; }
+      & .jars-lid::after { content: ""; position: absolute; left: 50%; top: 12px; width: 44px; height: 14px; margin-left: -22px; background: linear-gradient(#fff 0 4px, #0000 4px 10px, #fff 10px); }
+      & .jars-lid:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+      & .jars-label { position: relative; color: #fff; } & .jars-label b { display: block; font-size: 25px; font-weight: 800; line-height: 1.1; }
+      & .is-over .jars-label { color: #ffe066; }
+      @media (max-width: 800px) { padding: 22px 16px 0; & h1, & header strong { font-size: 36px; } & .jars-row { margin: 18px -16px 0; padding: 0 12px; gap: 9px; } & .jars-label { font-size: 14px; line-height: 1.15; } & .jars-label b { font-size: 16px; } & .jars-body { border-width: 4px; } & .jars-lid { left: -3px; right: -3px; } }
+    }
+    @keyframes jars-wave { to { transform: translateX(-44px); } }
+    @media (prefers-reduced-motion: reduce) { .jars-fill::before { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="jars">
+    <header><div><h1>October in jars</h1><p>Pull a lid up to give that jar more. The others shrink to pay for it.</p></div><div><strong></strong><br>left to spend, 12 days to go</div></header>
+    <div class="jars-row"></div>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.jars').forEach((page) => {
+        const jars = [{ name: 'Food', plan: 620, spent: 391, c: '#ff8a3d' }, { name: 'Going out', plan: 280, spent: 236, c: '#ef4a7b' }, { name: 'Bus and bike', plan: 160, spent: 74, c: '#28a98c' }, { name: 'New boots', plan: 240, spent: 0, c: '#4f7df3' }, { name: 'Rainy day', plan: 500, spent: 0, c: '#8d5be8' }];
+        const total = jars.reduce((sum, j) => sum + j.plan, 0), tallest = 780, row = page.querySelector('.jars-row'), dollars = (n) => `$${Math.round(n)}`;
+
+        row.innerHTML = jars.map((j, i) => `<section class="jars-jar" style="--c:${j.c}"><div class="jars-glass"><div class="jars-body"><div class="jars-fill"></div></div><button type="button" class="jars-lid" role="slider" aria-orientation="vertical" aria-label="${j.name}" aria-valuemin="0" aria-valuemax="${tallest}" data-i="${i}"></button></div><div class="jars-label"><b>${j.name}</b><span></span></div></section>`).join('');
+        const nodes = [...row.children];
+
+        function draw() {
+          jars.forEach((jar, i) => {
+            const left = jar.plan - jar.spent, node = nodes[i], lid = node.querySelector('.jars-lid');
+            node.style.setProperty('--plan', jar.plan / tallest * 100 * .9);
+            node.style.setProperty('--left', Math.max(0, left / jar.plan * 92));
+            node.classList.toggle('is-over', left < 0);
+            node.querySelector('span').textContent = left < 0 ? `${dollars(-left)} over` : `${dollars(left)} of ${dollars(jar.plan)}`;
+            lid.setAttribute('aria-valuenow', Math.round(jar.plan));
+            lid.setAttribute('aria-valuetext', `${dollars(jar.plan)} planned, ${dollars(jar.spent)} spent`);
+          });
+          page.querySelector('strong').textContent = dollars(jars.reduce((sum, j) => sum + Math.max(0, j.plan - j.spent), 0));
+        }
+        function set(i, want) {
+          // The other jars pay in proportion to what they have, and none goes below ten dollars.
+          const others = jars.filter((_, k) => k !== i), spare = others.reduce((sum, j) => sum + j.plan - 10, 0);
+          const plan = Math.max(10, Math.min(tallest, total - others.length * 10, want)), change = plan - jars[i].plan;
+          others.forEach((j) => { j.plan -= change * (spare ? (j.plan - 10) / spare : 1 / others.length); });
+          jars[i].plan = plan;
+          draw();
+        }
+        row.addEventListener('pointerdown', (event) => {
+          const lid = event.target.closest('.jars-lid');
+          if (!lid) return;
+          lid.setPointerCapture(event.pointerId);
+          const i = Number(lid.dataset.i), startY = event.clientY, start = jars[i].plan, height = lid.parentElement.clientHeight;
+          const move = (e) => set(i, start + (startY - e.clientY) / height * tallest / .9);
+          lid.addEventListener('pointermove', move);
+          lid.addEventListener('lostpointercapture', () => lid.removeEventListener('pointermove', move), { once: true });
+        });
+        row.addEventListener('keydown', (event) => {
+          const by = { ArrowUp: 10, ArrowRight: 10, ArrowDown: -10, ArrowLeft: -10, PageUp: 50, PageDown: -50 }[event.key];
+          if (by && event.target.dataset.i) { event.preventDefault(); set(Number(event.target.dataset.i), jars[event.target.dataset.i].plan + by); }
+        });
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>

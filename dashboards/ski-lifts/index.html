@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ski resort</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dosis:wght@600;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .ski {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      min-height: 100vh;
+      background: #e8f4ff;
+      color: #14264a;
+      font: 600 19px/1.3 Dosis, "Trebuchet MS", sans-serif;
+
+      & .ski-map { position: relative; overflow: hidden; background: linear-gradient(#5db6f0, #d5eefc 70%); min-width: 0; }
+      & .ski-map > svg { display: block; width: 100%; height: 100%; min-height: 460px; }
+      & h1 { position: absolute; left: 34px; top: 26px; margin: 0; color: #fff; font-size: 50px; font-weight: 800; line-height: .95; text-shadow: 0 2px 0 #14264a33; }
+      & .ski-lift { cursor: pointer; outline: none; }
+      & .ski-lift .ski-cable { stroke: #14264a; stroke-width: 3; }
+      & .ski-lift .ski-hit { stroke: #0000; stroke-width: 34; }
+      & .ski-lift:hover .ski-cable, & .ski-lift.is-on .ski-cable { stroke: #ff4d2e; stroke-width: 5; }
+      & .ski-lift:focus-visible .ski-cable { stroke: #ff4d2e; stroke-width: 8; }
+      & .ski-lift.is-shut { opacity: .45; } & .ski-lift.is-shut .ski-cable { stroke-dasharray: 8 8; }
+      & .ski-run { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; transition: opacity .3s; } & .ski-run.is-shut { opacity: .18; }
+      & .ski-name { font-size: 21px; font-weight: 800; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; fill: #14264a; }
+      & .ski-skier { fill: #ff4d2e; }
+      & aside { display: flex; flex-direction: column; gap: 20px; padding: 28px 26px; background: #fff; }
+      & h2 { margin: 0; font-size: 34px; font-weight: 800; line-height: 1; }
+      & .ski-snow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      & .ski-snow div { padding: 12px 14px; background: #e8f4ff; } & .ski-snow b { display: block; font-size: 31px; font-weight: 800; line-height: 1.1; }
+      & .ski-queue { display: flex; flex-wrap: wrap; gap: 3px; min-height: 58px; align-content: start; } & .ski-queue i { width: 11px; height: 26px; border-radius: 6px 6px 2px 2px; background: var(--c); }
+      & aside p { margin: 0; }
+      & button { padding: 15px; border: 0; background: #14264a; color: #fff; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; } & button:hover { background: #ff4d2e; } & button:focus-visible { outline: 3px solid #ff4d2e; outline-offset: 3px; }
+      & .ski-runs { margin: 0; padding: 0; list-style: none; } & .ski-runs li { display: flex; align-items: center; gap: 11px; padding: 7px 0; border-top: 2px solid #e8f4ff; } & .ski-runs li::before { content: ""; width: 19px; height: 19px; border-radius: 50%; background: var(--c); } & .ski-runs span { margin-left: auto; }
+      @media (max-width: 900px) { grid-template-columns: 1fr; & h1 { left: 14px; top: 16px; font-size: 26px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="ski">
+    <div class="ski-map"><svg viewBox="0 0 940 800" preserveAspectRatio="xMidYMax slice">
+      <path d="M-20 520 190 250l90 84 90-130 170 210 130-110 290 260v300H-20z" fill="#a9cdea" /><path d="M-20 800V640L250 330l70 62L470 108l84 128 62-30 160 226 80-40 104 168v240z" fill="#fff" /><path d="M470 108l84 128 62-30 160 226 80-40 104 168v240H620l-40-260-60-110z" fill="#dcebf8" />
+      <g data-trees></g><g data-runs></g><g data-skiers></g><g data-lifts></g>
+      <path d="M330 742h72v-40l-36-28-36 28z" fill="#b5462c" /><path d="M322 706l44-36 44 36" fill="none" stroke="#14264a" stroke-width="7" /><path d="M356 742v-24h20v24z" fill="#ffd84d" />
+    </svg><h1>Mount Biscuit<br>is open</h1></div>
+    <aside><h2></h2><div class="ski-queue" aria-hidden="true"></div><p data-wait></p><button type="button"></button>
+      <div class="ski-snow"><div>Fresh snow<b>23 cm</b></div><div>At the top<b>-8&deg;</b></div><div>Wind<b data-wind></b></div><div>On the lifts<b data-people></b></div></div>
+      <ul class="ski-runs"></ul></aside>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.ski').forEach((ski) => {
+        const $ = (s) => ski.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const lifts = [
+          { name: 'Crumb Chair', from: [250, 720], to: [300, 430], queue: 34, speed: 1, open: true }, { name: 'Big Dipper', from: [430, 720], to: [470, 126], queue: 71, speed: 1.500, open: true },
+          { name: 'Teatime T-bar', from: [560, 700], to: [590, 330], queue: 12, speed: .8, open: true }, { name: 'North Face', from: [740, 720], to: [628, 226], queue: 26, speed: 1.200, open: true },
+        ];
+        const runs = [
+          { name: 'Butter', c: '#2ea84f', lift: 0, d: 'M300 430Q210 500 250 570T170 700' }, { name: 'Ginger Snap', c: '#1f7ae0', lift: 1, d: 'M470 126Q390 270 440 370T350 520 340 690' },
+          { name: 'Dunker', c: '#e02d3c', lift: 1, d: 'M470 126Q560 300 500 420T520 580 490 720' }, { name: 'Shortbread', c: '#1f7ae0', lift: 2, d: 'M590 330Q680 430 620 520T650 640 610 720' }, { name: 'Burnt Edge', c: '#16181d', lift: 3, d: 'M628 226Q760 340 730 440T850 590 800 730' },
+        ];
+        let chosen = 1, last = 0, clock = 0;
+
+        $('[data-trees]').innerHTML = [[90, 690], [128, 640], [196, 610], [390, 610], [420, 668], [560, 640], [690, 600], [676, 690], [880, 640], [850, 720], [60, 760], [280, 660]].map(([x, y]) => `<path d="M${x} ${y - 46}l17 26h-9l14 24h-44l14-24h-9z" fill="#1d6b57"/><path d="M${x - 3} ${y + 4}h6v10h-6z" fill="#6d3f22"/>`).join('');
+        $('[data-runs]').innerHTML = runs.map((r) => `<path class="ski-run" d="${r.d}" stroke="${r.c}"/>`).join('');
+        $('[data-lifts]').innerHTML = lifts.map((l, i) => { const line = `M${l.from}L${l.to}`; return `<g class="ski-lift" role="button" tabindex="0" data-i="${i}" aria-label="${l.name}"><path class="ski-hit" d="${line}"/><path class="ski-cable" d="${line}"/>${[l.from, l.to].map(([x, y]) => `<path d="M${x - 11} ${y - 8}h22v26h-22z" fill="#14264a"/>`).join('')}<g data-chairs>${Array.from({ length: 6 }, () => '<g><path d="M0 0v12" stroke="#14264a" stroke-width="2.500"/><path d="M-10 12h20v9h-20z" fill="#ffb703"/><circle cx="-4" cy="9" r="4.500" fill="#ff4d2e"/><circle cx="5" cy="9" r="4.500" fill="#1f7ae0"/></g>').join('')}</g><text class="ski-name" x="${l.to[0]}" y="${l.to[1] - 17}">${l.name}</text></g>`; }).join('');
+        $('[data-skiers]').innerHTML = runs.flatMap((r, i) => [0, 1].map((n) => `<g class="ski-skier" data-run="${i}" data-n="${n}"><circle cy="-9" r="5"/><path d="M-4-5h8l2 9h-10z"/><path d="M-10 6h20" stroke="#14264a" stroke-width="3"/></g>`)).join('');
+        const lines = [...ski.querySelectorAll('.ski-run')], groups = [...ski.querySelectorAll('.ski-lift')], skiers = [...ski.querySelectorAll('.ski-skier')], lengths = lines.map((l) => l.getTotalLength());
+
+        function draw() {
+          const lift = lifts[chosen];
+          groups.forEach((g, i) => { g.classList.toggle('is-on', i === chosen); g.classList.toggle('is-shut', !lifts[i].open); });
+          runs.forEach((r, i) => lines[i].classList.toggle('is-shut', !lifts[r.lift].open));
+          $('h2').textContent = lift.name;
+          const shown = lift.open ? lift.queue : 0;
+          $('.ski-queue').innerHTML = Array.from({ length: Math.min(60, shown) }, (_, i) => `<i style="--c:${['#ff4d2e', '#1f7ae0', '#ffb703', '#2ea84f', '#14264a'][i * 7 % 5]}"></i>`).join('');
+          $('[data-wait]').textContent = lift.open ? `${shown} people in the queue, about ${Math.max(1, Math.round(shown / 9 / lift.speed))} minutes.` : 'Closed. Nobody is waiting.';
+          $('button').textContent = lift.open ? 'Close this lift' : 'Open this lift';
+          $('.ski-runs').innerHTML = runs.map((r) => `<li style="--c:${r.c}">${r.name}<span>${lifts[r.lift].open ? 'Open' : 'Closed'}</span></li>`).join('');
+          $('[data-people]').textContent = lifts.reduce((sum, l) => sum + (l.open ? Math.round(l.queue * 1.700 + 20) : 0), 0);
+          $('[data-wind]').textContent = `${14 + Math.round(Math.sin(clock / 9) * 4)} km/h`;
+        }
+        function step(now) {
+          const dt = Math.min(.05, (now - last) / 1000 || 0);
+          last = now;
+          lifts.forEach((lift, i) => {
+            lift.at = (lift.at ?? 0) + (lift.open ? dt * lift.speed * .045 : 0);
+            [...groups[i].querySelector('[data-chairs]').children].forEach((chair, n) => { const t = (lift.at + n / 6) % 1; chair.setAttribute('transform', `translate(${lift.from[0] + (lift.to[0] - lift.from[0]) * t} ${lift.from[1] + (lift.to[1] - lift.from[1]) * t})`); });
+          });
+          skiers.forEach((skier) => {
+            const i = Number(skier.dataset.run), t = ((now / 1000) * (.07 + i * .006) + skier.dataset.n * .5 + i * .13) % 1, p = lines[i].getPointAtLength(t * lengths[i]), q = lines[i].getPointAtLength(t * lengths[i] + 4);
+            skier.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${(q.x - p.x) * -5})`);
+            skier.style.opacity = lifts[runs[i].lift].open ? 1 : 0;
+          });
+          if (Math.floor(clock) !== Math.floor(clock += dt)) { lifts.forEach((l) => { l.queue = Math.max(3, l.queue + Math.round(Math.sin(clock * 3 + l.from[0]) * 3)); }); draw(); }
+          if (!calm) requestAnimationFrame(step);
+        }
+        const pick = (event) => { const g = event.target.closest('.ski-lift'); if (g) { chosen = Number(g.dataset.i); draw(); } };
+        $('[data-lifts]').addEventListener('click', pick);
+        $('[data-lifts]').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(event); } });
+        $('button').addEventListener('click', () => { lifts[chosen].open = !lifts[chosen].open; draw(); });
+        draw();
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>

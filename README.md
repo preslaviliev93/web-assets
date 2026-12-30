@@ -1,6 +1,6 @@
 # Web assets
 
-**140 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**150 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -219,6 +219,24 @@ Full screens with live charts and working controls.
     <td width="33%" valign="top"><a href="dashboards/beehives"><img src="dashboards/beehives/preview.png" alt="Beehive dashboard"></a><br><b><a href="dashboards/beehives">Beehive dashboard</a></b><br>Every hive is a cell that fills with honey as it gets heavier. Pick one to see its last two weeks.</td>
     <td width="33%" valign="top"><a href="dashboards/metro"><img src="dashboards/metro/preview.png" alt="Live metro map"></a><br><b><a href="dashboards/metro">Live metro map</a></b><br>Trains crawl along the lines in real time. Pause one and see the queue build up behind it.</td>
     <td width="33%" valign="top"><a href="dashboards/coffee-roast"><img src="dashboards/coffee-roast/preview.png" alt="Coffee roaster"></a><br><b><a href="dashboards/coffee-roast">Coffee roaster</a></b><br>A live roast you control. Turn the gas up or down to follow the curve while the beans change colour.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="dashboards/weather-station"><img src="dashboards/weather-station/preview.png" alt="Weather station"></a><br><b><a href="dashboards/weather-station">Weather station</a></b><br>A forecast you can scrub. Drag through the day and the sky, sun, rain and town change with the hour.</td>
+    <td width="33%" valign="top"><a href="dashboards/submarine"><img src="dashboards/submarine/preview.png" alt="Submarine"></a><br><b><a href="dashboards/submarine">Submarine</a></b><br>A control room for a small submarine: steer the depth, watch the sonar find things and keep an eye on the air.</td>
+    <td width="33%" valign="top"><a href="dashboards/ski-lifts"><img src="dashboards/ski-lifts/preview.png" alt="Ski resort"></a><br><b><a href="dashboards/ski-lifts">Ski resort</a></b><br>A mountain with its lifts running. See queues, snow and which runs are open, and close a lift with one click.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="dashboards/bakery"><img src="dashboards/bakery/preview.webp" alt="Bakery counter"></a><br><b><a href="dashboards/bakery">Bakery counter</a></b><br>A shop dashboard that is the shop: shelves empty as things sell, the till adds up and the oven tells you what to bake next.</td>
+    <td width="33%" valign="top"><a href="dashboards/money-jars"><img src="dashboards/money-jars/preview.png" alt="Money jars"></a><br><b><a href="dashboards/money-jars">Money jars</a></b><br>A budget kept in jars. Drag the lids to move money between them and see what the month looks like.</td>
+    <td width="33%" valign="top"><a href="dashboards/observatory"><img src="dashboards/observatory/preview.png" alt="Observatory tonight"></a><br><b><a href="dashboards/observatory">Observatory tonight</a></b><br>A star map for tonight. Turn the sky through the night, point the telescope and read what you are looking at.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="dashboards/run-log"><img src="dashboards/run-log/preview.png" alt="Run log"></a><br><b><a href="dashboards/run-log">Run log</a></b><br>Your week of running: pick a run and trace its route while pace, hills and heart rate follow along.</td>
+    <td width="33%" valign="top"><a href="dashboards/wind-farm"><img src="dashboards/wind-farm/preview.png" alt="Wind farm"></a><br><b><a href="dashboards/wind-farm">Wind farm</a></b><br>Turbines that spin at their real speed. Change the wind, click one to stop it and see how many homes you can light.</td>
+    <td width="33%" valign="top"><a href="dashboards/aquarium"><img src="dashboards/aquarium/preview.png" alt="Aquarium keeper"></a><br><b><a href="dashboards/aquarium">Aquarium keeper</a></b><br>A tank full of named fish. Feed them, dim the lights, and click a fish to read its file.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="dashboards/sound-desk"><img src="dashboards/sound-desk/preview.png" alt="Sound desk"></a><br><b><a href="dashboards/sound-desk">Sound desk</a></b><br>A mixing desk for a five-piece band. Push the faders, mute a player and watch the levels and the stage react.</td>
   </tr>
 </table>
 

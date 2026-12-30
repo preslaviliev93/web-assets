@@ -551,6 +551,51 @@ export const scenes = {
     pose: async (a) => { for (const i of [0, 2]) await a.page.check(`#recipe-${i}`); await a.wait(1300); },
     act: async (a) => { await a.wait(200); for (let i = 0; i < 4; i++) { await a.click('.recipe [data-by]', 1); await a.wait(300); } await a.wait(400); await a.click('.recipe fieldset label', 1); await a.wait(700); for (let i = 0; i < 3; i++) { await a.click('.recipe [data-by]', 0); await a.wait(280); } await a.click('.recipe td input', 1); await a.wait(900); },
   },
+  'dashboards/weather-station': {
+    fps: 12, quality: 35,
+    pose: async (a) => { await a.to(985, 700, 100); await a.wait(700); },
+    act: async (a) => { await a.to(510, 690, 400); await a.to(770, 690, 1400); await a.wait(700); await a.to(1050, 690, 1300); await a.to(1190, 690, 800); await a.wait(700); },
+  },
+  'dashboards/submarine': {
+    fps: 12, quality: 35,
+    pose: async (a) => { await a.page.fill('.sub input', '125'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(6600); },
+    act: async (a) => { await a.wait(600); await a.over('.sub input', 0, .28); await a.down(); await a.over('.sub input', 0, .55, .5, 700); await a.up(); await a.wait(3600); await a.over('.sub input', 0, .55); await a.down(); await a.over('.sub input', 0, .15, .5, 500); await a.up(); await a.wait(1800); },
+  },
+  'dashboards/ski-lifts': {
+    fps: 12, quality: 35,
+    act: async (a) => { await a.wait(700); await a.to(590, 500, 600); await a.click('.ski-lift .ski-hit', 3, .5, .5); await a.wait(900); await a.click('.ski button'); await a.wait(1500); await a.click('.ski button'); await a.wait(900); await a.click('.ski-lift .ski-hit', 0, .5, .5); await a.wait(1100); },
+  },
+  'dashboards/bakery': {
+    fps: 18, quality: 65,
+    act: async (a) => { await a.page.evaluate(() => { let n = 0; Math.random = () => [.1, .4, .9, .7, .2, .55][n++ % 6]; }); await a.wait(1200); await a.click('.bakery-oven button'); await a.wait(4600); await a.click('.bakery-oven button'); await a.wait(1500); },
+  },
+  'dashboards/money-jars': {
+    fps: 14, quality: 45,
+    act: async (a) => { await a.wait(200); for (const [n, dy] of [[1, -110], [4, 90], [3, -140]]) { await a.over('.jars-lid', n); await a.down(); const [x, y] = await a.center('.jars-lid', n); await a.to(x, y + dy, 900); await a.up(); await a.wait(400); } await a.wait(600); },
+  },
+  'dashboards/observatory': {
+    fps: 15, quality: 60,
+    act: async (a) => { await a.wait(300); await a.click('.stars-names button', 5); await a.wait(700); await a.over('.stars input', 0, .3); await a.down(); await a.over('.stars input', 0, .97, .5, 2600); await a.up(); await a.wait(400); await a.click('.stars-names button', 6); await a.wait(1100); },
+  },
+  'dashboards/run-log': {
+    fps: 20, quality: 65,
+    act: async (a) => { await a.wait(200); await a.click('.runs-week button', 2); await a.wait(2300); await a.over('.runs-lines', 0, .75); await a.over('.runs-lines', 0, .25, .5, 1300); await a.wait(200); await a.click('.runs-week button', 6); await a.wait(1900); },
+  },
+  'dashboards/wind-farm': {
+    fps: 12, quality: 30,
+    pose: async (a) => { await a.page.fill('.farm input', '10.5'); await a.wait(900); },
+    act: async (a) => { await a.wait(500); await a.over('.farm input', 0, .32); await a.down(); await a.over('.farm input', 0, .42, .5, 700); await a.up(); await a.wait(1400); await a.click('.farm-mill', 5, .5, .6); await a.wait(1300); await a.over('.farm input', 0, .42); await a.down(); await a.over('.farm input', 0, .95, .5, 700); await a.up(); await a.wait(1500); },
+  },
+  'dashboards/aquarium': {
+    fps: 15, quality: 45,
+    pose: async (a) => { await a.wait(1800); },
+    act: async (a) => { await a.wait(500); await a.click('[data-feed]'); await a.wait(3600); await a.page.evaluate(() => document.querySelectorAll('.tank-fish')[2].dispatchEvent(new MouseEvent('click', { bubbles: true }))); await a.wait(700); await a.click('[data-light]'); await a.wait(1600); },
+  },
+  'dashboards/sound-desk': {
+    fps: 12, quality: 40,
+    pose: async (a) => { await a.wait(2400); },
+    act: async (a) => { await a.wait(900); const v = async (n, from, to) => { const box = await a.page.locator('.desk5-strip input').nth(n).boundingBox(); const y = (p) => box.y + 17 + (box.height - 34) * (1 - p); await a.to(box.x + box.width / 2, y(from), 350); await a.down(); await a.to(box.x + box.width / 2, y(to), 700); await a.up(); }; await v(4, .46, .95); await a.wait(900); await a.click('.desk5-strip button', 0); await a.wait(900); await a.click('.desk5-strip button', 2); await a.wait(800); await a.click('.desk5-strip button', 0); await a.wait(900); },
+  },
 };
 
 async function doodle(a, ms) {

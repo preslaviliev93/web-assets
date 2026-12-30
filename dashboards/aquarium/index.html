@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aquarium keeper</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .tank {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      min-height: 100vh;
+      background: #fff;
+      color: #132a4e;
+      font: 500 18px/1.4 "Baloo Bhaijaan 2", "Trebuchet MS", sans-serif;
+
+      & .tank-water { position: relative; min-height: 460px; overflow: hidden; background: linear-gradient(#58d3ec, #1878c9 62%, #123f8f); min-width: 0; }
+      & .tank-water::after { content: ""; position: absolute; inset: 0; background: #050f33; opacity: var(--night, 0); transition: opacity .6s; pointer-events: none; }
+      & .tank-water svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .tank-fish { cursor: pointer; outline: none; } & .tank-fish:focus-visible .tank-skin { stroke: #fff; stroke-width: 5; }
+      & .tank-fish.is-on .tank-ring { opacity: 1; } & .tank-ring { opacity: 0; fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 9 8; }
+      & .tank-tail { transform-origin: -24px 0; animation: tank-tail .3s infinite alternate ease-in-out; }
+      & aside { display: flex; flex-direction: column; gap: 22px; padding: 30px 28px; }
+      & h1 { margin: 0; font-size: 38px; font-weight: 800; line-height: 1; }
+      & h2 { margin: 0; font-size: 31px; font-weight: 800; line-height: 1; } & p { margin: 5px 0 0; }
+      & .tank-file { padding: 18px 20px; border-radius: 20px; background: #ffe45c; min-height: 128px; }
+      & meter, & .tank-bar { display: block; width: 100%; height: 19px; border-radius: 20px; background: #dfe9f7; overflow: hidden; } & .tank-bar i { display: block; height: 100%; width: calc(var(--v) * 1%); border-radius: 20px; background: var(--c, #1878c9); transition: width .4s; }
+      & .tank-gauges { display: grid; gap: 13px; } & .tank-gauges div > span { display: flex; justify-content: space-between; } & .tank-gauges b { font-weight: 800; }
+      & .tank-keys { display: grid; gap: 10px; margin-top: auto; } & button { padding: 14px; border: 0; border-radius: 16px; background: #ff5b4d; color: #fff; font: inherit; font-size: 20px; font-weight: 800; line-height: 1.2; cursor: pointer; } & button + button { background: #132a4e; } & button:focus-visible { outline: 4px solid #1878c9; outline-offset: 2px; }
+      @media (max-width: 860px) { grid-template-columns: 1fr; }
+    }
+    @keyframes tank-tail { from { transform: scaleX(.7); } to { transform: scaleX(1.1); } }
+    @media (prefers-reduced-motion: reduce) { .tank-tail { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="tank">
+    <div class="tank-water"><svg viewBox="0 0 950 800" preserveAspectRatio="xMidYMax slice">
+      <path d="M130 0h120L150 800H-40zM430 0h90l60 800H380zM690 0h110l150 800H760z" fill="#fff" opacity=".09" />
+      <g data-weeds fill="none" stroke-width="17" stroke-linecap="round"></g>
+      <path d="M-10 720q240-50 480-12t490-20v120H-10z" fill="#f6d78e" /><path d="M640 712v-96h22v-30h20v30h38v-52h24v52h36v-30h20v30h20v96z" fill="#d1839f" /><path d="M716 716v-40a19 19 0 0 1 38 0v40z" fill="#7a3f66" /><path d="M744 564v-36l26 11-26 11" fill="#ffe45c" /><ellipse cx="180" cy="728" rx="52" ry="27" fill="#8d9bb8" /><ellipse cx="246" cy="738" rx="33" ry="19" fill="#aab6cf" />
+      <g data-bubbles fill="none" stroke="#fff" stroke-width="3"></g><g data-food fill="#ffb03b"></g><g data-fish></g>
+    </svg></div>
+    <aside><h1>Tank three</h1><section class="tank-file" aria-live="polite"><h2></h2><p></p></section>
+      <div class="tank-gauges"><div style="--c:#ff9a2e"><span>Full bellies<b data-food-text></b></span><div class="tank-bar" data-food-bar><i></i></div></div><div style="--c:#1ba87a"><span>Clear water<b data-clean-text></b></span><div class="tank-bar" data-clean-bar><i></i></div></div><div style="--c:#1878c9"><span>Temperature<b>25.4&deg;</b></span><div class="tank-bar" style="--v:72"><i></i></div></div></div>
+      <div class="tank-keys"><button type="button" data-feed>Feed them</button><button type="button" data-light aria-pressed="false">Lights out</button></div></aside>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.tank').forEach((tank) => {
+        const $ = (s) => tank.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const fish = [
+          { name: 'Gerald', c: '#ff7a2f', b: '#fff', size: 1.300, note: 'Clownfish, 4 years. Thinks the castle is his. It is not.' }, { name: 'Miss Plum', c: '#a34de0', b: '#ffd34d', size: 1, note: 'Royal gramma, 2 years. Swims upside down on purpose.' },
+          { name: 'Biscuit', c: '#ffd93b', b: '#132a4e', size: 1.600, note: 'Yellow tang, 6 years. First at the food, every time.' }, { name: 'Nils', c: '#2f63ff', b: '#ffe45c', size: 1.200, note: 'Blue tang, 3 years. Plays dead when the vet visits.' },
+          { name: 'Pip', c: '#ff5b8d', b: '#fff', size: .750, note: 'Anthias, 1 year. Has never once stopped moving.' }, { name: 'Old Moss', c: '#3cab6b', b: '#c9f29b', size: 1.900, note: 'Wrasse, 11 years. Sleeps under the sand. Do not wake.' },
+        ].map((f, i) => ({ ...f, x: 150 + i * 130, y: 200 + (i * 137) % 380, vx: i % 2 ? 40 : -40, vy: 0, goal: null, until: 0 }));
+        let food = [], full = 46, clean = 88, dark = false, chosen = 0, last = 0;
+
+        $('[data-fish]').innerHTML = fish.map((f, i) => `<g class="tank-fish" role="button" tabindex="0" data-i="${i}" aria-label="${f.name}"><g data-turn><circle class="tank-ring" r="54"/><path class="tank-tail" d="M-22 0l-28-20q8 20 0 40z" fill="${f.c}"/><path d="M-8-22q12-20 24-3z" fill="${f.b}"/><path class="tank-skin" d="M-28 0Q-8-30 20-22 40-14 42 0 40 14 20 22-8 30-28 0z" fill="${f.c}"/><path d="M-2-23q8 23 0 46h10q8-23 0-46z" fill="${f.b}"/><path d="M4 6q-14 12-8 20 12-2 16-14z" fill="${f.b}"/><circle cx="28" cy="-6" r="6" fill="#fff"/><circle cx="30" cy="-6" r="3" fill="#0b1530"/></g></g>`).join('');
+        $('[data-weeds]').innerHTML = [40, 78, 320, 356, 880, 912].map((_, i) => `<path stroke="${i % 2 ? '#22a06a' : '#117a58'}"/>`).join('');
+        $('[data-bubbles]').innerHTML = Array.from({ length: 14 }, (_, i) => `<circle r="${3 + i % 4 * 2}"/>`).join('');
+        const bodies = [...tank.querySelectorAll('.tank-fish')], weeds = [...$('[data-weeds]').children], bubbles = [...$('[data-bubbles]').children];
+
+        function show() {
+          $('.tank-file h2').textContent = fish[chosen].name;
+          $('.tank-file p').textContent = fish[chosen].note;
+          bodies.forEach((b, i) => b.classList.toggle('is-on', i === chosen));
+        }
+        function gauges() {
+          for (const [id, value] of [['food', full], ['clean', clean]]) { $(`[data-${id}-text]`).textContent = `${Math.round(value)}%`; $(`[data-${id}-bar]`).style.setProperty('--v', value); }
+        }
+        function step(now) {
+          const dt = Math.min(.05, (now - last) / 1000 || 0);
+          last = now;
+          for (const f of fish) {
+            const crumb = food.reduce((best, c) => (!best || Math.hypot(c.x - f.x, c.y - f.y) < Math.hypot(best.x - f.x, best.y - f.y) ? c : best), null);
+            if (crumb && !dark) f.goal = crumb;
+            else if (!f.goal || now > f.until || !('x' in f.goal)) { f.goal = { x: 90 + Math.random() * 770, y: (dark ? 520 : 110) + Math.random() * (dark ? 130 : 480) }; f.until = now + 2500 + Math.random() * 3500; }
+            const dx = f.goal.x - f.x, dy = f.goal.y - f.y, far = Math.hypot(dx, dy) || 1, pace = (crumb && !dark ? 230 : dark ? 22 : 85) / Math.sqrt(f.size);
+            f.vx += (dx / far * pace * Math.min(1, far / 60) - f.vx) * dt * 2.500;
+            f.vy += (dy / far * pace * Math.min(1, far / 60) - f.vy) * dt * 2.500;
+            f.x += f.vx * dt; f.y += f.vy * dt;
+            if (crumb && !dark && far < 34) { food = food.filter((c) => c !== crumb); f.goal = null; full = Math.min(100, full + 3); gauges(); }
+          }
+          for (const c of food) { c.y += 48 * dt; c.x += Math.sin(now / 300 + c.y / 30) * .5; if (c.y > 720) { c.gone = true; clean = Math.max(20, clean - 2); gauges(); } }
+          food = food.filter((c) => !c.gone);
+          $('[data-food]').innerHTML = food.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="6"/>`).join('');
+          fish.forEach((f, i) => { bodies[i].setAttribute('transform', `translate(${f.x} ${f.y}) scale(${f.size})`); f.face = (f.face ?? 1) + ((f.vx < 0 ? -1 : 1) - (f.face ?? 1)) * .12; bodies[i].firstChild.setAttribute('transform', `scale(${f.face} 1) rotate(${Math.max(-28, Math.min(28, f.vy * .3))})`); });
+          weeds.forEach((w, i) => { const x = [40, 78, 320, 356, 880, 912][i], h = 170 + i * 37 % 120, s = Math.sin(now / 1100 + i) * 26; w.setAttribute('d', `M${x} 740q${s} -${h / 3} 0 -${h / 2}t${s} -${h / 2}`); });
+          bubbles.forEach((b, i) => { b.setAttribute('cx', 735 + i % 3 * 12 + Math.sin(now / 400 + i) * 9); b.setAttribute('cy', 660 - ((now / 11 + i * 71) % 680)); });
+          if (!calm) requestAnimationFrame(step);
+        }
+        const pick = (event) => { const b = event.target.closest('.tank-fish'); if (b) { chosen = Number(b.dataset.i); show(); } };
+        $('[data-fish]').addEventListener('click', pick);
+        $('[data-fish]').addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(event); } });
+        $('[data-feed]').addEventListener('click', () => { for (let i = 0; i < 9; i++) food.push({ x: 260 + Math.random() * 430, y: -10 - i * 16 }); });
+        $('[data-light]').addEventListener('click', ({ target }) => { dark = !dark; $('.tank-water').style.setProperty('--night', dark ? .62 : 0); target.setAttribute('aria-pressed', dark); target.textContent = dark ? 'Lights on' : 'Lights out'; });
+        // Hunger comes back slowly, and the filter keeps working.
+        setInterval(() => { full = Math.max(5, full - .5); clean = Math.min(100, clean + .7); gauges(); }, 1000);
+        show();
+        gauges();
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>

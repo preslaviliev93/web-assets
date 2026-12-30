@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatory tonight</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Mulish:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; }
+  </style>
+  <style>
+    .stars {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      align-items: center;
+      gap: 40px;
+      min-height: 100vh;
+      padding: 24px 50px 24px 34px;
+      box-sizing: border-box;
+      background: #3b1c5a;
+      color: #fff;
+      font: 500 18px/1.45 Mulish, "Trebuchet MS", sans-serif;
+
+      & .stars-sky { display: block; width: min(740px, 100%); margin: auto; overflow: visible; cursor: crosshair; touch-action: manipulation; }
+      & .stars-line { stroke: #9fc4ff; stroke-width: 2; opacity: .8; fill: none; transition: opacity .2s; } & .stars-line.is-on { opacity: 1; stroke: #ffc55c; stroke-width: 3; }
+      & .stars-star { fill: #fff; } & .stars-star.is-on { fill: #ffc55c; }
+      & .stars-sky text { fill: #ffd9a0; font: 24px Marcellus, Georgia, serif; text-anchor: middle; }
+      & .stars-aim { fill: none; stroke: #ff6b6b; stroke-width: 3; }
+      & .stars-names { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; }
+      & h1 { margin: 0 0 6px; font: 42px/1.05 Marcellus, Georgia, serif; }
+      & h2 { margin: 26px 0 4px; font: 31px/1.1 Marcellus, Georgia, serif; color: #ffc55c; }
+      & p { margin: 0; min-height: 5.8em; }
+      & .stars-names button { padding: 9px 15px; border: 1.500px solid #a98bc9; border-radius: 30px; background: none; color: #fff; font: inherit; font-size: 16px; cursor: pointer; } & .stars-names button[aria-pressed="true"] { border-color: #ffc55c; background: #ffc55c; color: #3b1c5a; font-weight: 700; } & .stars-names button:disabled { opacity: .35; cursor: default; }
+      & label { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 26px; font-weight: 700; }
+      & input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: #ffc55c; }
+      & :is(button, input):focus-visible { outline: 3px solid #ff6b6b; outline-offset: 3px; }
+      @media (max-width: 940px) { grid-template-columns: 1fr; padding: 20px; gap: 16px; & h1 { font-size: 36px; } }
+    }
+  </style>
+</head>
+<body>
+  <main class="stars">
+    <svg class="stars-sky" viewBox="-390 -390 780 780" role="img" aria-label="Map of the night sky">
+      <defs><radialGradient id="stars-night"><stop offset="0" stop-color="#1a2a6c" /><stop offset=".75" stop-color="#0c1542" /><stop offset="1" stop-color="#2d2b6b" /></radialGradient><clipPath id="stars-edge"><circle r="350" /></clipPath></defs>
+      <circle r="362" fill="#ffc55c" /><circle r="350" fill="url(#stars-night)" />
+      <g clip-path="url(#stars-edge)"><g data-dust></g><g data-lines></g><g data-stars></g><g class="stars-aim"><circle r="46" /><path d="M-62 0h30M32 0h30M0-62v30M0 32v30" /></g></g>
+      <g fill="#ffd9a0"><text y="-368" dy="4" style="fill:#3b1c5a">N</text></g>
+    </svg>
+    <section>
+      <h1>Tonight, looking up</h1><div data-when></div>
+      <h2 aria-live="polite"></h2><p></p>
+      <label>Time <output></output><input type="range" min="19" max="29" step="0.05" value="22"></label>
+      <div class="stars-names"></div>
+    </section>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.stars').forEach((page) => {
+        const latitude = 45, startSky = 20.500; // which part of the sky is overhead at 19:00, in hours
+        // Each constellation: stars as [right ascension, declination, size], and lines between them.
+        const sky = {
+          'Big Dipper': { stars: [[11.06, 61.8, 3.8], [11.03, 56.4, 3.2], [11.9, 53.7, 3.200], [12.26, 57, 2.600], [12.9, 56, 3.800], [13.4, 54.9, 3.500], [13.79, 49.3, 3.700]], lines: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]], about: 'Seven bright stars in the shape of a pan. Follow the two at the front edge and they point you to the North Star.' },
+          'Cassiopeia': { stars: [[.15, 59.1, 3.500], [.68, 56.5, 3.600], [.95, 60.7, 3.700], [1.43, 60.2, 3], [1.91, 63.7, 2.500]], lines: [[0, 1], [1, 2], [2, 3], [3, 4]], about: 'A crooked W that never sets from here. It sits across the North Star from the Big Dipper, so one of them is always up.' },
+          'Little Dipper': { stars: [[2.53, 89.3, 3.700], [17.54, 86.6, 2], [16.77, 82, 2], [15.73, 77.8, 2], [14.85, 74.2, 3.500], [15.35, 71.8, 2.800], [16.29, 75.8, 1.900]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]], about: 'The end of its handle is Polaris, the North Star. Everything else tonight turns around it.' },
+          'Swan': { stars: [[20.69, 45.3, 4.300], [20.37, 40.3, 3.500], [19.94, 35.1, 2.400], [19.51, 28, 3], [19.75, 45.1, 2.900], [20.77, 34, 3]], lines: [[0, 1], [1, 2], [2, 3], [4, 1], [1, 5]], about: 'A swan flying down the Milky Way. The star at its beak is really two, one gold and one blue. Any small telescope will show it.' },
+          'Lyre': { stars: [[18.62, 38.8, 5], [18.75, 37.6, 2], [18.83, 33.4, 2.500], [18.98, 32.7, 2.600], [18.91, 36.9, 2]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]], about: 'Small, but it holds Vega, the brightest star of the summer sky. Its light left home 25 years ago.' },
+          'Winged Horse': { stars: [[23.08, 15.2, 3.400], [23.06, 28.1, 3.500], [.14, 29.1, 3.600], [.22, 15.2, 3], [21.74, 9.9, 3.500], [22.69, 10.8, 2.500], [22.72, 30.2, 2.700]], lines: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 5], [5, 4], [1, 6]], about: 'Look for the big empty square high in the south. Count how many stars you can see inside it. More than five is a very dark night.' },
+          'Orion': { stars: [[5.92, 7.4, 4.600], [5.42, 6.3, 3.500], [5.53, -.3, 3.300], [5.6, -1.2, 3.500], [5.68, -1.9, 3.400], [5.8, -9.7, 3.200], [5.24, -8.2, 4.700]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [5, 6], [6, 2]], about: 'The hunter comes up late in autumn. The orange shoulder is Betelgeuse, a star so big it would swallow the orbit of Mars.' },
+          'Bull': { stars: [[4.6, 16.5, 4.300], [4.48, 19.2, 2.200], [4.33, 15.6, 2.200], [5.44, 28.6, 3.500], [5.63, 21.1, 2.600], [3.79, 24.1, 3.400]], lines: [[2, 0], [0, 4], [2, 1], [1, 3], [2, 5]], about: 'A red eye and two long horns. The small smudge on its back is the Pleiades, a family of young stars.' },
+        };
+        const $ = (s) => page.querySelector(s), slider = $('input'), names = $('.stars-names'), svg = $('.stars-sky');
+        let chosen = 'Swan', spots = {};
+
+        // Horizon view: straight up is the middle of the map, the horizon is its edge.
+        function place(ra, dec) {
+          const turn = (startSky + Number(slider.value) - 19 - ra) * Math.PI / 12, d = dec * Math.PI / 180, l = latitude * Math.PI / 180;
+          const height = Math.asin(Math.sin(d) * Math.sin(l) + Math.cos(d) * Math.cos(l) * Math.cos(turn));
+          const side = Math.atan2(Math.sin(turn), Math.cos(turn) * Math.sin(l) - Math.tan(d) * Math.cos(l));
+          const r = 350 * (1 - height / (Math.PI / 2));
+          return [Math.sin(side) * r, Math.cos(side) * r, height];
+        }
+        const dust = Array.from({ length: 330 }, (_, i) => [(i * 7.123) % 24, Math.asin(((i * .7548) % 1) * 1.700 - .7) * 57.3, .5 + (i * .37 % 1) * 1.300]);
+        function draw() {
+          const time = Number(slider.value) % 24;
+          $('output').textContent = `${Math.floor(time)}:${String(Math.floor(time % 1 * 60)).padStart(2, '0')}`;
+          $('[data-dust]').innerHTML = dust.map(([ra, dec, r]) => { const [x, y, h] = place(ra, dec); return h > 0 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#cfd9ff"/>` : ''; }).join('');
+          let lines = '', dots = '';
+          spots = {};
+          for (const [name, { stars, lines: pairs }] of Object.entries(sky)) {
+            const at = stars.map(([ra, dec]) => place(ra, dec)), on = name === chosen ? ' is-on' : '', middle = [0, 1, 2].map((k) => at.reduce((sum, p) => sum + p[k], 0) / at.length);
+            if (middle[2] > .12) spots[name] = middle;
+            lines += `<path class="stars-line${on}" d="${pairs.filter(([a, b]) => at[a][2] > -.1 && at[b][2] > -.1).map(([a, b]) => `M${at[a][0]} ${at[a][1]}L${at[b][0]} ${at[b][1]}`).join('')}"/>`;
+            dots += at.map(([x, y], i) => `<circle class="stars-star${on}" cx="${x}" cy="${y}" r="${stars[i][2]}"/>`).join('');
+          }
+          $('[data-lines]').innerHTML = lines;
+          $('[data-stars]').innerHTML = dots;
+          names.querySelectorAll('button').forEach((b) => { b.disabled = !spots[b.value]; b.setAttribute('aria-pressed', b.value === chosen); });
+          const spot = spots[chosen], aim = $('.stars-aim');
+          aim.style.display = spot ? '' : 'none';
+          if (spot) aim.setAttribute('transform', `translate(${spot[0]} ${spot[1]})`);
+          $('h2').textContent = chosen;
+          $('p').textContent = spot ? sky[chosen].about : 'Below the horizon at this hour. Try another time of the night.';
+          $('[data-when]').textContent = `${Object.keys(spots).length} constellations up at 45 degrees north`;
+        }
+        names.innerHTML = Object.keys(sky).map((n) => `<button type="button" value="${n}">${n}</button>`).join('');
+        names.addEventListener('click', ({ target }) => { if (target.value) { chosen = target.value; draw(); } });
+        svg.addEventListener('click', (event) => {
+          const box = svg.getBoundingClientRect(), x = (event.clientX - box.left) / box.width * 780 - 390, y = (event.clientY - box.top) / box.height * 780 - 390;
+          const [near] = Object.entries(spots).sort(([, a], [, b]) => Math.hypot(a[0] - x, a[1] - y) - Math.hypot(b[0] - x, b[1] - y));
+          if (near) { chosen = near[0]; draw(); }
+        });
+        slider.addEventListener('input', draw);
+        draw();
+      });
+    }
+  </script>
+</body>
+</html>

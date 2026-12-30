@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submarine</title>
+  <!-- Optional web font. Delete these lines to use the system fallback. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&amp;display=swap">
+  <style data-demo>
+    /* Page around the demo. Leave this block out when you copy. */
+    body { margin: 0; background: #ffb703; }
+  </style>
+  <style>
+    .sub {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 18px;
+      min-height: 100vh;
+      padding: 24px;
+      box-sizing: border-box;
+      background: #ffb703;
+      color: #0b1f2a;
+      font: 500 18px/1.35 "Chakra Petch", "Trebuchet MS", sans-serif;
+
+      & h1, & h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; }
+      & .sub-main { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; min-width: 0; }
+      & header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+      & header h1 { font-size: 33px; }
+      & .sub-window { position: relative; min-height: 380px; overflow: hidden; border: 16px solid #0b1f2a; border-radius: 90px; background: linear-gradient(#2ba8d4, #0b5c8a 45%, #062a4d); }
+      & .sub-window svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      & .sub-boat { transition: transform .1s linear; }
+      & .sub-prop { transform-box: fill-box; transform-origin: center; animation: sub-prop .35s infinite alternate; }
+      & .sub-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      & .sub-dial { display: grid; grid-template-columns: 86px 1fr; align-items: center; gap: 14px; padding: 12px 16px; background: #fff; border-radius: 16px; }
+      & .sub-dial b { display: block; font-size: 25px; font-variant-numeric: tabular-nums; }
+      & .sub-dial.is-low { background: #d62828; color: #fff; } & .sub-dial.is-low path { stroke: #fff; }
+      & .sub-side { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; padding: 20px; border-radius: 30px; background: #0b1f2a; color: #d9f3ef; }
+      & canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #04332e; }
+      & .sub-side ul { margin: 9px 0 0; padding: 0; list-style: none; } & .sub-side li { padding: 7px 0; border-top: 1px solid #28505a; }
+      & label { display: flex; align-items: center; gap: 14px; font-weight: 700; }
+      & input { width: 300px; height: 44px; margin: 0; appearance: none; background: linear-gradient(#0b1f2a 0 0) 50% / 100% 12px no-repeat; cursor: pointer; }
+      & input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 44px; border-radius: 8px; background: #d62828; }
+      & input::-moz-range-thumb { width: 30px; height: 44px; border: 0; border-radius: 8px; background: #d62828; }
+      & input:focus-visible { outline: 3px solid #0b1f2a; outline-offset: 4px; }
+      @media (max-width: 900px) { grid-template-columns: 1fr; padding: 14px; & .sub-row { grid-template-columns: 1fr; gap: 9px; } & header { flex-wrap: wrap; } & input { width: min(230px, 50vw); } & .sub-window { border-radius: 50px; } & canvas { max-width: 320px; margin: auto; } }
+    }
+    @keyframes sub-prop { to { transform: scaleY(.2); } }
+    @media (prefers-reduced-motion: reduce) { .sub-prop { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="sub">
+    <div class="sub-main">
+      <header><h1>Marigold, dive 12</h1><label>Depth <input type="range" min="10" max="240" value="70" aria-label="Target depth in metres"></label></header>
+      <div class="sub-window"><svg viewBox="0 0 860 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="sub-bits" fill="#fff" opacity=".35"></g><path class="sub-floor-far" fill="#0d3f63" /><path class="sub-floor" fill="#051a2e" /><g class="sub-life"></g>
+        <g class="sub-boat"><path d="M52 0l330-70v170z" fill="#fff6c4" opacity=".28" /><path class="sub-prop" d="M-88-20h8v40h-8z" fill="#0b1f2a" /><path d="M-80-8h14v16h-14z" fill="#0b1f2a" /><path d="M-16-36v-20h30v20" fill="#e08e00" /><path d="M8-56v-16h16" fill="none" stroke="#0b1f2a" stroke-width="6" /><rect x="-70" y="-38" width="130" height="76" rx="38" fill="#ffb703" /><path d="M-66 14h122q-10 24-34 24h-54q-24 0-34-24z" fill="#e08e00" /><g fill="#bff0ff" stroke="#0b1f2a" stroke-width="5"><circle cx="-34" cy="-5" r="12" /><circle cx="0" cy="-5" r="12" /><circle cx="34" cy="-5" r="12" /></g></g>
+      </svg></div>
+      <div class="sub-row"><div class="sub-dial" data-dial="air"></div><div class="sub-dial" data-dial="press"></div><div class="sub-dial" data-dial="gap"></div></div>
+    </div>
+    <aside class="sub-side"><h2>Sonar</h2><canvas width="660" height="660" aria-hidden="true"></canvas><div><h2>Heard so far</h2><ul aria-live="polite"></ul></div></aside>
+  </main>
+  <script>
+    {
+      document.querySelectorAll('.sub').forEach((sub) => {
+        const $ = (s) => sub.querySelector(s), lever = $('input'), ctx = $('canvas').getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const floor = (x) => 265 + Math.sin(x / 310) * 42 + Math.sin(x / 97) * 15 + Math.sin(x / 41) * 6; // depth of the seabed in metres
+        const finds = [{ name: 'A very calm whale', at: 900, deep: 120, size: 2.600, kind: 'whale' }, { name: 'An anchor, no ship', at: 1700, deep: 250, size: 1.300, kind: 'anchor' }, { name: 'Forty small fish', at: 2350, deep: 90, size: 1.500, kind: 'fish' }, { name: 'Someone\u2019s umbrella', at: 3100, deep: 170, size: 1.200, kind: 'umbrella' }];
+        const art = {
+          whale: '<path d="M-60 0q0-34 54-34 46 0 60 26l22-20q10 8 0 22 8 14-6 20l-18-8Q38 34-6 34q-54 0-54-34z" fill="#7fb0d6"/><path d="M-58 8q30 18 84 14-14 14-40 12-36-2-44-26z" fill="#d8ecf8"/><circle cx="-34" cy="-4" r="3.500" fill="#051a2e"/>',
+          anchor: '<path d="M0-30v56M-14-14h28M-24 6Q-22 28 0 28T24 6" fill="none" stroke="#b7c3cc" stroke-width="7"/><circle cy="-36" r="7" fill="none" stroke="#b7c3cc" stroke-width="5"/>',
+          fish: Array.from({ length: 12 }, (_, i) => `<path d="M${(i % 4) * 30 - 50} ${Math.floor(i / 4) * 20 - 20 + (i % 2) * 7}q10-9 18 0l7-5v10l-7-5q-8 9-18 0z" fill="#ffd166"/>`).join(''),
+          umbrella: '<path d="M-32 0a32 32 0 0 1 64 0q-8-8-16 0-8-8-16 0-8-8-16 0-8-8-16 0z" fill="#ff5d8f"/><path d="M0-4v34q0 8-8 8" fill="none" stroke="#fff" stroke-width="4"/>',
+        };
+        const loop = 3600, heard = [];
+        let travel = 300, depth = 70, air = 94, last = 0, sweep = 0;
+
+        $('.sub-bits').innerHTML = Array.from({ length: 46 }, (_, i) => `<circle r="${1 + i % 3}"/>`).join('');
+        $('.sub-life').innerHTML = finds.map((f) => `<g><g transform="scale(${f.size * .75})">${art[f.kind]}</g></g>`).join('');
+        const bits = [...$('.sub-bits').children], life = [...$('.sub-life').children];
+        for (const [id, name] of [['air', 'Air'], ['press', 'Pressure'], ['gap', 'Under us']]) sub.querySelector(`[data-dial="${id}"]`).innerHTML = `<svg viewBox="0 0 86 52" aria-hidden="true"><path d="M8 46a35 35 0 0 1 70 0" fill="none" stroke="#0b1f2a" stroke-width="9" opacity=".2"/><path data-arc d="M8 46a35 35 0 0 1 70 0" fill="none" stroke="#0b1f2a" stroke-width="9" pathLength="100"/></svg><div>${name}<b></b></div>`;
+        function dial(id, share, text, low) {
+          const box = sub.querySelector(`[data-dial="${id}"]`);
+          box.querySelector('[data-arc]').setAttribute('stroke-dasharray', `${Math.max(0, Math.min(1, share)) * 100} 200`);
+          box.querySelector('b').textContent = text;
+          box.classList.toggle('is-low', low);
+        }
+        const ahead = (f) => ((f.at - travel + loop * 1.500) % loop) - loop / 2;
+        const land = (scale, slide, drop) => { let d = 'M-10 460'; for (let x = -10; x <= 870; x += 14) d += `L${x} ${220 + (floor(x + travel * slide + drop * 900) - depth) * scale}`; return `${d}L870 460z`; };
+
+        function step(now) {
+          const dt = Math.min(.05, (now - last) / 1000 || 0);
+          last = now;
+          travel += dt * 74;
+          const under = floor(travel + 320), goal = Math.min(Number(lever.value), under - 26), climb = Math.max(-34, Math.min(34, (goal - depth) * 1.200));
+          depth += climb * dt;
+          air = depth < 14 ? Math.min(100, air + dt * 9) : Math.max(4, air - dt * .5);
+          $('.sub-boat').setAttribute('transform', `translate(320 ${220 + Math.sin(now / 900) * 5}) rotate(${climb * .5})`);
+          $('.sub-floor').setAttribute('d', land(2, 1, 0));
+          $('.sub-floor-far').setAttribute('d', land(1.200, .5, 1));
+          bits.forEach((bit, i) => { bit.setAttribute('cx', (((i * 173 - travel * (1 + i % 3 * .4)) % 900) + 900) % 900 - 20); bit.setAttribute('cy', (((i * 97 - depth * 2) % 480) + 480) % 480 - 20); });
+          finds.forEach((f, i) => { life[i].setAttribute('transform', `translate(${320 + ahead(f)} ${220 + (Math.min(f.deep, floor(f.at + 320) - 14) - depth) * 2 + Math.sin(now / 700 + i) * 5})`); });
+          sub.querySelector('.sub-window').style.filter = `brightness(${1.150 - depth / 420})`;
+          dial('air', air / 100, `${Math.round(air)}%`, air < 20);
+          dial('press', depth / 240, `${(1 + depth / 10).toFixed(1)} bar`, depth > 215);
+          dial('gap', (under - depth) / 220, `${Math.round(under - depth)} m`, under - depth < 32);
+          sonar(dt);
+          if (!calm) requestAnimationFrame(step);
+        }
+        function sonar(dt) {
+          const c = 330, before = sweep;
+          sweep = (sweep + dt * 2.100) % (Math.PI * 2);
+          ctx.fillStyle = '#04332e26';
+          ctx.fillRect(0, 0, 660, 660);
+          ctx.strokeStyle = '#1c7a68'; ctx.lineWidth = 2;
+          for (const r of [105, 210, 315]) { ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.stroke(); }
+          ctx.beginPath(); ctx.moveTo(c, 12); ctx.lineTo(c, 648); ctx.moveTo(12, c); ctx.lineTo(648, c); ctx.stroke();
+          const glow = ctx.createConicGradient(sweep - .6, c, c);
+          glow.addColorStop(0, '#4dffc300'); glow.addColorStop(.095, '#4dffc370'); glow.addColorStop(.0955, '#4dffc300');
+          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(c, c, 316, 0, 7); ctx.fill();
+          for (const f of finds) {
+            const dx = ahead(f) * .36, dy = (Math.min(f.deep, floor(f.at + 320) - 14) - depth) * .9, far = Math.hypot(dx, dy), angle = (Math.atan2(dy, dx) + Math.PI * 2) % (Math.PI * 2);
+            if (far > 312 || !(before < sweep ? angle >= before && angle < sweep : angle >= before || angle < sweep)) continue;
+            ctx.fillStyle = '#c9ffe9'; ctx.beginPath(); ctx.arc(c + dx, c + dy, 8 + f.size * 5, 0, 7); ctx.fill();
+            if (heard[0] !== f.name) { heard.unshift(f.name); heard.splice(3); sub.querySelector('ul').innerHTML = heard.map((n) => `<li>${n}</li>`).join(''); }
+          }
+        }
+        ctx.fillStyle = '#04332e'; ctx.fillRect(0, 0, 660, 660);
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>
