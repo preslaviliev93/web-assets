@@ -1634,5 +1634,105 @@
     "width": 960,
     "height": 600,
     "js": true
+  },
+  {
+    "slug": "components/flip-book",
+    "name": "Flip book",
+    "blurb": "A picture book with pages you can take hold of and turn. Drag a corner, press the arrows or just click a page.",
+    "tip": "Each spread is a left and a right page in the `pages` list. Put any HTML or picture on them.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Chelsea Market, Nunito"
+  },
+  {
+    "slug": "components/drum-machine",
+    "name": "Drum machine",
+    "blurb": "Sixteen steps and five sounds made in the browser. Tap or paint a beat, change the tempo and dance on your desk.",
+    "tip": "There are no audio files. Each sound is a few lines of Web Audio in `sounds`, ready to be tweaked.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Rubik"
+  },
+  {
+    "slug": "components/water-bottle",
+    "name": "Water bottle",
+    "blurb": "A progress bar you can drink. Add a glass and the water pours in, sloshes about and tells you how the day is going.",
+    "tip": "Call `set(value)` with any number up to `goal` to use it for downloads, savings or anything else that fills up.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Baloo Chettan 2"
+  },
+  {
+    "slug": "components/spotlight-tour",
+    "name": "Spotlight tour",
+    "blurb": "A guided tour that turns the lights off and shines a torch on one thing at a time, with a small guide holding it.",
+    "tip": "Give any element a `data-tour` text and a `data-tour-title`. The tour visits them in the order they appear.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Onest"
+  },
+  {
+    "slug": "components/scratch-card",
+    "name": "Scratch card",
+    "blurb": "Rub the silver off to see what is underneath. When enough is gone the rest falls away by itself.",
+    "tip": "Put the prize in the HTML and the foil draws itself on top. There is a button for people who cannot scratch.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Titan One, Nunito"
+  },
+  {
+    "slug": "components/tear-calendar",
+    "name": "Tear-off calendar",
+    "blurb": "One page for every day. Pull the page off and it flutters away, with tomorrow waiting underneath.",
+    "tip": "It starts at today's date. Fill `notes` with your own events, sayings or opening times.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Alfa Slab One, Nunito Sans"
+  },
+  {
+    "slug": "components/instant-camera",
+    "name": "Instant camera",
+    "blurb": "A photo picker shaped like an instant camera. Choose a picture and it comes out of the slot, then slowly develops.",
+    "tip": "Listen for the `photo` event to get each file. The shutter button takes a sample picture so people can try it.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Permanent Marker, Varela Round"
+  },
+  {
+    "slug": "components/mega-menu",
+    "name": "Garden mega menu",
+    "blurb": "A big menu where one panel changes shape and slides between topics instead of opening and closing each time.",
+    "tip": "Each button opens the panel with the same number. Works with hover, touch and the keyboard, and Escape closes it.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Fredoka"
+  },
+  {
+    "slug": "components/story-cube",
+    "name": "Story cube",
+    "blurb": "Short stories on the faces of a turning cube. Tap to go on, hold to read in peace, swipe to visit the next person.",
+    "tip": "Every person has a list of slides. A slide is a colour, a drawing and a sentence, or any HTML you like.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Poetsen One"
+  },
+  {
+    "slug": "components/page-train",
+    "name": "Page train",
+    "blurb": "Page numbers as wagons. Pick a page and the train steams along the track until your wagon is under the lamp.",
+    "tip": "Set `data-pages` to your number of pages and listen for the `page` event. Every wagon is a real link.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Bagel Fat One"
   }
 ]

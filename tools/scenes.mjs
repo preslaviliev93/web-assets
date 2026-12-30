@@ -695,6 +695,56 @@ export const scenes = {
     pose: async (a) => { await a.wait(2100); },
     act: async (a) => { await a.to(480, 450, 100); await a.down(); await a.to(260, 420, 500); await a.wait(200); await a.up(); await a.wait(7400); },
   },
+  'components/flip-book': {
+    fps: 20, quality: 65,
+    pose: async (a) => { await a.page.click('.book [aria-label="Next page"]'); await a.wait(900); await a.over('.book-open', 0, .95, .8, 50); await a.down(); await a.over('.book-open', 0, .68, .7, 200); await a.wait(200); },
+    act: async (a) => { await a.wait(300); await a.over('.book-open', 0, .95, .8); await a.down(); await a.over('.book-open', 0, .6, .7, 700); await a.over('.book-open', 0, .12, .75, 600); await a.up(); await a.wait(600); await a.click('.book [aria-label="Next page"]'); await a.wait(900); await a.over('.book-open', 0, .1, .8); await a.down(); await a.over('.book-open', 0, .85, .8, 900); await a.up(); await a.wait(700); },
+  },
+  'components/drum-machine': {
+    fps: 18, quality: 65,
+    pose: async (a) => { await a.page.click('.beats-play'); await a.wait(1250); },
+    act: async (a) => { await a.wait(200); await a.click('.beats-play'); await a.wait(1600); await a.over('.beats-row:nth-child(5) .beats-pad', 10); await a.down(); await a.over('.beats-row:nth-child(5) .beats-pad', 15, .5, .5, 700); await a.up(); await a.wait(1100); await a.click('.beats-row:nth-child(1) .beats-pad', 3); await a.click('.beats-row:nth-child(1) .beats-pad', 11); await a.wait(1300); await a.click('.beats-play'); await a.wait(300); },
+  },
+  'components/water-bottle': {
+    fps: 20, quality: 70,
+    pose: async (a) => { await a.wait(1800); await a.page.click('.bottle button >> nth=1'); await a.wait(520); await a.to(5, 5, 20); },
+    act: async (a) => { await a.wait(1400); await a.click('.bottle button', 0); await a.wait(1200); await a.click('.bottle button', 1); await a.wait(1600); await a.click('.bottle button', 1); await a.wait(1700); await a.click('.bottle button', 2); await a.wait(2000); },
+  },
+  'components/spotlight-tour': {
+    fps: 18, quality: 70,
+    pose: async (a) => { await a.page.click('.tour-start'); for (let i = 0; i < 3; i++) await a.page.click('.tour [data-next]'); await a.wait(800); await a.to(5, 590, 20); },
+    act: async (a) => { await a.wait(300); await a.click('.tour-start'); await a.wait(1000); for (let i = 0; i < 5; i++) { await a.click('.tour [data-next]'); await a.wait(1050); } },
+  },
+  'components/scratch-card': {
+    fps: 20, quality: 65,
+    pose: async (a) => { await a.wait(300); await a.over('.scratch canvas', 0, .2, .25, 20); await a.down(); for (const [x, y] of [[.45, .3], [.22, .5], [.55, .55], [.25, .75], [.48, .8]]) await a.over('.scratch canvas', 0, x, y, 220); },
+    act: async (a) => { await a.wait(400); await a.over('.scratch canvas', 0, .1, .2); await a.down(); for (const [x, y] of [[.6, .15], [.12, .42], [.75, .4], [.14, .68], [.85, .64], [.3, .9], [.9, .85], [.65, .2], [.92, .35]]) await a.over('.scratch canvas', 0, x, y, 420); await a.up(); await a.wait(1700); },
+  },
+  'components/tear-calendar': {
+    fps: 20, quality: 70,
+    pose: async (a) => { await a.over('.tearoff-pad', 0, .5, .7, 30); await a.down(); const [x, y] = await a.center('.tearoff-pad'); await a.to(x + 100, y + 160, 170); await a.up(); await a.wait(420); },
+    act: async (a) => { await a.wait(300); for (const dx of [70, -90]) { await a.over('.tearoff-pad', 0, .5, .75); await a.down(); const [x, y] = await a.center('.tearoff-pad'); await a.to(x + dx * .4, y + 130, 500); await a.to(x + dx, y + 200, 200); await a.up(); await a.wait(900); } await a.click('.tearoff button'); await a.wait(350); await a.click('.tearoff button'); await a.wait(1500); },
+  },
+  'components/instant-camera': {
+    fps: 16, quality: 65,
+    pose: async (a) => { for (let i = 0; i < 4; i++) await a.page.click('.instant-shoot'); await a.wait(11800); await a.page.click('.instant-shoot'); await a.wait(1750); },
+    act: async (a) => { await a.wait(200); await a.click('.instant-shoot'); await a.wait(1500); await a.click('.instant-shoot'); await a.wait(3000); await a.click('.instant-shoot'); await a.wait(3300); },
+  },
+  'components/mega-menu': {
+    fps: 20, quality: 70,
+    pose: async (a) => { await a.over('.mega-bar button', 0, .5, .5, 50); await a.wait(600); await a.over('.mega-seeds a', 1, .5, .5, 100); await a.wait(400); },
+    act: async (a) => { await a.wait(300); await a.over('.mega-bar button', 0); await a.wait(700); await a.over('.mega-seeds a', 2); await a.wait(400); await a.over('.mega-bar button', 1); await a.wait(700); await a.over('.mega-tools a', 1); await a.wait(400); await a.over('.mega-bar button', 2); await a.wait(900); await a.over('.mega-bar button', 0); await a.wait(700); await a.to(900, 560, 300); await a.wait(500); },
+  },
+  'components/story-cube': {
+    fps: 20, quality: 70,
+    pose: async (a) => { await a.page.evaluate(() => { document.querySelector('.stories button:last-of-type').click(); document.querySelector('.stories button:last-of-type').click(); }); await a.wait(700); await a.page.evaluate(() => document.querySelector('.stories button:last-of-type').click()); await a.wait(110); },
+    act: async (a) => { await a.wait(500); for (let i = 0; i < 3; i++) { await a.over('.stories', 0, .7, .6); await a.down(); await a.up(); await a.wait(800); } const [x, y] = await a.center('.stories'); await a.to(x + 80, y, 200); await a.down(); await a.to(x - 80, y, 200); await a.up(); await a.wait(1000); await a.click('.stories button', 1); await a.wait(600); await a.click('.stories button', 1); await a.wait(1100); },
+  },
+  'components/page-train': {
+    fps: 20, quality: 70,
+    pose: async (a) => { await a.page.evaluate(() => document.querySelector('.ptrain [data-page="22"]').click()); await a.wait(3650); },
+    act: async (a) => { await a.wait(300); await a.click('.ptrain [data-by]', 1); await a.wait(900); await a.click('.ptrain [data-page="11"]'); await a.wait(1700); await a.page.evaluate(() => document.querySelector('.ptrain [data-page="24"]').click()); await a.wait(3400); await a.click('.ptrain [data-by]', 0); await a.wait(900); },
+  },
 };
 
 async function doodle(a, ms) {

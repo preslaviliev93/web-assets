@@ -35,6 +35,26 @@ Menus, players, notifications and loaders.
     <td width="50%" valign="top"><a href="balloon-reactions"><img src="balloon-reactions/preview.webp" alt="Balloon reactions"></a><br><b><a href="balloon-reactions">Balloon reactions</a></b><br>Reactions that inflate when you hold them and float away when you let go. The longer you hold, the bigger they get.</td>
     <td width="50%" valign="top"><a href="parcel-tracker"><img src="parcel-tracker/preview.webp" alt="Parcel tracker"></a><br><b><a href="parcel-tracker">Parcel tracker</a></b><br>A progress tracker where the parcel rides a conveyor belt from the shop to your door.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="flip-book"><img src="flip-book/preview.webp" alt="Flip book"></a><br><b><a href="flip-book">Flip book</a></b><br>A picture book with pages you can take hold of and turn. Drag a corner, press the arrows or just click a page.</td>
+    <td width="50%" valign="top"><a href="drum-machine"><img src="drum-machine/preview.webp" alt="Drum machine"></a><br><b><a href="drum-machine">Drum machine</a></b><br>Sixteen steps and five sounds made in the browser. Tap or paint a beat, change the tempo and dance on your desk.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="water-bottle"><img src="water-bottle/preview.webp" alt="Water bottle"></a><br><b><a href="water-bottle">Water bottle</a></b><br>A progress bar you can drink. Add a glass and the water pours in, sloshes about and tells you how the day is going.</td>
+    <td width="50%" valign="top"><a href="spotlight-tour"><img src="spotlight-tour/preview.webp" alt="Spotlight tour"></a><br><b><a href="spotlight-tour">Spotlight tour</a></b><br>A guided tour that turns the lights off and shines a torch on one thing at a time, with a small guide holding it.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="scratch-card"><img src="scratch-card/preview.webp" alt="Scratch card"></a><br><b><a href="scratch-card">Scratch card</a></b><br>Rub the silver off to see what is underneath. When enough is gone the rest falls away by itself.</td>
+    <td width="50%" valign="top"><a href="tear-calendar"><img src="tear-calendar/preview.webp" alt="Tear-off calendar"></a><br><b><a href="tear-calendar">Tear-off calendar</a></b><br>One page for every day. Pull the page off and it flutters away, with tomorrow waiting underneath.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="instant-camera"><img src="instant-camera/preview.webp" alt="Instant camera"></a><br><b><a href="instant-camera">Instant camera</a></b><br>A photo picker shaped like an instant camera. Choose a picture and it comes out of the slot, then slowly develops.</td>
+    <td width="50%" valign="top"><a href="mega-menu"><img src="mega-menu/preview.webp" alt="Garden mega menu"></a><br><b><a href="mega-menu">Garden mega menu</a></b><br>A big menu where one panel changes shape and slides between topics instead of opening and closing each time.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="story-cube"><img src="story-cube/preview.webp" alt="Story cube"></a><br><b><a href="story-cube">Story cube</a></b><br>Short stories on the faces of a turning cube. Tap to go on, hold to read in peace, swipe to visit the next person.</td>
+    <td width="50%" valign="top"><a href="page-train"><img src="page-train/preview.webp" alt="Page train"></a><br><b><a href="page-train">Page train</a></b><br>Page numbers as wagons. Pick a page and the train steams along the track until your wagon is under the lamp.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

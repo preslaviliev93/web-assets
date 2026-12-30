@@ -1,6 +1,6 @@
 # Web assets
 
-**170 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**180 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -361,6 +361,22 @@ Menus, players, notifications and loaders.
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="components/parcel-tracker"><img src="components/parcel-tracker/preview.webp" alt="Parcel tracker"></a><br><b><a href="components/parcel-tracker">Parcel tracker</a></b><br>A progress tracker where the parcel rides a conveyor belt from the shop to your door.</td>
+    <td width="33%" valign="top"><a href="components/flip-book"><img src="components/flip-book/preview.png" alt="Flip book"></a><br><b><a href="components/flip-book">Flip book</a></b><br>A picture book with pages you can take hold of and turn. Drag a corner, press the arrows or just click a page.</td>
+    <td width="33%" valign="top"><a href="components/drum-machine"><img src="components/drum-machine/preview.webp" alt="Drum machine"></a><br><b><a href="components/drum-machine">Drum machine</a></b><br>Sixteen steps and five sounds made in the browser. Tap or paint a beat, change the tempo and dance on your desk.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/water-bottle"><img src="components/water-bottle/preview.webp" alt="Water bottle"></a><br><b><a href="components/water-bottle">Water bottle</a></b><br>A progress bar you can drink. Add a glass and the water pours in, sloshes about and tells you how the day is going.</td>
+    <td width="33%" valign="top"><a href="components/spotlight-tour"><img src="components/spotlight-tour/preview.webp" alt="Spotlight tour"></a><br><b><a href="components/spotlight-tour">Spotlight tour</a></b><br>A guided tour that turns the lights off and shines a torch on one thing at a time, with a small guide holding it.</td>
+    <td width="33%" valign="top"><a href="components/scratch-card"><img src="components/scratch-card/preview.webp" alt="Scratch card"></a><br><b><a href="components/scratch-card">Scratch card</a></b><br>Rub the silver off to see what is underneath. When enough is gone the rest falls away by itself.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/tear-calendar"><img src="components/tear-calendar/preview.png" alt="Tear-off calendar"></a><br><b><a href="components/tear-calendar">Tear-off calendar</a></b><br>One page for every day. Pull the page off and it flutters away, with tomorrow waiting underneath.</td>
+    <td width="33%" valign="top"><a href="components/instant-camera"><img src="components/instant-camera/preview.webp" alt="Instant camera"></a><br><b><a href="components/instant-camera">Instant camera</a></b><br>A photo picker shaped like an instant camera. Choose a picture and it comes out of the slot, then slowly develops.</td>
+    <td width="33%" valign="top"><a href="components/mega-menu"><img src="components/mega-menu/preview.webp" alt="Garden mega menu"></a><br><b><a href="components/mega-menu">Garden mega menu</a></b><br>A big menu where one panel changes shape and slides between topics instead of opening and closing each time.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="components/story-cube"><img src="components/story-cube/preview.webp" alt="Story cube"></a><br><b><a href="components/story-cube">Story cube</a></b><br>Short stories on the faces of a turning cube. Tap to go on, hold to read in peace, swipe to visit the next person.</td>
+    <td width="33%" valign="top"><a href="components/page-train"><img src="components/page-train/preview.png" alt="Page train"></a><br><b><a href="components/page-train">Page train</a></b><br>Page numbers as wagons. Pick a page and the train steams along the track until your wagon is under the lamp.</td>
   </tr>
 </table>
 
