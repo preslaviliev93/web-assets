@@ -1,6 +1,6 @@
 # Web assets
 
-**180 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**190 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -72,6 +72,13 @@ Things worth pressing.
   </tr>
   <tr>
     <td width="33%" valign="top"><a href="buttons/jelly"><img src="buttons/jelly/preview.png" alt="Jelly button"></a><br><b><a href="buttons/jelly">Jelly button</a></b><br>A button made of jelly. It dents where you poke it and wobbles until it settles.</td>
+    <td width="33%" valign="top"><a href="buttons/frog-tongue"><img src="buttons/frog-tongue/preview.webp" alt="Frog snack"></a><br><b><a href="buttons/frog-tongue">Frog snack</a></b><br>A subscribe button guarded by a frog. Press it and the tongue shoots out, grabs the fly and the deal is done.</td>
+    <td width="33%" valign="top"><a href="buttons/toast-pop"><img src="buttons/toast-pop/preview.webp" alt="Toaster save"></a><br><b><a href="buttons/toast-pop">Toaster save</a></b><br>A save button that toasts. The bread goes down, the slots glow, and it pops up with your answer burnt in.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/trapdoor-delete"><img src="buttons/trapdoor-delete/preview.webp" alt="Trapdoor delete"></a><br><b><a href="buttons/trapdoor-delete">Trapdoor delete</a></b><br>A delete button with a floor that opens. The rubbish falls through, and for a few seconds a rope is there to pull it back.</td>
+    <td width="33%" valign="top"><a href="buttons/volcano-hold"><img src="buttons/volcano-hold/preview.png" alt="Volcano launch"></a><br><b><a href="buttons/volcano-hold">Volcano launch</a></b><br>Hold the button to build up pressure. Let go early and it rumbles down, hold on and the mountain goes off.</td>
+    <td width="33%" valign="top"><a href="buttons/rocket-top"><img src="buttons/rocket-top/preview.png" alt="Rocket to top"></a><br><b><a href="buttons/rocket-top">Rocket to top</a></b><br>A back to top button that shows how far you have read as fuel, then lights the engine and takes you up.</td>
   </tr>
 </table>
 
@@ -326,6 +333,15 @@ Physics, shaders and things that flip.
     <td width="33%" valign="top"><a href="animated/ink-water"><img src="animated/ink-water/preview.png" alt="Ink in water"></a><br><b><a href="animated/ink-water">Ink in water</a></b><br>Drop ink into a bowl of water and drag to stir it. The colours curl, stretch and slowly fade.</td>
     <td width="33%" valign="top"><a href="animated/dandelion"><img src="animated/dandelion/preview.png" alt="Dandelion"></a><br><b><a href="animated/dandelion">Dandelion</a></b><br>Blow a dandelion clock. Move fast across it and the seeds tear off, drift away and grow into new ones.</td>
     <td width="33%" valign="top"><a href="animated/pendulum-wave"><img src="animated/pendulum-wave/preview.png" alt="Pendulum wave"></a><br><b><a href="animated/pendulum-wave">Pendulum wave</a></b><br>Fifteen lamps on strings of different lengths. Let go together, they fall out of step, make waves and meet again.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/ferris-wheel"><img src="animated/ferris-wheel/preview.png" alt="Ferris wheel"></a><br><b><a href="animated/ferris-wheel">Ferris wheel</a></b><br>A fairground wheel at dusk with a face in every cabin. Drag it round, let it spin, or press the button for the lights.</td>
+    <td width="33%" valign="top"><a href="animated/zen-garden"><img src="animated/zen-garden/preview.webp" alt="Zen garden"></a><br><b><a href="animated/zen-garden">Zen garden</a></b><br>Rake patterns in the sand with your pointer. The rings bend around the stones and one button smooths it all away.</td>
+    <td width="33%" valign="top"><a href="animated/windmill-hill"><img src="animated/windmill-hill/preview.png" alt="Windmill hill"></a><br><b><a href="animated/windmill-hill">Windmill hill</a></b><br>Sheep, grass and a windmill that all feel the same wind. Move left or right to blow, and let go for a calm day.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="animated/clockwork"><img src="animated/clockwork/preview.png" alt="Clockwork"></a><br><b><a href="animated/clockwork">Clockwork</a></b><br>A train of gears you can wind with one handle. Every wheel turns at the speed its teeth allow, down to a tiny bell.</td>
+    <td width="33%" valign="top"><a href="animated/pixel-fire"><img src="animated/pixel-fire/preview.png" alt="Pixel campfire"></a><br><b><a href="animated/pixel-fire">Pixel campfire</a></b><br>A crackling fire made of a few hundred square pixels. Throw on a log and it roars, or let it burn down to a glow.</td>
   </tr>
 </table>
 

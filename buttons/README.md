@@ -59,6 +59,17 @@ Things worth pressing.
     <td width="50%" valign="top"><a href="seesaw-vote"><img src="seesaw-vote/preview.webp" alt="Seesaw vote"></a><br><b><a href="seesaw-vote">Seesaw vote</a></b><br>Two choices on a plank. Every vote drops a weight and the seesaw tips toward the favourite.</td>
     <td width="50%" valign="top"><a href="jelly"><img src="jelly/preview.webp" alt="Jelly button"></a><br><b><a href="jelly">Jelly button</a></b><br>A button made of jelly. It dents where you poke it and wobbles until it settles.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="frog-tongue"><img src="frog-tongue/preview.webp" alt="Frog snack"></a><br><b><a href="frog-tongue">Frog snack</a></b><br>A subscribe button guarded by a frog. Press it and the tongue shoots out, grabs the fly and the deal is done.</td>
+    <td width="50%" valign="top"><a href="toast-pop"><img src="toast-pop/preview.webp" alt="Toaster save"></a><br><b><a href="toast-pop">Toaster save</a></b><br>A save button that toasts. The bread goes down, the slots glow, and it pops up with your answer burnt in.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="trapdoor-delete"><img src="trapdoor-delete/preview.webp" alt="Trapdoor delete"></a><br><b><a href="trapdoor-delete">Trapdoor delete</a></b><br>A delete button with a floor that opens. The rubbish falls through, and for a few seconds a rope is there to pull it back.</td>
+    <td width="50%" valign="top"><a href="volcano-hold"><img src="volcano-hold/preview.webp" alt="Volcano launch"></a><br><b><a href="volcano-hold">Volcano launch</a></b><br>Hold the button to build up pressure. Let go early and it rumbles down, hold on and the mountain goes off.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="rocket-top"><img src="rocket-top/preview.webp" alt="Rocket to top"></a><br><b><a href="rocket-top">Rocket to top</a></b><br>A back to top button that shows how far you have read as fuel, then lights the engine and takes you up.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)

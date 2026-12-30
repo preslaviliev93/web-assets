@@ -1734,5 +1734,102 @@
     "height": 500,
     "js": true,
     "font": "Bagel Fat One"
+  },
+  {
+    "slug": "animated/ferris-wheel",
+    "name": "Ferris wheel",
+    "blurb": "A fairground wheel at dusk with a face in every cabin. Drag it round, let it spin, or press the button for the lights.",
+    "tip": "Cabins always hang straight down because each one turns back by the angle of the wheel. Change `cabins` for a bigger ride.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/zen-garden",
+    "name": "Zen garden",
+    "blurb": "Rake patterns in the sand with your pointer. The rings bend around the stones and one button smooths it all away.",
+    "tip": "The furrows are drawn as soft light and dark lines on a canvas, so you can rake for as long as you like.",
+    "width": 960,
+    "height": 600,
+    "js": true,
+    "font": "Yuji Syuku"
+  },
+  {
+    "slug": "animated/windmill-hill",
+    "name": "Windmill hill",
+    "blurb": "Sheep, grass and a windmill that all feel the same wind. Move left or right to blow, and let go for a calm day.",
+    "tip": "Everything reads one number, `wind`, from -1 to 1. Feed it real weather data if you have some.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/clockwork",
+    "name": "Clockwork",
+    "blurb": "A train of gears you can wind with one handle. Every wheel turns at the speed its teeth allow, down to a tiny bell.",
+    "tip": "A gear only needs a number of teeth and the gear that drives it. Its place and speed follow from that.",
+    "width": 960,
+    "height": 600,
+    "js": true
+  },
+  {
+    "slug": "animated/pixel-fire",
+    "name": "Pixel campfire",
+    "blurb": "A crackling fire made of a few hundred square pixels. Throw on a log and it roars, or let it burn down to a glow.",
+    "tip": "The whole fire is one small grid where heat rises and cools. Change `colours` for blue, green or pink flames.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Pixelify Sans"
+  },
+  {
+    "slug": "buttons/frog-tongue",
+    "name": "Frog snack",
+    "blurb": "A subscribe button guarded by a frog. Press it and the tongue shoots out, grabs the fly and the deal is done.",
+    "tip": "The frog sits on top of the button and never blocks it. Use the `aria-live` text to tell people what happened.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Mochiy Pop One"
+  },
+  {
+    "slug": "buttons/toast-pop",
+    "name": "Toaster save",
+    "blurb": "A save button that toasts. The bread goes down, the slots glow, and it pops up with your answer burnt in.",
+    "tip": "Return a promise from your own save function in `save` and the toast stays down until it is ready.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Bowlby One SC"
+  },
+  {
+    "slug": "buttons/trapdoor-delete",
+    "name": "Trapdoor delete",
+    "blurb": "A delete button with a floor that opens. The rubbish falls through, and for a few seconds a rope is there to pull it back.",
+    "tip": "Delete for real in the `gone` event, which only fires after the undo time is over.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Sigmar One, Nunito"
+  },
+  {
+    "slug": "buttons/volcano-hold",
+    "name": "Volcano launch",
+    "blurb": "Hold the button to build up pressure. Let go early and it rumbles down, hold on and the mountain goes off.",
+    "tip": "Listen for the `launch` event. Holding Space or Enter works the same way as holding the mouse.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Rammetto One"
+  },
+  {
+    "slug": "buttons/rocket-top",
+    "name": "Rocket to top",
+    "blurb": "A back to top button that shows how far you have read as fuel, then lights the engine and takes you up.",
+    "tip": "Put it at the end of any page. It fills as people scroll, stays hidden near the top and moves focus back with you.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Righteous, Nunito"
   }
 ]

@@ -57,6 +57,15 @@ Physics, shaders and things that flip.
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="pendulum-wave"><img src="pendulum-wave/preview.webp" alt="Pendulum wave"></a><br><b><a href="pendulum-wave">Pendulum wave</a></b><br>Fifteen lamps on strings of different lengths. Let go together, they fall out of step, make waves and meet again.</td>
+    <td width="50%" valign="top"><a href="ferris-wheel"><img src="ferris-wheel/preview.webp" alt="Ferris wheel"></a><br><b><a href="ferris-wheel">Ferris wheel</a></b><br>A fairground wheel at dusk with a face in every cabin. Drag it round, let it spin, or press the button for the lights.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="zen-garden"><img src="zen-garden/preview.webp" alt="Zen garden"></a><br><b><a href="zen-garden">Zen garden</a></b><br>Rake patterns in the sand with your pointer. The rings bend around the stones and one button smooths it all away.</td>
+    <td width="50%" valign="top"><a href="windmill-hill"><img src="windmill-hill/preview.webp" alt="Windmill hill"></a><br><b><a href="windmill-hill">Windmill hill</a></b><br>Sheep, grass and a windmill that all feel the same wind. Move left or right to blow, and let go for a calm day.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="clockwork"><img src="clockwork/preview.webp" alt="Clockwork"></a><br><b><a href="clockwork">Clockwork</a></b><br>A train of gears you can wind with one handle. Every wheel turns at the speed its teeth allow, down to a tiny bell.</td>
+    <td width="50%" valign="top"><a href="pixel-fire"><img src="pixel-fire/preview.webp" alt="Pixel campfire"></a><br><b><a href="pixel-fire">Pixel campfire</a></b><br>A crackling fire made of a few hundred square pixels. Throw on a log and it roars, or let it burn down to a glow.</td>
   </tr>
 </table>
 

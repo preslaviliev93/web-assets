@@ -745,6 +745,56 @@ export const scenes = {
     pose: async (a) => { await a.page.evaluate(() => document.querySelector('.ptrain [data-page="22"]').click()); await a.wait(3650); },
     act: async (a) => { await a.wait(300); await a.click('.ptrain [data-by]', 1); await a.wait(900); await a.click('.ptrain [data-page="11"]'); await a.wait(1700); await a.page.evaluate(() => document.querySelector('.ptrain [data-page="24"]').click()); await a.wait(3400); await a.click('.ptrain [data-by]', 0); await a.wait(900); },
   },
+  'animated/ferris-wheel': {
+    fps: 12, quality: 34,
+    pose: async (a) => { await a.page.click('.ferris button'); await a.wait(900); },
+    act: async (a) => { await a.wait(600); await a.click('.ferris button'); await a.wait(500); await a.to(660, 190, 300); await a.down(); await a.to(690, 330, 170); await a.to(610, 440, 170); await a.up(); await a.wait(3300); },
+  },
+  'animated/zen-garden': {
+    fps: 16, quality: 55, noPointer: true,
+    pose: async (a) => { await a.to(120, 470, 30); await a.down(); for (let i = 0; i <= 40; i++) { const t = i / 40; await a.to(120 + t * 420, 440 + Math.sin(t * 9) * 80, 16); } await a.to(620, 220, 300); await a.to(850, 160, 300); },
+    act: async (a) => { await a.wait(200); await a.to(120, 470, 200); await a.down(); for (let i = 0; i <= 30; i++) { const t = i / 30; await a.to(120 + t * 420, 440 + Math.sin(t * 9) * 80, 60); } await a.to(600, 200, 500); await a.to(860, 130, 500); await a.up(); await a.wait(400); await a.click('.sand button'); await a.wait(1400); },
+  },
+  'animated/windmill-hill': {
+    fps: 11, quality: 28,
+    pose: async (a) => { await a.to(800, 200, 50); await a.wait(1600); },
+    act: async (a) => { await a.wait(800); await a.to(900, 260, 900); await a.wait(1200); await a.to(60, 260, 900); await a.wait(1500); await a.over('[data-sheep] > g', 1); await a.down(); await a.up(); await a.wait(900); },
+  },
+  'animated/clockwork': {
+    fps: 13, quality: 30,
+    pose: async (a) => { await a.wait(700); },
+    act: async (a) => { await a.wait(1100); const [x, y] = await a.center('[data-crank] circle:last-child'); await a.to(x, y, 250); await a.down(); const cx = 190, cy = 392, s = Math.atan2(y - cy, x - cx); for (let i = 1; i <= 26; i++) await a.to(cx + Math.cos(s + i * .5) * 96, cy + Math.sin(s + i * .5) * 96, 60); await a.up(); await a.wait(2600); },
+  },
+  'animated/pixel-fire': {
+    fps: 15, quality: 60,
+    pose: async (a) => { await a.wait(1200); await a.page.click('.campfire button'); await a.wait(1500); await a.to(4, 4, 20); },
+    act: async (a) => { await a.wait(1500); await a.click('.campfire button'); await a.wait(2200); await a.click('.campfire button'); await a.wait(2600); },
+  },
+  'buttons/frog-tongue': {
+    fps: 24, quality: 70,
+    pose: async (a) => { await a.wait(200); await a.page.evaluate(() => { document.querySelector('.frogbtn').click(); }); await a.wait(210); },
+    act: async (a) => { await a.wait(1100); await a.click('.frogbtn'); await a.wait(1800); await a.click('.frogbtn'); await a.wait(1100); await a.click('.frogbtn'); await a.wait(1400); },
+  },
+  'buttons/toast-pop': {
+    fps: 24, quality: 70,
+    pose: async (a) => { await a.page.click('.toastbtn'); await a.to(5, 5, 20); await a.wait(3100); },
+    act: async (a) => { await a.wait(400); await a.click('.toastbtn', 0, .45, .7); await a.wait(6200); },
+  },
+  'buttons/trapdoor-delete': {
+    fps: 22, quality: 70,
+    pose: async (a) => { await a.page.click('.trapdoor button'); await a.to(5, 5, 20); await a.wait(260); },
+    act: async (a) => { await a.wait(300); await a.click('.trapdoor button'); await a.wait(1900); await a.click('.trapdoor button'); await a.wait(1200); await a.click('.trapdoor button'); await a.wait(5300); },
+  },
+  'buttons/volcano-hold': {
+    fps: 20, quality: 65,
+    pose: async (a) => { await a.over('.volcano', 0, .5, .8, 20); await a.down(); await a.wait(2150); },
+    act: async (a) => { await a.wait(200); await a.over('.volcano', 0, .5, .8); await a.down(); await a.wait(900); await a.up(); await a.wait(700); await a.down(); await a.wait(2100); await a.up(); await a.wait(2800); },
+  },
+  'buttons/rocket-top': {
+    fps: 20, quality: 65,
+    pose: async (a) => { await a.page.evaluate(() => { document.scrollingElement.scrollTop = 1040; }); await a.wait(500); await a.over('.rocket', 0, .5, .5, 100); await a.wait(200); },
+    act: async (a) => { await a.to(400, 250, 100); for (let i = 0; i < 14; i++) { await a.page.mouse.wheel(0, 100); await a.wait(120); } await a.wait(400); await a.click('.rocket'); await a.wait(2300); },
+  },
 };
 
 async function doodle(a, ms) {
