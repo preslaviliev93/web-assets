@@ -92,4 +92,4 @@ Paste this into your page, or open [index.html](index.html) in a browser to try 
 </script>
 ```
 
-[More buttons](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/buttons/hold-to-delete/), see [more buttons](../README.md) or [everything in the collection](../../README.md)

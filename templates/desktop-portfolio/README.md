@@ -12,4 +12,4 @@ A portfolio that behaves like a small computer. Drag the windows, open the artwo
 
 This is a full page, so take the whole file: open [index.html](index.html) and press the copy button at the top right.
 
-[More templates](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/templates/desktop-portfolio/), see [more templates](../README.md) or [everything in the collection](../../README.md)

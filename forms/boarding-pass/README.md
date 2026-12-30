@@ -147,4 +147,4 @@ Paste this into your page, or open [index.html](index.html) in a browser to try 
 </script>
 ```
 
-[More forms](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/forms/boarding-pass/), see [more forms](../README.md) or [everything in the collection](../../README.md)

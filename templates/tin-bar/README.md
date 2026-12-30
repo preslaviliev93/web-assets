@@ -12,4 +12,4 @@ A tinned fish bar whose menu is a shelf of tins. Tap one to peel it open and rea
 
 This is a full page, so take the whole file: open [index.html](index.html) and press the copy button at the top right.
 
-[More templates](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/templates/tin-bar/), see [more templates](../README.md) or [everything in the collection](../../README.md)

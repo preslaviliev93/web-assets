@@ -181,4 +181,4 @@ Paste this into your page, or open [index.html](index.html) in a browser to try 
 </script>
 ```
 
-[More tables](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/tables/stock-table/), see [more tables](../README.md) or [everything in the collection](../../README.md)

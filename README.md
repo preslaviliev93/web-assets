@@ -2,7 +2,9 @@
 
 **44 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
-![A wall of components from the collection](cover.png)
+**[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
+
+[![A wall of components from the collection](cover.png)](https://preslaviliev93.github.io/web-assets/)
 
 [Buttons](#buttons) | [Fields](#fields) | [Forms](#forms) | [Tables](#tables) | [Dashboards](#dashboards) | [Templates](#templates) | [Animated](#animated) | [Components](#components)
 
@@ -14,7 +16,7 @@
 
 Every component is a single file that works on its own. Controls work from the keyboard, layouts fit on a phone, and most of the motion switches off for visitors who prefer less of it. Free for personal and commercial work, no credit needed.
 
-To browse everything live with a copy button on each one, download the repo and run `npm start`.
+The [gallery](https://preslaviliev93.github.io/web-assets/) has a live preview and a copy button for each one. To run it on your own computer, download the repo and run `npm start`.
 
 If one of these saves you an afternoon, a star helps other people find it.
 

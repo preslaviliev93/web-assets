@@ -12,4 +12,4 @@ A rack you can click through. Lights blink with the load, charts stream live, an
 
 This is a full page, so take the whole file: open [index.html](index.html) and press the copy button at the top right.
 
-[More dashboards](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/dashboards/server-rack/), see [more dashboards](../README.md) or [everything in the collection](../../README.md)

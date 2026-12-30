@@ -144,4 +144,4 @@ Paste this into your page, or open [index.html](index.html) in a browser to try 
 </script>
 ```
 
-[More fields](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/fields/password-lock/), see [more fields](../README.md) or [everything in the collection](../../README.md)

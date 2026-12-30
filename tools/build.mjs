@@ -37,7 +37,8 @@ function snippet(slug) {
   return [font, style, body].filter(Boolean).map(dedent).join('\n\n');
 }
 
-const gallery = 'https://github.com/preslaviliev93/web-assets';
+const repo = 'https://github.com/preslaviliev93/web-assets';
+const site = 'https://preslaviliev93.github.io/web-assets/';
 const grid = (items, prefix, columns = 3) => {
   const cell = (c) => `    <td width="${Math.floor(100 / columns)}%" valign="top"><a href="${prefix(c)}"><img src="${prefix(c)}/${image(c)}" alt="${c.name}"></a><br><b><a href="${prefix(c)}">${c.name}</a></b><br>${c.blurb}</td>`;
   const rows = [];
@@ -68,7 +69,7 @@ ${pages.includes(group)
     ? 'This is a full page, so take the whole file: open [index.html](index.html) and press the copy button at the top right.'
     : `Paste this into your page, or open [index.html](index.html) in a browser to try it first.\n\n\`\`\`html\n${snippet(item.slug)}\n\`\`\``}
 
-[More ${groups[group][0].toLowerCase()}](../README.md) or [everything in the collection](../../README.md)
+[Try it live](${site}${item.slug}/), see [more ${groups[group][0].toLowerCase()}](../README.md) or [everything in the collection](../../README.md)
 `);
 }
 
@@ -94,7 +95,9 @@ fs.writeFileSync(at('README.md'), `# Web assets
 
 **${catalog.length} buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
-![A wall of components from the collection](cover.png)
+**[Try them all live in the gallery](${site})**
+
+[![A wall of components from the collection](cover.png)](${site})
 
 ${jump}
 
@@ -106,7 +109,7 @@ ${jump}
 
 Every component is a single file that works on its own. Controls work from the keyboard, layouts fit on a phone, and most of the motion switches off for visitors who prefer less of it. Free for personal and commercial work, no credit needed.
 
-To browse everything live with a copy button on each one, download the repo and run \`npm start\`.
+The [gallery](${site}) has a live preview and a copy button for each one. To run it on your own computer, download the repo and run \`npm start\`.
 
 If one of these saves you an afternoon, a star helps other people find it.
 
@@ -125,7 +128,8 @@ New components are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the fold
 const data = catalog.map((c) => ({ slug: c.slug, name: c.name, blurb: c.blurb, tip: c.tip, image: image(c), width: c.width, height: c.height }));
 fs.writeFileSync(at('index.html'), read('tools/gallery.html')
   .replaceAll('{{count}}', catalog.length)
-  .replace('{{repo}}', gallery)
+  .replace('{{repo}}', repo)
+  .replaceAll('{{site}}', site)
   .replace('/*{{data}}*/', `const catalog = ${JSON.stringify(data).replace(/</g, '\\u003c')};\nconst groups = ${JSON.stringify(Object.fromEntries(Object.entries(groups).map(([k, v]) => [k, v[0]])))};`));
 
 // Cover images: a tilted wall for the repo, a tidy grid for each category.

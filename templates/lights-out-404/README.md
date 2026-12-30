@@ -12,4 +12,4 @@ A not-found page in a dark room. The pointer is a torch, and something in there 
 
 This is a full page, so take the whole file: open [index.html](index.html) and press the copy button at the top right.
 
-[More templates](../README.md) or [everything in the collection](../../README.md)
+[Try it live](https://preslaviliev93.github.io/web-assets/templates/lights-out-404/), see [more templates](../README.md) or [everything in the collection](../../README.md)
