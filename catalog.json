@@ -938,5 +938,103 @@
     "height": 600,
     "js": true,
     "font": "Lexend"
+  },
+  {
+    "slug": "buttons/cat-switch",
+    "name": "Cat switch",
+    "blurb": "Turn it on and a cat reaches over the box to turn it off again. Insist a few times and the cat gives up.",
+    "tip": "Set `data-patience` to how many times the cat switches it back. Use `0` for a cat that never bothers. Listen for `change` on the box.",
+    "width": 720,
+    "height": 450,
+    "js": true
+  },
+  {
+    "slug": "buttons/lift-call",
+    "name": "Lift call button",
+    "blurb": "Press to call the lift. The ring lights up, the needle sweeps down the floors and the doors slide open.",
+    "tip": "Set `data-floor` to where the lift is waiting, from 0 to 6. The `arrive` event fires when the doors open, so follow your link there.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Limelight"
+  },
+  {
+    "slug": "buttons/pig-tip",
+    "name": "Piggy bank tip",
+    "blurb": "A tip button with a pig on it. The coin drops through the slot, the pig hops and the total goes up.",
+    "tip": "Set the amount with `data-tip` in cents. Listen for `tip` to take the actual payment before the coin drops.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Baloo 2"
+  },
+  {
+    "slug": "buttons/shutter",
+    "name": "Camera shutter",
+    "blurb": "An iris of six blades snaps shut around the view, then a print slides out below.",
+    "tip": "Put your own picture or `<video>` in `.shutter-view`. Change `--blade` and `--ring` to match your camera.",
+    "width": 720,
+    "height": 450,
+    "js": true
+  },
+  {
+    "slug": "buttons/nesting-dolls",
+    "name": "Nesting dolls confirm",
+    "blurb": "A dangerous action hidden inside three dolls. Each one opens to a smaller one that asks again.",
+    "tip": "Write one `<button>` per question, from biggest to smallest. The last doll fires `confirm`. Escape puts them all back.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Lobster"
+  },
+  {
+    "slug": "buttons/rubber-stamps",
+    "name": "Rubber stamps",
+    "blurb": "Approve or decline by slamming a stamp on the page. The ink lands a little crooked every time.",
+    "tip": "Add a stamp with its own `data-mark` word and `--ink` colour. The chosen word is kept in `data-verdict` on the page.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Special Elite"
+  },
+  {
+    "slug": "buttons/gift-box",
+    "name": "Gift box",
+    "blurb": "Pull the bow and the lid jumps off to show a discount code, ready to copy.",
+    "tip": "Put your own code in `data-code`. The box stays open, so the same button copies the code on the next press.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Fredoka"
+  },
+  {
+    "slug": "buttons/desk-bell",
+    "name": "Desk bell",
+    "blurb": "A reception bell that rings, shakes and gets less patient the more you hit it.",
+    "tip": "Edit the replies in the `replies` list. Set `data-sound=\"off\"` to keep the bell silent.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "DM Serif Display"
+  },
+  {
+    "slug": "buttons/seesaw-vote",
+    "name": "Seesaw vote",
+    "blurb": "Two choices on a plank. Every vote drops a weight and the seesaw tips toward the favourite.",
+    "tip": "Start counts with `data-votes` on each button. People can change their mind, and only their own weight moves over.",
+    "width": 800,
+    "height": 500,
+    "js": true,
+    "font": "Rubik"
+  },
+  {
+    "slug": "buttons/jelly",
+    "name": "Jelly button",
+    "blurb": "A button made of jelly. It dents where you poke it and wobbles until it settles.",
+    "tip": "Tune `stiff` and `damp` in the script: lower values wobble longer. Set the flavour with `--jelly`.",
+    "width": 720,
+    "height": 450,
+    "js": true,
+    "font": "Chango"
   }
 ]

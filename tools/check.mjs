@@ -134,6 +134,16 @@ const checks = {
   'components/pie-menu': async (p) => { await p.focus('.pie'); await p.keyboard.press('Enter'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); return (await text(p, '.pie p')) === 'Fish added' && (await p.locator('.pie-stamps svg').count()) === 1; },
   'components/balloon-reactions': async (p) => { await p.locator('.react button').first().click(); await p.locator('.react button').first().press('Enter'); return (await p.getAttribute('.react button', 'data-count')) === '26'; },
   'components/parcel-tracker': async (p) => { for (let i = 0; i < 3; i++) await p.click('[data-go="1"]'); return (await text(p, '.parcel [role="status"]')).startsWith('Delivered') && (await p.locator('[data-go="1"]').isDisabled()); },
+  'buttons/cat-switch': async (p) => { await p.click('.catbox button'); const on = await has(p, '.catbox [aria-checked="true"]'); await p.waitForTimeout(1700); return on && has(p, '.catbox [aria-checked="false"]'); },
+  'buttons/lift-call': async (p) => { await p.click('.lift button'); const lit = await has(p, '.lift.is-called'); await p.waitForSelector('.lift.is-open'); return lit && (await text(p, '.lift [role]')) === 'Here'; },
+  'buttons/pig-tip': async (p) => { await p.click('.pig'); await p.waitForTimeout(700); return (await text(p, '.pig-total')).startsWith('$50 '); },
+  'buttons/shutter': async (p) => { await p.evaluate(() => { const s = document.querySelector('.shutter'); new MutationObserver(() => { window.shut ||= s.classList.contains('is-shut'); }).observe(s, { attributes: true }); }); await p.click('.shutter button'); await p.waitForSelector('.shutter .is-new'); return (await p.evaluate(() => window.shut)) && (await text(p, '.shutter figcaption')) === 'Photo 1'; },
+  'buttons/nesting-dolls': async (p) => { for (let i = 0; i < 4; i++) { await p.locator('.dolls button').nth(i).click(); await p.waitForTimeout(800); } return (await p.locator('.dolls span').last().textContent()) === 'All gone!'; },
+  'buttons/rubber-stamps': async (p) => { await p.click('.desk button >> nth=1'); await p.waitForSelector('.desk-mark'); return (await text(p, '.desk-mark')) === 'DECLINED'; },
+  'buttons/gift-box': async (p) => { await p.evaluate(() => { navigator.clipboard.writeText = async (t) => { window.saved = t; }; }); await p.click('.gift'); await p.waitForTimeout(700); await p.click('.gift'); await p.waitForTimeout(100); return (await p.evaluate(() => window.saved)) === 'SOCKS15' && (await text(p, '.gift-label')) === 'Copied'; },
+  'buttons/desk-bell': async (p) => { await p.click('.bell'); await p.click('.bell'); return (await text(p, '.bell-say')) === 'Yes, still on the way'; },
+  'buttons/seesaw-vote': async (p) => { await p.click('.seesaw button >> nth=1'); const right = await p.locator('.seesaw').evaluate((el) => parseFloat(el.style.getPropertyValue('--tilt'))); return right > 0 && (await p.locator('.seesaw small').nth(1).textContent()) === '8 votes'; },
+  'buttons/jelly': async (p) => { const d = () => p.getAttribute('.jelly-skin', 'd'); const a = await d(); await p.click('.jelly'); await p.waitForTimeout(120); return a !== (await d()); },
 };
 
 let failed = 0;

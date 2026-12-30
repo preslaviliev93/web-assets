@@ -1,6 +1,6 @@
 # Web assets
 
-**100 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
+**110 buttons, fields, forms, tables, dashboards and full pages you can copy and paste.** Plain HTML, CSS and JavaScript. No framework, no install, no build step.
 
 **[Try them all live in the gallery](https://preslaviliev93.github.io/web-assets/)**
 
@@ -54,6 +54,24 @@ Things worth pressing.
     <td width="33%" valign="top"><a href="buttons/share-fan"><img src="buttons/share-fan/preview.webp" alt="Share fan"></a><br><b><a href="buttons/share-fan">Share fan</a></b><br>One button opens into a hand of choices, dealt out like cards along an arc.</td>
     <td width="33%" valign="top"><a href="buttons/copy-sheet"><img src="buttons/copy-sheet/preview.webp" alt="Copy button"></a><br><b><a href="buttons/copy-sheet">Copy button</a></b><br>A second sheet slides out from behind the first when the text lands on the clipboard.</td>
     <td width="33%" valign="top"><a href="buttons/spring-launcher"><img src="buttons/spring-launcher/preview.webp" alt="Spring launcher"></a><br><b><a href="buttons/spring-launcher">Spring launcher</a></b><br>Pull the plunger down and let go. A strong enough pull rings the bell.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/cat-switch"><img src="buttons/cat-switch/preview.webp" alt="Cat switch"></a><br><b><a href="buttons/cat-switch">Cat switch</a></b><br>Turn it on and a cat reaches over the box to turn it off again. Insist a few times and the cat gives up.</td>
+    <td width="33%" valign="top"><a href="buttons/lift-call"><img src="buttons/lift-call/preview.webp" alt="Lift call button"></a><br><b><a href="buttons/lift-call">Lift call button</a></b><br>Press to call the lift. The ring lights up, the needle sweeps down the floors and the doors slide open.</td>
+    <td width="33%" valign="top"><a href="buttons/pig-tip"><img src="buttons/pig-tip/preview.webp" alt="Piggy bank tip"></a><br><b><a href="buttons/pig-tip">Piggy bank tip</a></b><br>A tip button with a pig on it. The coin drops through the slot, the pig hops and the total goes up.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/shutter"><img src="buttons/shutter/preview.webp" alt="Camera shutter"></a><br><b><a href="buttons/shutter">Camera shutter</a></b><br>An iris of six blades snaps shut around the view, then a print slides out below.</td>
+    <td width="33%" valign="top"><a href="buttons/nesting-dolls"><img src="buttons/nesting-dolls/preview.png" alt="Nesting dolls confirm"></a><br><b><a href="buttons/nesting-dolls">Nesting dolls confirm</a></b><br>A dangerous action hidden inside three dolls. Each one opens to a smaller one that asks again.</td>
+    <td width="33%" valign="top"><a href="buttons/rubber-stamps"><img src="buttons/rubber-stamps/preview.webp" alt="Rubber stamps"></a><br><b><a href="buttons/rubber-stamps">Rubber stamps</a></b><br>Approve or decline by slamming a stamp on the page. The ink lands a little crooked every time.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/gift-box"><img src="buttons/gift-box/preview.webp" alt="Gift box"></a><br><b><a href="buttons/gift-box">Gift box</a></b><br>Pull the bow and the lid jumps off to show a discount code, ready to copy.</td>
+    <td width="33%" valign="top"><a href="buttons/desk-bell"><img src="buttons/desk-bell/preview.webp" alt="Desk bell"></a><br><b><a href="buttons/desk-bell">Desk bell</a></b><br>A reception bell that rings, shakes and gets less patient the more you hit it.</td>
+    <td width="33%" valign="top"><a href="buttons/seesaw-vote"><img src="buttons/seesaw-vote/preview.png" alt="Seesaw vote"></a><br><b><a href="buttons/seesaw-vote">Seesaw vote</a></b><br>Two choices on a plank. Every vote drops a weight and the seesaw tips toward the favourite.</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><a href="buttons/jelly"><img src="buttons/jelly/preview.png" alt="Jelly button"></a><br><b><a href="buttons/jelly">Jelly button</a></b><br>A button made of jelly. It dents where you poke it and wobbles until it settles.</td>
   </tr>
 </table>
 

@@ -390,6 +390,46 @@ export const scenes = {
     pose: async (a) => { for (let i = 0; i < 3; i++) await a.click('[data-go="1"]'); await a.wait(2400); },
     act: async (a) => { await a.wait(200); for (let i = 0; i < 3; i++) { await a.click('[data-go="1"]'); await a.wait(1450); } await a.wait(900); },
   },
+  'buttons/cat-switch': {
+    pose: async (a) => { await a.click('.catbox button'); await a.wait(1390); },
+    act: async (a) => { await a.wait(200); await a.click('.catbox button'); await a.wait(2700); for (let i = 0; i < 2; i++) { await a.page.click('.catbox button'); await a.wait(1950); } await a.page.click('.catbox button'); await a.wait(1500); },
+  },
+  'buttons/lift-call': {
+    pose: async (a) => { await a.click('.lift button'); await a.page.waitForSelector('.lift.is-open'); await a.wait(420); },
+    act: async (a) => { await a.wait(200); await a.click('.lift button'); await a.page.waitForSelector('.lift.is-open'); await a.wait(2300); },
+  },
+  'buttons/pig-tip': {
+    pose: async (a) => { await a.page.click('.pig'); await a.page.evaluate(() => document.getAnimations().forEach((n) => { n.pause(); n.currentTime = 300; })); },
+    act: async (a) => { await a.wait(200); await a.click('.pig', 0, .5, .8); await a.wait(1500); await a.click('.pig', 0, .5, .8); await a.wait(700); await a.click('.pig', 0, .5, .8); await a.wait(1700); },
+  },
+  'buttons/shutter': {
+    pose: async (a) => { await a.page.addStyleTag({ content: '.shutter-iris{rotate:22deg!important}.shutter-iris path{--open:46!important}' }); await a.wait(300); },
+    act: async (a) => { await a.wait(200); await a.click('.shutter button'); await a.wait(1900); await a.click('.shutter button'); await a.wait(2400); },
+  },
+  'buttons/nesting-dolls': {
+    pose: async (a) => { for (let i = 0; i < 2; i++) { await a.page.click(`.dolls button >> nth=${i}`); await a.wait(1000); } await a.page.evaluate(() => { document.querySelectorAll('.dolls button')[2].click(); document.activeElement.blur(); }); await a.wait(1100); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(300); },
+    act: async (a) => { await a.wait(200); for (let i = 0; i < 4; i++) { await a.click('.dolls button', i); await a.wait(i < 3 ? 850 : 2400); } },
+  },
+  'buttons/rubber-stamps': {
+    pose: async (a) => { await a.page.evaluate(() => { Math.random = () => .3; document.querySelector('.desk button').click(); }); await a.wait(870); },
+    act: async (a) => { await a.wait(200); await a.click('.desk button', 0); await a.wait(1900); await a.click('.desk button', 1); await a.wait(2100); },
+  },
+  'buttons/gift-box': {
+    pose: async (a) => { await a.page.click('.gift'); await a.wait(640); },
+    act: async (a) => { await a.wait(200); await a.over('.gift', 0, .5, .6); await a.wait(400); await a.click('.gift', 0, .5, .6); await a.wait(1900); },
+  },
+  'buttons/desk-bell': {
+    pose: async (a) => { await a.page.evaluate(() => { const b = document.querySelector('.bell'); b.dataset.sound = 'off'; b.click(); b.classList.add('is-down'); document.getAnimations().forEach((n) => { n.pause(); n.currentTime = 300; }); }); await a.wait(200); },
+    act: async (a) => { await a.page.evaluate(() => { document.querySelector('.bell').dataset.sound = 'off'; }); await a.wait(200); await a.click('.bell', 0, .5, .25); await a.wait(1300); for (let i = 0; i < 4; i++) { await a.down(); await a.wait(100); await a.up(); await a.wait(650); } await a.wait(700); },
+  },
+  'buttons/seesaw-vote': {
+    pose: async (a) => { await a.page.click('.seesaw button >> nth=1'); await a.page.evaluate(() => document.activeElement.blur()); await a.wait(1100); },
+    act: async (a) => { await a.wait(200); await a.click('.seesaw button', 1); await a.wait(1500); await a.click('.seesaw button', 0); await a.wait(1700); },
+  },
+  'buttons/jelly': {
+    pose: async (a) => { await a.page.mouse.move(250, 160); await a.down(); await a.wait(110); await a.up(); },
+    act: async (a) => { await a.wait(200); await a.click('.jelly', 0, .3, .4); await a.wait(900); await a.click('.jelly', 0, .8, .6); await a.wait(700); await a.click('.jelly', 1, .6, .3); await a.wait(1700); },
+  },
 };
 
 async function doodle(a, ms) {

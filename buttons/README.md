@@ -39,6 +39,26 @@ Things worth pressing.
     <td width="50%" valign="top"><a href="copy-sheet"><img src="copy-sheet/preview.webp" alt="Copy button"></a><br><b><a href="copy-sheet">Copy button</a></b><br>A second sheet slides out from behind the first when the text lands on the clipboard.</td>
     <td width="50%" valign="top"><a href="spring-launcher"><img src="spring-launcher/preview.webp" alt="Spring launcher"></a><br><b><a href="spring-launcher">Spring launcher</a></b><br>Pull the plunger down and let go. A strong enough pull rings the bell.</td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="cat-switch"><img src="cat-switch/preview.webp" alt="Cat switch"></a><br><b><a href="cat-switch">Cat switch</a></b><br>Turn it on and a cat reaches over the box to turn it off again. Insist a few times and the cat gives up.</td>
+    <td width="50%" valign="top"><a href="lift-call"><img src="lift-call/preview.webp" alt="Lift call button"></a><br><b><a href="lift-call">Lift call button</a></b><br>Press to call the lift. The ring lights up, the needle sweeps down the floors and the doors slide open.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="pig-tip"><img src="pig-tip/preview.webp" alt="Piggy bank tip"></a><br><b><a href="pig-tip">Piggy bank tip</a></b><br>A tip button with a pig on it. The coin drops through the slot, the pig hops and the total goes up.</td>
+    <td width="50%" valign="top"><a href="shutter"><img src="shutter/preview.webp" alt="Camera shutter"></a><br><b><a href="shutter">Camera shutter</a></b><br>An iris of six blades snaps shut around the view, then a print slides out below.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="nesting-dolls"><img src="nesting-dolls/preview.webp" alt="Nesting dolls confirm"></a><br><b><a href="nesting-dolls">Nesting dolls confirm</a></b><br>A dangerous action hidden inside three dolls. Each one opens to a smaller one that asks again.</td>
+    <td width="50%" valign="top"><a href="rubber-stamps"><img src="rubber-stamps/preview.webp" alt="Rubber stamps"></a><br><b><a href="rubber-stamps">Rubber stamps</a></b><br>Approve or decline by slamming a stamp on the page. The ink lands a little crooked every time.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="gift-box"><img src="gift-box/preview.webp" alt="Gift box"></a><br><b><a href="gift-box">Gift box</a></b><br>Pull the bow and the lid jumps off to show a discount code, ready to copy.</td>
+    <td width="50%" valign="top"><a href="desk-bell"><img src="desk-bell/preview.webp" alt="Desk bell"></a><br><b><a href="desk-bell">Desk bell</a></b><br>A reception bell that rings, shakes and gets less patient the more you hit it.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="seesaw-vote"><img src="seesaw-vote/preview.webp" alt="Seesaw vote"></a><br><b><a href="seesaw-vote">Seesaw vote</a></b><br>Two choices on a plank. Every vote drops a weight and the seesaw tips toward the favourite.</td>
+    <td width="50%" valign="top"><a href="jelly"><img src="jelly/preview.webp" alt="Jelly button"></a><br><b><a href="jelly">Jelly button</a></b><br>A button made of jelly. It dents where you poke it and wobbles until it settles.</td>
+  </tr>
 </table>
 
 [Back to the whole collection](../README.md)
