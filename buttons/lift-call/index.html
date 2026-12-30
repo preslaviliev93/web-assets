@@ -24,7 +24,7 @@
 
       & .lift-dial { display: block; width: 210px; overflow: visible; }
       & .lift-dial text { fill: currentColor; font-size: 15px; text-anchor: middle; dominant-baseline: central; }
-      & .lift-needle { transform: rotate(calc(var(--at, 5) * 25deg - 75deg)); }
+      & .lift-needle { transform-origin: 105px 100px; transform: rotate(calc(var(--at, 5) * 25deg - 75deg)); }
       & .lift-door { position: relative; height: 230px; margin-top: 10px; overflow: hidden; border: 9px solid var(--brass); border-bottom-width: 5px; background: radial-gradient(circle at 50% 0, #fff2c4, #e6a84f 60%, #a5572c); display: grid; place-items: center; color: #4a2410; font-size: 25px; text-align: center; }
       & .lift-door i { position: absolute; inset: 0 50% 0 0; background: repeating-linear-gradient(135deg, #d5a13d 0 3px, #0000 3px 18px), repeating-linear-gradient(45deg, #d5a13d 0 3px, #0000 3px 18px), #0f332c; border-right: 2px solid #0a221d; transition: transform .9s cubic-bezier(.6, 0, .3, 1); }
       & .lift-door i + i { inset: 0 0 0 50%; border-width: 0 0 0 2px; border-left: 2px solid #0a221d; }
@@ -46,7 +46,7 @@
       <svg class="lift-dial" viewBox="0 0 210 104" aria-hidden="true">
         <path d="M5 104a100 100 0 0 1 200 0z" fill="none" stroke="currentColor" stroke-width="5" />
         <g class="lift-floors"></g>
-        <path class="lift-needle" d="M-4 0 0-56 4 0z" fill="currentColor" style="translate: 105px 100px" />
+        <path class="lift-needle" d="M101 100 105 44 109 100z" fill="currentColor" />
         <circle cx="105" cy="100" r="9" fill="currentColor" />
       </svg>
       <div class="lift-door"><span>Going<br>up?</span><i></i><i></i></div>
